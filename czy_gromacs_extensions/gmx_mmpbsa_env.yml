@@ -1,0 +1,17 @@
+name: gmxMMPBSA
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - ambertools<=23.3
+  - mpi4py=4.0.1
+  - numpy=1.26.4
+  - matplotlib=3.7.3
+  - scipy=1.14.1
+  - pandas=1.5.3
+  - seaborn=0.11.2
+  - pip
+  - openmpi
+  - openssh
+  - pip:
+      - gmx-MMPBSA

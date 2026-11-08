@@ -1,0 +1,12 @@
+"""Reproduce baseline DFT serialization in an isolated source copy and run all fixed variants."""
+import argparse,hashlib,json,shutil,subprocess,sys
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT));p=argparse.ArgumentParser();p.add_argument('--output',required=True);a=p.parse_args();out=Path(a.output).resolve();out.mkdir(parents=True,exist_ok=False);baseline=ROOT/'backups/20261104_research_correlated';old=out/'baseline-source';old.mkdir();shutil.copytree(baseline/'czy_workbench',old/'czy_workbench');checks=[];runs=[]
+def run(name,worker,method):
+    d=out/name;d.mkdir();q=dict(atoms=[dict(element='He',atom_id='he-'+str(i),x=0.,y=0.,z=z) for i,z in enumerate([0.,3.])],settings=dict(engine='pyscf',task='interaction',method=method,basis='cc-pvdz',threads=2,charge=0,multiplicity=1),fragments=[dict(name=str(i),atom_ids=['he-'+str(i)],charge=0,multiplicity=1) for i in range(2)]);(d/'request.json').write_text(json.dumps(q,indent=2)+'\n')
+    with (d/'worker.log').open('x') as log:r=subprocess.run([sys.executable,'-B',str(worker),'request.json','result.json'],cwd=d,stdout=log,stderr=subprocess.STDOUT,timeout=180)
+    value=json.loads((d/'result.json').read_text());runs.append(dict(name=name,method=method,returncode=r.returncode,error=value.get('error')));return r,value
+r,value=run('baseline-pbe',old/'czy_workbench/interaction_worker.py','PBE');reproduced=r.returncode!=0 and 'serializable' in value.get('error','');checks.append(dict(name='isolated baseline reproduces the PBE method-record serialization failure',passed=reproduced,observed=runs[-1]))
+for method in ['HF','PBE','B3LYP','PBE0','MP2']:
+    r,value=run('current-'+method,ROOT/'czy_workbench/interaction_worker.py',method);checks.append(dict(name=method+' completes the five real counterpoise points and finite method records',passed=r.returncode==0 and value.get('normal')is True and len(value.get('points',[]))==5 and bool(json.loads((out/('current-'+method)/'methods.json').read_text()))))
+result=dict(checks=checks,runs=runs,passed=all(row['passed'] for row in checks),baseline_source_sha256=hashlib.sha256((old/'czy_workbench/interactions.py').read_bytes()).hexdigest(),scope='He2 fixed-geometry method/provenance serialization and five-point energy contracts, not an interaction-model or dispersion-accuracy acceptance.');(out/'result.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result));raise SystemExit(not result['passed'])

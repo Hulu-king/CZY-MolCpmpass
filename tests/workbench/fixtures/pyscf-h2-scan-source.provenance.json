@@ -1,0 +1,9 @@
+{
+  "source_result": "/home/rog/.local/opt/czy-molcpmpass/exports/continuous_development_20261105/quantum-existing-native-regression-reviewed/teaching_project/workbench_runs/20261106_035510_pyscf_molecular_2761560f/electronic_result.json",
+  "source_request": "/home/rog/.local/opt/czy-molcpmpass/exports/continuous_development_20261105/quantum-existing-native-regression-reviewed/teaching_project/workbench_runs/20261106_035510_pyscf_molecular_2761560f/pyscf_request.json",
+  "result_sha256": "93c3ffde5ef3f6f2fdf7e5dd7bb52382f22e00bf5ed42f720d01f26cdab107e6",
+  "request_sha256": "7a9fe169525eb1db5e745eb7db7e3fcff6411dace4569ef1f64cb693ec36524e",
+  "pyscf_version": "2.14.0",
+  "copied_utc": "2026-11-06T09:43:46.535093+00:00",
+  "scope": "Byte-for-byte actual earlier local H2 scan and submitted request. For serialized submission/source-identity regressions, not new energy calculations, experimental accuracy or complete domain acceptance."
+}

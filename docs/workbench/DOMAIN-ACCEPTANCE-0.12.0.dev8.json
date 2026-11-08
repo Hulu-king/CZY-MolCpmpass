@@ -1,0 +1,1192 @@
+{
+  "version": "0.12.0.dev8",
+  "created_utc": "2026-11-05T00:46:24.248726+00:00",
+  "all_domains_accepted": false,
+  "method_and_system_bounds_required": true,
+  "domains": [
+    {
+      "name": "分子建模与交互",
+      "status": "partial_scope_verified",
+      "whole_domain_accepted": false,
+      "verified_scope": "新增坐标文件显式手动连接表、保存/重读与原文件保护的实际 TS 工作流。",
+      "remaining": "复杂配位/环/立体、多文档和更多连接格式。",
+      "evidence": [
+        {
+          "path": "exports/research_acceptance_20261104/regressions/manual/result.json",
+          "sha256": "d4e83fc6841c5d819d5c2953d906bd04922ac663477d181faba6481654f40ea7",
+          "scope": "本轮具名证据。"
+        },
+        {
+          "path": "exports/research_acceptance_20261104/desktop-release/result.json",
+          "sha256": "37a08cff59e71fec3fc8024caea5bf34f0904948c3da27f190ab795422c45284",
+          "scope": "本轮具名证据。"
+        },
+        {
+          "path": "exports/research_continuation_20261104/regression-followup/saddle/result.json",
+          "sha256": "2dbd41843c2625dbbb1989e2a20725077ea6111574578e52aea20db9bdd0c2f8",
+          "scope": "Bounded named evidence; historical evidence is not represented as rerun."
+        }
+      ],
+      "required_exits": [
+        "显式连接/氢/电荷/核素/立体编辑",
+        "片段端口与个人库",
+        "选区变换、多文档与复杂环/配位几何"
+      ],
+      "independent_scientific_review": false
+    },
+    {
+      "name": "电子结构与模型选择",
+      "status": "partial_scope_verified",
+      "whole_domain_accepted": false,
+      "verified_scope": "气相闭壳层稳定 RHF 的规范 MP2/CCSD/CCSD(T) 固定几何电子能，显式冻结占据轨道；独立两电子精确矩阵、MP2 显式求和、失败参考态/未收敛拒绝，双来源能差重读与完整导出。 NH3 aug-DZ→aug-TZ、cc-TZ→cc-QZ 的 1 kJ/mol 基组门槛失败并保留。aug-TZ→aug-QZ 的逐方法结果单独记录，不作为 CBS/实验/自由能或高阶优化认证。 新增长程分离CAM-B3LYP/WB97X的真实LibXC/RSH参数、非零梯度双步长差分和三体系最低激发误差。",
+      "remaining": "H–Ar、最多30原子/30电子/150基函数；没有相关梯度/优化/密度/热化学/溶剂、开壳层/多参考/ECP/相对论。单参考诊断不是普适精度证书。218AO aug-QZ仅独立基准，不在原生入口范围。NH3 aug-DZ→aug-TZ、cc-TZ→cc-QZ 的 1 kJ/mol 基组门槛失败并保留。aug-TZ→aug-QZ 的逐方法结果单独记录，不作为 CBS/实验/自由能或高阶优化认证。 新长程方法未开放优化/Hessian/PCM；三体系探索性误差不当作方法普适精度。",
+      "evidence": [
+        {
+          "path": "exports/research_extensions_20261104/public-numerical-first/result.json",
+          "sha256": "0119acb6284ed0ced5b1b0c2876e37efc5aa2f5ba9a2692625af9f6781c79ae9",
+          "scope": "限于文件内列出的模型、条件和判据；历史结果未声称重新执行。"
+        },
+        {
+          "path": "exports/research_acceptance_20261104/counterpoise-numerical/result.json",
+          "sha256": "9f29f52b6e42994117e24a09e244becf84175150e4681fa903205aacdc6ffd08",
+          "scope": "本轮具名证据。"
+        },
+        {
+          "path": "exports/research_continuation_20261104/scf-stability-reviewed/result.json",
+          "sha256": "10ed1da48d3782e1dea312caf76bce41e0344bd1cf994903599113877f6640ec",
+          "scope": "Bounded named evidence; historical evidence is not represented as rerun."
+        },
+        {
+          "path": "exports/research_continuation_20261104/pbe0-method-comparison-reviewed/result.json",
+          "sha256": "ac3e8aaaac3e3404ebe7980859882678d007cdddcbee50cd3fbdc6fd45a407d2",
+          "scope": "Bounded named evidence; historical evidence is not represented as rerun."
+        },
+        {
+          "path": "exports/research_correlated_20261104/correlated-numerical/result.json",
+          "sha256": "84a5d842848b25b8a2dd93defa18ae636f3a12902166f3975edcc4e40a44e365",
+          "scope": "Named bounded evidence; historical sources are not represented as rerun."
+        },
+        {
+          "path": "exports/research_correlated_20261104/correlated-refusals/result.json",
+          "sha256": "bddf31995f2fac6a7970e05ac1fd087fedfcdfbf8036284f3feb2c47232dd0de",
+          "scope": "Named bounded evidence; historical sources are not represented as rerun."
+        },
+        {
+          "path": "exports/research_correlated_20261104/correlated-basis-refinement-reviewed/result.json",
+          "sha256": "cd7d8e135738ee4b423888bf17af2738421ed8a7b4dd03506b630759e31d488b",
+          "scope": "Named bounded evidence; historical sources are not represented as rerun."
+        },
+        {
+          "path": "exports/research_correlated_20261104/correlated-augmented-qz-reviewed/result.json",
+          "sha256": "d7dcff3bbc5e0e49ff4a9ebfb64194e6185506d8cb8f640d5c774661f75e74a0",
+          "scope": "Named bounded evidence; historical sources are not represented as rerun."
+        },
+        {
+          "path": "exports/research_correlated_20261104/correlated-final/result.json",
+          "sha256": "ece4490c2229e9a9f01d04573ed1cae3817b2c90fca50ba4dc5141517fc66812",
+          "scope": "Named bounded evidence; historical sources are not represented as rerun."
+        },
+        {
+          "path": "exports/research_correlated_20261104/correlated-implicit-h-reviewed/result.json",
+          "sha256": "364d8a80c426a3047c28e88e47f3aa1e04c1ea8bac6918d004a33ff56638378f",
+          "scope": "Named bounded evidence; historical sources are not represented as rerun."
+        },
+        {
+          "path": "exports/research_excited_20261105/range-separated/result.json",
+          "sha256": "60d223e4ac6d954602143eb3549b1e0fb66a08c9e21ecf988b6dd5031caaf432",
+          "scope": "Named bounded evidence. Historical evidence is not represented as rerun."
+        },
+        {
+          "path": "exports/research_excited_20261105/quest-tda-reviewed/result.json",
+          "sha256": "fe0ba1bb574a6330101ed3a1295d71378f7e2a8635c43565bd5dfa08ef78f989",
+          "scope": "Named bounded evidence. Historical evidence is not represented as rerun."
+        },
+        {
+          "path": "exports/research_excited_20261105/quest-td-reviewed/result.json",
+          "sha256": "e1f0a1e9db006f5a21612e5d04867dc69ec4c2d16d71be724b9c7980e01f1ea9",
+          "scope": "Named bounded evidence. Historical evidence is not represented as rerun."
+        }
+      ],
+      "required_exits": [
+        "SCF 稳定性、网格/基组/ECP 与相对论覆盖",
+        "色散、长程/多参考/强关联方法",
+        "数值误差与实验性质分开评价"
+      ],
+      "independent_scientific_review": false
+    },
+    {
+      "name": "溶剂与自由能",
+      "status": "partial_scope_verified",
+      "whole_domain_accepted": false,
+      "verified_scope": "IEF-PCM/C-PCM 能量/梯度差分及静态/光学参数；尚无溶剂化自由能公开精度验收。",
+      "remaining": "非静电项、显式溶剂/采样、pKa/氧化还原与完整标准态循环。",
+      "evidence": [
+        {
+          "path": "exports/research_extensions_20261104/numerical-first/result.json",
+          "sha256": "de2978737916563f53f448bc28565b06328ada1612df3f1585d071b5cfd6cf0d",
+          "scope": "限于文件内列出的模型、条件和判据；历史结果未声称重新执行。"
+        }
+      ],
+      "required_exits": [
+        "非静电溶剂化项、标准态循环",
+        "显式溶剂构型/采样",
+        "pKa/氧化还原/反应自由能与误差"
+      ],
+      "independent_scientific_review": false
+    },
+    {
+      "name": "反应路径与动力学",
+      "status": "partial_scope_verified",
+      "whole_domain_accepted": false,
+      "verified_scope": "保留dev6的局部鞍点/IRC；新增同几何MP2/CCSD/CCSD(T)三方法、多基组能差与独立aug-QZ参考，逐项报告模型和基组门槛。",
+      "remaining": "高阶相关重新优化/Hessian/IRC、其他机理/分叉、活化自由能/真实动力学与实验；低阶DFT原模型失败未被改写。",
+      "evidence": [
+        {
+          "path": "exports/research_extensions_20261104/neb-h3-corrected/result.json",
+          "sha256": "a8ac3dae86e4f8c46cdb2f2d1a5ce01bef6084c37d9d908846c6dda826c283ff",
+          "scope": "限于文件内列出的模型、条件和判据；历史结果未声称重新执行。"
+        },
+        {
+          "path": "exports/research_extensions_20261104/irc-step-refinement.json",
+          "sha256": "8de38bce85a7a3b41654fb3c1f279447cb0c393ac28ba393b648ab29b3373eb1",
+          "scope": "限于文件内列出的模型、条件和判据；历史结果未声称重新执行。"
+        },
+        {
+          "path": "exports/research_continuation_20261104/ammonia-inversion-reviewed/result.json",
+          "sha256": "be56c1551e0b39420d6ca27ee70080aebcbb1fc5f633a6323c906551edea69d3",
+          "scope": "Bounded named evidence; historical evidence is not represented as rerun."
+        },
+        {
+          "path": "exports/research_continuation_20261104/saddle-grid-refinement/result.json",
+          "sha256": "49e4d412444b87aa21d78d2f706a7b3ed0f0ea45117a9080cf62a7c05e007b34",
+          "scope": "Bounded named evidence; historical evidence is not represented as rerun."
+        },
+        {
+          "path": "exports/research_continuation_20261104/regression-followup/saddle/result.json",
+          "sha256": "2dbd41843c2625dbbb1989e2a20725077ea6111574578e52aea20db9bdd0c2f8",
+          "scope": "Bounded named evidence; historical evidence is not represented as rerun."
+        },
+        {
+          "path": "exports/research_correlated_20261104/correlated-numerical/result.json",
+          "sha256": "84a5d842848b25b8a2dd93defa18ae636f3a12902166f3975edcc4e40a44e365",
+          "scope": "Named bounded evidence; historical sources are not represented as rerun."
+        },
+        {
+          "path": "exports/research_correlated_20261104/correlated-refusals/result.json",
+          "sha256": "bddf31995f2fac6a7970e05ac1fd087fedfcdfbf8036284f3feb2c47232dd0de",
+          "scope": "Named bounded evidence; historical sources are not represented as rerun."
+        },
+        {
+          "path": "exports/research_correlated_20261104/correlated-basis-refinement-reviewed/result.json",
+          "sha256": "cd7d8e135738ee4b423888bf17af2738421ed8a7b4dd03506b630759e31d488b",
+          "scope": "Named bounded evidence; historical sources are not represented as rerun."
+        },
+        {
+          "path": "exports/research_correlated_20261104/correlated-augmented-qz-reviewed/result.json",
+          "sha256": "d7dcff3bbc5e0e49ff4a9ebfb64194e6185506d8cb8f640d5c774661f75e74a0",
+          "scope": "Named bounded evidence; historical sources are not represented as rerun."
+        },
+        {
+          "path": "exports/research_correlated_20261104/correlated-final/result.json",
+          "sha256": "ece4490c2229e9a9f01d04573ed1cae3817b2c90fca50ba4dc5141517fc66812",
+          "scope": "Named bounded evidence; historical sources are not represented as rerun."
+        }
+      ],
+      "required_exits": [
+        "TS 优化、端点极小值与 Hessian",
+        "多路径/分叉、步长/图像收敛",
+        "速率/变分/隧穿/自由能与机理实验"
+      ],
+      "independent_scientific_review": false
+    },
+    {
+      "name": "激发态与光谱",
+      "status": "partial_scope_verified",
+      "whole_domain_accepted": false,
+      "verified_scope": "真实气相单重TDA/完整TD直接响应（<=1200占据–虚变量）、本征残差与X/Y归一化；保留PCM/三重激发/较大空间的迭代路线。3个公开QUEST精确基态几何、6种方法×TDA/TD，最低单重激发对同基组TBE的误差分别报告。 真实气相TDA：归一化X的配对SVD，全部权重/累计权重、AO度量/CO/CV/X与选定配对系数；水/氨HF和甲醛PBE0的两对NTO，独立本征分解及PySCF API、实际CUBE归一化、双网格；原生15项查看/导出/拖入/源篡改拒绝。",
+      "remaining": "公开模型比较只有水/氨/甲醛三个体系的最低垂直单重态，不是实验吸收、全态对应/态跟踪或跨体系泛化。更多参考、激发态结构/Hessian、完整TD/溶剂NTO、非绝热/发光和光化学仍未完成。旧迭代不收敛和模型误差失败保留。",
+      "evidence": [
+        {
+          "path": "exports/research_extensions_20261104/numerical-first/result.json",
+          "sha256": "de2978737916563f53f448bc28565b06328ada1612df3f1585d071b5cfd6cf0d",
+          "scope": "限于文件内列出的模型、条件和判据；历史结果未声称重新执行。"
+        },
+        {
+          "path": "exports/research_acceptance_20261104/regressions/extended-quantum/result.json",
+          "sha256": "02662fb48d85af3ff2215ea4286737162fb5dd50b5248ed9c599e3ed9e5ef1fc",
+          "scope": "本轮具名证据。"
+        },
+        {
+          "path": "exports/research_excited_20261105/quest-tda-reviewed/result.json",
+          "sha256": "fe0ba1bb574a6330101ed3a1295d71378f7e2a8635c43565bd5dfa08ef78f989",
+          "scope": "Named bounded evidence. Historical evidence is not represented as rerun."
+        },
+        {
+          "path": "exports/research_excited_20261105/quest-td-reviewed/result.json",
+          "sha256": "e1f0a1e9db006f5a21612e5d04867dc69ec4c2d16d71be724b9c7980e01f1ea9",
+          "scope": "Named bounded evidence. Historical evidence is not represented as rerun."
+        },
+        {
+          "path": "exports/research_excited_20261105/nto-response-final/result.json",
+          "sha256": "67d1cafaf490245fb0f53cbae57b9869ef66d5ef4ed200962f4adc18c263a4ca",
+          "scope": "Named bounded evidence. Historical evidence is not represented as rerun."
+        },
+        {
+          "path": "exports/research_excited_20261105/regressions/nto/result.json",
+          "sha256": "1bf484182181f624f7ba236206d21691370fb1bd83553fcb2afd6a9801a26d5d",
+          "scope": "Named bounded evidence. Historical evidence is not represented as rerun."
+        }
+      ],
+      "required_exits": [
+        "状态跟踪、激发态优化/Hessian",
+        "NTO/电子空穴、振动耦合",
+        "非绝热/发光/周期光学模型"
+      ],
+      "independent_scientific_review": false
+    },
+    {
+      "name": "振动、热化学与磁共振",
+      "status": "partial_scope_verified",
+      "whole_domain_accepted": false,
+      "verified_scope": "H2O/CO2/NH3 在 298.15 K、1 bar 的 S/Cp 通过预设误差；独立公式/压力律/热容差分；明确 sigma。",
+      "remaining": "真实 IR/Raman 强度、非谐/受阻转子、构象布居、NMR 屏蔽/耦合。",
+      "evidence": [
+        {
+          "path": "exports/research_acceptance_20261104/thermo-numerical-reviewed/result.json",
+          "sha256": "3f250c6d4b3d61413fe16df788636cd24b976b275c5aa5a970cccdeeb4a06198",
+          "scope": "本轮具名证据。"
+        },
+        {
+          "path": "exports/research_extensions_20261104/public-numerical-first/result.json",
+          "sha256": "0119acb6284ed0ced5b1b0c2876e37efc5aa2f5ba9a2692625af9f6781c79ae9",
+          "scope": "限于文件内列出的模型、条件和判据；历史结果未声称重新执行。"
+        }
+      ],
+      "required_exits": [
+        "真实 IR/Raman 强度、非谐性",
+        "RRHO/低频转子、标准态与温压",
+        "NMR 屏蔽/耦合及参考约定"
+      ],
+      "independent_scientific_review": false
+    },
+    {
+      "name": "波函数与密度分析",
+      "status": "partial_scope_verified",
+      "whole_domain_accepted": false,
+      "verified_scope": "实际密度/ESP/MO 网格积分与 signed surface；三公开二聚体显式分片 CP，TZ 模型误差通过。 新增TDA自然跃迁轨道与真实空穴/粒子signed CUBE、AO度量/配对验证、完整电子结果及全部CUBE源导出。",
+      "remaining": "RDG/IGM/ALIE/Hirshfeld/Bader、更广波函数格式和跨体系表面/密度收敛。 NTO不是激发态密度或电子转移量；完整TD/PCM NTO与更广分区分析仍未完成。",
+      "evidence": [
+        {
+          "path": "exports/research_extensions_20261104/numerical-first/result.json",
+          "sha256": "de2978737916563f53f448bc28565b06328ada1612df3f1585d071b5cfd6cf0d",
+          "scope": "限于文件内列出的模型、条件和判据；历史结果未声称重新执行。"
+        },
+        {
+          "path": "exports/research_acceptance_20261104/counterpoise-numerical/result.json",
+          "sha256": "9f29f52b6e42994117e24a09e244becf84175150e4681fa903205aacdc6ffd08",
+          "scope": "本轮具名证据。"
+        },
+        {
+          "path": "exports/research_excited_20261105/nto-response-final/result.json",
+          "sha256": "67d1cafaf490245fb0f53cbae57b9869ef66d5ef4ed200962f4adc18c263a4ca",
+          "scope": "Named bounded evidence. Historical evidence is not represented as rerun."
+        },
+        {
+          "path": "exports/research_excited_20261105/regressions/nto/result.json",
+          "sha256": "1bf484182181f624f7ba236206d21691370fb1bd83553fcb2afd6a9801a26d5d",
+          "scope": "Named bounded evidence. Historical evidence is not represented as rerun."
+        }
+      ],
+      "required_exits": [
+        "电荷/自旋/键级与组成",
+        "BSSE/分片/相互作用能",
+        "RDG/IGM/ALIE/Bader/Hirshfeld 适用性"
+      ],
+      "independent_scientific_review": false
+    },
+    {
+      "name": "经典 MD 与准备",
+      "status": "partial_scope_verified",
+      "whole_domain_accepted": false,
+      "verified_scope": "刚性 TIP3P 三初速度 500 ps 生产、动能分布/密度分块重复，成对 100 ps NVE；保留真实 processed MDP。 更严格三时间步检查通过=False，原始 SD 相邻比=[3.4255306646567414, 1.1369490096166721]。 现有双精度构建在同显式三时间步条件下通过=True；不覆盖默认混合精度版本。",
+      "remaining": "蛋白/膜/糖/核酸/药物参数身份、多长轨迹独立重复与采样收敛。 默认宽松控制不能单凭漂移降低宣称 dt² 收敛；精度/截断需单独研究。",
+      "evidence": [
+        {
+          "path": "exports/research_acceptance_20261104/mdp-desktop-final/result.json",
+          "sha256": "29a04c32875f95aacac5c427ee2875f90551fd06492cb9b5ab96655d6e41e639",
+          "scope": "本轮具名证据。"
+        },
+        {
+          "path": "exports/research_acceptance_20261104/md-ensembles/result.json",
+          "sha256": "76f6ea7b714bd28e730c86ba75e3f3f6c361542cf5d276b7195d8d3437eb6497",
+          "scope": "本轮具名证据。"
+        },
+        {
+          "path": "exports/research_acceptance_20261104/md-time-step-strict/result.json",
+          "sha256": "ba6bace1e914a8e036e7ed021d49687caa5fa517e2095f25c7b892051d963439",
+          "scope": "严格控制条件下的三时间步判据独立记录；不掩盖失败。"
+        },
+        {
+          "path": "exports/research_acceptance_20261104/md-time-step-double/result.json",
+          "sha256": "cd5b0c419e3df45aff046b29649de09273fc4e4150cefe4d59625becc403ca91",
+          "scope": "现有双精度 CPU 普通 MD，未调用量化部分。"
+        },
+        {
+          "path": "exports/research_acceptance_20261104/md-precision-comparison/result.json",
+          "sha256": "3a0ac15877be4ec8d263395e75e824aa27a552fb844d5bbbd475ed5c3779c637",
+          "scope": "同一双精度导出器重读两组原 EDR；输入/初态匹配，构建和精度效果不归因为唯一因素。"
+        },
+        {
+          "path": "exports/research_acceptance_20261104/md-kinetics-desktop/result.json",
+          "sha256": "63623337f24c8503cc62c67c220c49aa85c2e1833127ddb88d75d151312e1d06",
+          "scope": "真实三轨迹在当前原生 MD 分析窗口的分布/条件与来源检查。"
+        }
+      ],
+      "required_exits": [
+        "参数/拓扑/约束与体系身份",
+        "蛋白/膜/糖/核酸/复合物平衡",
+        "长采样/独立重复/系综和步长收敛"
+      ],
+      "independent_scientific_review": false
+    },
+    {
+      "name": "增强采样和统计力学",
+      "status": "partial_scope_verified",
+      "whole_domain_accepted": false,
+      "verified_scope": "三个独立 seed 各 100 万步的 PLUMED WT-METAD，以及原生重加权，对同一解析二维势的边缘自由能通过预设误差；来源/曲线/分块导出已实测。",
+      "remaining": "生物/药物/材料真实体系的 CV、时间相关性、采样独立性、收敛、Jacobian/标准态与实验适用性。",
+      "evidence": [
+        {
+          "path": "exports/research_continuation_20261104/plumed-landscape-grid/result.json",
+          "sha256": "2a53d6b2ed853091f7a150924264699ad4732068070c8a23d1f9e4ebbc978630",
+          "scope": "Bounded named evidence; historical evidence is not represented as rerun."
+        },
+        {
+          "path": "exports/research_continuation_20261104/weighted-fes-current/result.json",
+          "sha256": "254f49f1b9e5def4920cac6249b7bcfb5039c6f9659f7e24f26ed84479fb5d26",
+          "scope": "Bounded named evidence; historical evidence is not represented as rerun."
+        },
+        {
+          "path": "exports/research_continuation_20261104/plumed-protocol-addendum.json",
+          "sha256": "b74c57a4921b206109b928a99c5579846a3feee733803fb1935f011b653c1454",
+          "scope": "Bounded named evidence; historical evidence is not represented as rerun."
+        },
+        {
+          "path": "exports/research_continuation_20261104/regression-followup/stability-fes/result.json",
+          "sha256": "3af52da6e1130e894bab1c914c9ef33897bc0df66fe154e1f706989f3b686499",
+          "scope": "Bounded named evidence; historical evidence is not represented as rerun."
+        }
+      ],
+      "required_exits": [
+        "CV 与偏置定义、可重加权性",
+        "FES 收敛/误差/重复",
+        "反应坐标和动力学适用性"
+      ],
+      "independent_scientific_review": false
+    },
+    {
+      "name": "对接与药物计算",
+      "status": "partial_scope_verified",
+      "whole_domain_accepted": false,
+      "verified_scope": "公开 181L/BNZ 已知位点三 seed 重对接，受体参考系对称 RMSD；未当作亲和力。",
+      "remaining": "多受体/配体/盲位点/柔性、质子化水辅因子、排序及实验终点。",
+      "evidence": [
+        {
+          "path": "exports/research_extensions_20261104/docking-first/result.json",
+          "sha256": "3c5d866f5af45eb30928727b9e211e39923450313eef30722be112ff90a301d7",
+          "scope": "限于文件内列出的模型、条件和判据；历史结果未声称重新执行。"
+        }
+      ],
+      "required_exits": [
+        "多体系/未知位点/受体柔性",
+        "质子化/水/辅因子/参数敏感性",
+        "排序/亲和力/ADME 等与实验终点区分"
+      ],
+      "independent_scientific_review": false
+    },
+    {
+      "name": "QM/MM 和多尺度",
+      "status": "partial_scope_verified",
+      "whole_domain_accepted": false,
+      "verified_scope": "新增真实共价C–C边界link映射，QM边界、MM边界两方向及远端MM共4方向/双步长导数核对；原生固定体积仍运行，压力/FEP设置提交前拒绝。",
+      "remaining": "更广共价体系/边界方案、QM区域/嵌入/电荷自旋/参数与采样收敛、生物机理独立验证；合成8原子力检查不认证真实乙烷力场。",
+      "evidence": [
+        {
+          "path": "exports/research_extensions_20261104/qmmm-first/result.json",
+          "sha256": "51f9eed9443c62a5487c7469bc3e209e84b0ec401102716b6d884e7b3965ac7c",
+          "scope": "限于文件内列出的模型、条件和判据；历史结果未声称重新执行。"
+        },
+        {
+          "path": "exports/research_correlated_20261104/qmmm-boundary/result.json",
+          "sha256": "5d36f3fd522afe09b926c1c50e4ebbc04fc9b928db7ffe91a47dcc731c3c515b",
+          "scope": "Named bounded evidence; historical sources are not represented as rerun."
+        },
+        {
+          "path": "exports/research_correlated_20261104/qmmm-conditions-desktop/result.json",
+          "sha256": "c11511259e4aa086b78e93b82e0c1c0d2715c94e6e446fe2556c6e415e029157",
+          "scope": "Named bounded evidence; historical sources are not represented as rerun."
+        }
+      ],
+      "required_exits": [
+        "区域/边界/连接原子/嵌入",
+        "区域大小与电荷/自旋/参数收敛",
+        "反应与生物材料体系独立方法审核"
+      ],
+      "independent_scientific_review": false
+    },
+    {
+      "name": "周期结构与缺陷",
+      "status": "partial_scope_verified",
+      "whole_domain_accepted": false,
+      "verified_scope": "公开 COD Si 晶胞导入，超胞/缺陷/表面/身份/质量与导出语义。",
+      "remaining": "磁性/无序/周期连接、带电缺陷有限尺寸校正、界面吸附。",
+      "evidence": [
+        {
+          "path": "exports/research_extensions_20261104/public-numerical-first/result.json",
+          "sha256": "0119acb6284ed0ced5b1b0c2876e37efc5aa2f5ba9a2692625af9f6781c79ae9",
+          "scope": "限于文件内列出的模型、条件和判据；历史结果未声称重新执行。"
+        },
+        {
+          "path": "exports/research_acceptance_20261104/regressions/materials/result.json",
+          "sha256": "214fec2d442169b1d8326b6508b14b5c984cad1ab944be2a74fe096dd3dd70d2",
+          "scope": "本轮具名证据。"
+        }
+      ],
+      "required_exits": [
+        "标准化/磁性/无序与周期连接",
+        "缺陷电荷/有限尺寸修正",
+        "表面吸附/界面/复杂材料建模"
+      ],
+      "independent_scientific_review": false
+    },
+    {
+      "name": "固体电子结构",
+      "status": "partial_scope_verified",
+      "whole_domain_accepted": false,
+      "verified_scope": "限定 He/C/Si GTH DFT，折叠/平移与 He FFT 加密；粗网格未通过结果保留。",
+      "remaining": "跨材料 k/基组/赝势/尺寸/性质收敛，自旋/金属/SOC、实验能带适用性。",
+      "evidence": [
+        {
+          "path": "exports/research_extensions_20261104/material-numerical-first/result.json",
+          "sha256": "02a36135790e5566c7c1e23e66dc47832dd9b17975f2a12909ddeab890fac727",
+          "scope": "限于文件内列出的模型、条件和判据；历史结果未声称重新执行。"
+        },
+        {
+          "path": "exports/research_extensions_20261104/material-grid-refinement-summary.json",
+          "sha256": "29bf3f30127a540f3aae39877fb00d0fc590b33396d353163a668793ec01c435",
+          "scope": "限于文件内列出的模型、条件和判据；历史结果未声称重新执行。"
+        }
+      ],
+      "required_exits": [
+        "更多元素/自旋/SOC/金属占据",
+        "网格/k/基组/赝势/尺寸收敛",
+        "DOS/投影/能带与输运光学性质"
+      ],
+      "independent_scientific_review": false
+    },
+    {
+      "name": "材料力学与热物性",
+      "status": "partial_scope_verified",
+      "whole_domain_accepted": false,
+      "verified_scope": "Cu EMT 能量/力/应力独立差分及体积最小点。",
+      "remaining": "一般变胞、弹性张量、声子/热输运、相图/势迁移性与材料实验验证。",
+      "evidence": [
+        {
+          "path": "exports/research_extensions_20261104/material-numerical-first/result.json",
+          "sha256": "02a36135790e5566c7c1e23e66dc47832dd9b17975f2a12909ddeab890fac727",
+          "scope": "限于文件内列出的模型、条件和判据；历史结果未声称重新执行。"
+        }
+      ],
+      "required_exits": [
+        "一般变胞/EOS/弹性张量",
+        "声子/虚频/热膨胀/热输运",
+        "势可迁移性、相图与有限温度稳定性"
+      ],
+      "independent_scientific_review": false
+    },
+    {
+      "name": "可重复工作区与平台",
+      "status": "partial_scope_verified",
+      "whole_domain_accepted": false,
+      "verified_scope": "本机 Linux 原生桌面/导入/取消/来源/作业所有权；额外 MDP 参数及相机异步更新已修复。",
+      "remaining": "Windows/WSL/SSH/Slurm 安装迁移、长期恢复、大体系性能与跨平台交付。",
+      "evidence": [
+        {
+          "path": "exports/research_acceptance_20261104/desktop-release/result.json",
+          "sha256": "37a08cff59e71fec3fc8024caea5bf34f0904948c3da27f190ab795422c45284",
+          "scope": "本轮具名证据。"
+        },
+        {
+          "path": "exports/research_acceptance_20261104/properties-desktop-reviewed/result.json",
+          "sha256": "9932c612e7ff8c8f9e896f30f9c6b8983d23a4ca1ee638cfd7074ec8e0e3e2ab",
+          "scope": "本轮具名证据。"
+        },
+        {
+          "path": "exports/research_acceptance_20261104/mdp-desktop-final/result.json",
+          "sha256": "29a04c32875f95aacac5c427ee2875f90551fd06492cb9b5ab96655d6e41e639",
+          "scope": "本轮具名证据。"
+        }
+      ],
+      "required_exits": [
+        "多文档资产与多 job 配对",
+        "Windows/WSL/SSH/Slurm/恢复与所有权",
+        "包安装/迁移/性能/大文件/取消矩阵"
+      ],
+      "independent_scientific_review": false
+    },
+    {
+      "name": "公共基准与独立科研验收",
+      "status": "partial_scope_verified",
+      "whole_domain_accepted": false,
+      "verified_scope": "具名公共事实参考/原始结构/许可/版本/误差，数值正确性与模型精度分开；工程测试不充当研究验收。 新增QUEST#1水/氨/甲醛CC3几何与TBE、Git blob/SHA256/ODbL许可、6方法×TDA/TD最低垂直态误差，维持预设0.3eV逐体系/0.2eV MAE门槛。",
+      "remaining": "更多独立数据、跨体系统计、领域专家独立审核、可核对的真实实验。",
+      "evidence": [
+        {
+          "path": "exports/research_acceptance_20261104/thermo-numerical-reviewed/result.json",
+          "sha256": "3f250c6d4b3d61413fe16df788636cd24b976b275c5aa5a970cccdeeb4a06198",
+          "scope": "本轮具名证据。"
+        },
+        {
+          "path": "exports/research_acceptance_20261104/counterpoise-numerical/result.json",
+          "sha256": "9f29f52b6e42994117e24a09e244becf84175150e4681fa903205aacdc6ffd08",
+          "scope": "本轮具名证据。"
+        },
+        {
+          "path": "exports/research_extensions_20261104/public-references-second/catalog.json",
+          "sha256": "35dbef02a68a04f57295d98e1086682507b26d8a6a7e77903ecdc01e022c3cb4",
+          "scope": "限于文件内列出的模型、条件和判据；历史结果未声称重新执行。"
+        },
+        {
+          "path": "exports/research_excited_20261105/public-quest/receipt.json",
+          "sha256": "d9f0fe48ff56b1b452a671afb3584e245405884ca0862967639a41399db55114",
+          "scope": "Named bounded evidence. Historical evidence is not represented as rerun."
+        },
+        {
+          "path": "exports/research_excited_20261105/quest-tda-reviewed/result.json",
+          "sha256": "fe0ba1bb574a6330101ed3a1295d71378f7e2a8635c43565bd5dfa08ef78f989",
+          "scope": "Named bounded evidence. Historical evidence is not represented as rerun."
+        },
+        {
+          "path": "exports/research_excited_20261105/quest-td-reviewed/result.json",
+          "sha256": "e1f0a1e9db006f5a21612e5d04867dc69ec4c2d16d71be724b9c7980e01f1ea9",
+          "scope": "Named bounded evidence. Historical evidence is not represented as rerun."
+        }
+      ],
+      "required_exits": [
+        "公开数据许可、版本、原始证据、物理量分型",
+        "跨体系预先声明误差与统计",
+        "独立科学审核和真实实验验证"
+      ],
+      "independent_scientific_review": false
+    }
+  ],
+  "thermochemical_public_models": [
+    {
+      "system": "water",
+      "entropy_j_per_mol_kelvin": 188.84201031368568,
+      "reference_entropy_j_per_mol_kelvin": 188.84,
+      "entropy_error": 0.0020103136856732817,
+      "cp_j_per_mol_kelvin": 33.46371434055796,
+      "reference_cp_j_per_mol_kelvin": 33.6,
+      "cp_error": -0.13628565944204496,
+      "passed_declared_model_tolerances": true,
+      "source": "https://cccbdb.nist.gov/exp2x.asp?casno=7732185",
+      "scope": "Selected gas small-molecule B3LYP/aug-cc-pVDZ RRHO property benchmark only; independent general research acceptance is not inferred."
+    },
+    {
+      "system": "carbon-dioxide",
+      "entropy_j_per_mol_kelvin": 213.8636058082563,
+      "reference_entropy_j_per_mol_kelvin": 213.79,
+      "entropy_error": 0.07360580825630336,
+      "cp_j_per_mol_kelvin": 37.11888738460998,
+      "reference_cp_j_per_mol_kelvin": 37.13,
+      "cp_error": -0.011112615390025837,
+      "passed_declared_model_tolerances": true,
+      "source": "https://cccbdb.nist.gov/exp2x.asp?casno=124389",
+      "scope": "Selected gas small-molecule B3LYP/aug-cc-pVDZ RRHO property benchmark only; independent general research acceptance is not inferred."
+    },
+    {
+      "system": "ammonia",
+      "entropy_j_per_mol_kelvin": 192.60356025235322,
+      "reference_entropy_j_per_mol_kelvin": 192.77,
+      "entropy_error": -0.16643974764679115,
+      "cp_j_per_mol_kelvin": 35.127574492631275,
+      "reference_cp_j_per_mol_kelvin": 35.63,
+      "cp_error": -0.5024255073687272,
+      "passed_declared_model_tolerances": true,
+      "source": "https://cccbdb.nist.gov/exp2x.asp?casno=7664417",
+      "scope": "Selected gas small-molecule B3LYP/aug-cc-pVDZ RRHO property benchmark only; independent general research acceptance is not inferred."
+    }
+  ],
+  "counterpoise_public_models": [
+    {
+      "system": "Water_dimer",
+      "basis": "aug-cc-pvdz",
+      "method": "MP2",
+      "predicted_interaction_ev": -0.18954629963610758,
+      "public_reference_ev": -0.2177,
+      "error_kj_per_mol": 2.716419130110032,
+      "within_declared_2kj_tolerance": false,
+      "reference_sha256": "4617b374df642ac8eb1b1dac30baa19a0fca98f007ce872cfae9aab28c814d4e"
+    },
+    {
+      "system": "Water_dimer",
+      "basis": "aug-cc-pvtz",
+      "method": "MP2",
+      "predicted_interaction_ev": -0.20426213812343225,
+      "public_reference_ev": -0.2177,
+      "error_kj_per_mol": 1.2965565661876715,
+      "within_declared_2kj_tolerance": true,
+      "reference_sha256": "4617b374df642ac8eb1b1dac30baa19a0fca98f007ce872cfae9aab28c814d4e"
+    },
+    {
+      "system": "Ammonia_dimer",
+      "basis": "aug-cc-pvdz",
+      "method": "MP2",
+      "predicted_interaction_ev": -0.1161959913349719,
+      "public_reference_ev": -0.1375,
+      "error_kj_per_mol": 2.0555243516028985,
+      "within_declared_2kj_tolerance": false,
+      "reference_sha256": "d0246bed6582fd11d08cf762d54ac3ae01884604e4ede41129efa3c882c313a5"
+    },
+    {
+      "system": "Ammonia_dimer",
+      "basis": "aug-cc-pvtz",
+      "method": "MP2",
+      "predicted_interaction_ev": -0.13027575135023428,
+      "public_reference_ev": -0.1375,
+      "error_kj_per_mol": 0.6970340303139481,
+      "within_declared_2kj_tolerance": true,
+      "reference_sha256": "d0246bed6582fd11d08cf762d54ac3ae01884604e4ede41129efa3c882c313a5"
+    },
+    {
+      "system": "Methane_dimer",
+      "basis": "aug-cc-pvdz",
+      "method": "MP2",
+      "predicted_interaction_ev": -0.016958540374084848,
+      "public_reference_ev": -0.023,
+      "error_kj_per_mol": 0.5829122385159312,
+      "within_declared_2kj_tolerance": true,
+      "reference_sha256": "825371df2781cfa0fcf6884af8fa6bef3a6ed50fbeaf8f5f4d2c8f329134a30a"
+    },
+    {
+      "system": "Methane_dimer",
+      "basis": "aug-cc-pvtz",
+      "method": "MP2",
+      "predicted_interaction_ev": -0.01994657394757454,
+      "public_reference_ev": -0.023,
+      "error_kj_per_mol": 0.29461082678220746,
+      "within_declared_2kj_tolerance": true,
+      "reference_sha256": "825371df2781cfa0fcf6884af8fa6bef3a6ed50fbeaf8f5f4d2c8f329134a30a"
+    }
+  ],
+  "md_current_run": {
+    "passed": true,
+    "scope": "649 rigid TIP3P molecules; CPU PME, .9 nm real-space cutoffs with analytic LJ energy/pressure tail; 50 ps NVT + 100 ps NPT equilibration + 500 ps production per independent velocity/thermostat seed. Not protein/membrane/ligand convergence or general force-field accuracy.",
+    "replicas": [
+      {
+        "seed": 17389,
+        "degrees_of_freedom": 3891.0,
+        "temperature_K": 300.0297551482,
+        "kinetic_variance_ratio": 0.9799401917286034,
+        "density_kg_m3": 983.955365388,
+        "density_half_difference_kg_m3": 1.3039754543999607,
+        "block_means_50ps": {
+          "density": [
+            983.260095076,
+            985.0718772140001,
+            981.79842638,
+            984.281754152,
+            982.1047354819999,
+            983.88638206,
+            985.8301625920001,
+            986.2001492999999,
+            984.4235672479999,
+            982.696504376
+          ],
+          "temperature": [
+            299.96592467,
+            299.503362992,
+            299.550137994,
+            300.545691538,
+            300.10257276400006,
+            299.021224772,
+            300.6713421740001,
+            299.981863292,
+            300.17224529400005,
+            300.78318599199997
+          ],
+          "pressure": [
+            4.132900937999997,
+            6.241515793999998,
+            -0.40437209799999985,
+            8.06306821,
+            -0.5834444660000031,
+            11.227525462000003,
+            -4.558966286000003,
+            7.91856184,
+            -2.4182528800000003,
+            -7.683575305999995
+          ]
+        },
+        "block_sem": {
+          "density": 0.4746503756486809,
+          "temperature": 0.17643730235073365,
+          "pressure": 1.9660183398413662
+        },
+        "block_independence_assumed_not_proven": true
+      },
+      {
+        "seed": 28183,
+        "degrees_of_freedom": 3891.0,
+        "temperature_K": 300.00483432780004,
+        "kinetic_variance_ratio": 1.0305760601903327,
+        "density_kg_m3": 985.0404735964,
+        "density_half_difference_kg_m3": 0.9141229871997893,
+        "block_means_50ps": {
+          "density": [
+            985.7810962079999,
+            983.346501706,
+            984.222849364,
+            987.3397683239999,
+            986.797459848,
+            983.389262692,
+            984.00838904,
+            986.701602518,
+            983.3931511220001,
+            985.4246551419999
+          ],
+          "temperature": [
+            299.83653008,
+            300.90539208599995,
+            300.21203363399997,
+            298.850436874,
+            300.277183576,
+            300.54982623999996,
+            300.091056324,
+            299.80283368799996,
+            300.815531174,
+            298.707519602
+          ],
+          "pressure": [
+            3.4673931019999986,
+            -8.697615671999996,
+            -24.10530587,
+            -4.026125939999998,
+            10.231425498000002,
+            -9.016472428,
+            -3.0040297460000027,
+            5.659237441999998,
+            -1.735704539999997,
+            24.294077119999997
+          ]
+        },
+        "block_sem": {
+          "density": 0.49298006504155284,
+          "temperature": 0.23510232505571477,
+          "pressure": 4.083006567896703
+        },
+        "block_independence_assumed_not_proven": true
+      },
+      {
+        "seed": 40751,
+        "degrees_of_freedom": 3891.0,
+        "temperature_K": 300.0672046988,
+        "kinetic_variance_ratio": 0.9730262243305112,
+        "density_kg_m3": 983.7802695178,
+        "density_half_difference_kg_m3": 0.3588308348001874,
+        "block_means_50ps": {
+          "density": [
+            983.72121849,
+            984.415367536,
+            984.80416883,
+            984.250310558,
+            982.607359262,
+            984.612319192,
+            985.68001049,
+            982.9085553240001,
+            981.4145706759999,
+            983.38881482
+          ],
+          "temperature": [
+            300.460433662,
+            300.19015575199995,
+            300.427858888,
+            300.55965529200006,
+            300.249487372,
+            300.43427000200006,
+            299.846714866,
+            299.60389512999996,
+            299.593014826,
+            299.306561198
+          ],
+          "pressure": [
+            -7.618208753999999,
+            9.344511876,
+            2.247829763999995,
+            12.434229946,
+            -5.913352036000002,
+            8.467020334000006,
+            -10.942481202000003,
+            1.669879375999997,
+            5.528709923999998,
+            -0.2551885299999999
+          ]
+        },
+        "block_sem": {
+          "density": 0.3924685297185569,
+          "temperature": 0.14051472889821243,
+          "pressure": 2.4550337012694845
+        },
+        "block_independence_assumed_not_proven": true
+      }
+    ],
+    "nve_pair": [
+      {
+        "dt_ps": 0.001,
+        "energy_sd_kj_mol": 10.00279256630331,
+        "drift": {
+          "quantity": "total",
+          "slope_kj_mol_ps": 0.3457480066210436,
+          "slope_kj_mol_atom_ns": 0.1775798698618611,
+          "assumption": "OLS descriptive drift over the specified interval; no independent-frame uncertainty claim."
+        }
+      },
+      {
+        "dt_ps": 0.0005,
+        "energy_sd_kj_mol": 4.503465667399893,
+        "drift": {
+          "quantity": "total",
+          "slope_kj_mol_ps": 0.15550887632286842,
+          "slope_kj_mol_atom_ns": 0.07987102019664531,
+          "assumption": "OLS descriptive drift over the specified interval; no independent-frame uncertainty claim."
+        }
+      }
+    ]
+  },
+  "md_strict_time_step": {
+    "passed": false,
+    "protocol": {
+      "duration_ps": 100,
+      "time_steps_ps": [
+        0.002,
+        0.001,
+        0.0005
+      ],
+      "same_initial_positions_velocities_box": true,
+      "manual_neighbor_radius_nm": 1.2,
+      "nstlist": 10,
+      "ewald_rtol": 1e-08,
+      "fourierspacing_nm": 0.08,
+      "pme_order": 6,
+      "quadratic_sd_ratio_bounds": [
+        2.8,
+        5.2
+      ],
+      "finest_drift_limit_kj_mol_atom_ns": 0.02,
+      "scope": "Numerical TIP3P NVE sensitivity, fixed manual neighbor radius and tighter PME in the installed engine precision. No thermostat, force-field refit or experimental validation."
+    },
+    "checks": [
+      {
+        "name": "all three matched physical durations complete",
+        "passed": true
+      },
+      {
+        "name": "both raw energy SD ratios agree with dt squared within declared range",
+        "passed": false,
+        "observed": [
+          3.4255306646567414,
+          1.1369490096166721
+        ]
+      },
+      {
+        "name": "finest strict-run energy drift below declared bound",
+        "passed": true,
+        "observed": -0.004769439813833787
+      }
+    ],
+    "rows": [
+      {
+        "dt_ps": 0.002,
+        "total_energy_sd_kj_mol": 1.3885252474863952,
+        "ols_detrended_sd_kj_mol": 1.3808461423630274,
+        "slope_kj_mol_atom_ns": 0.0025926565732497533,
+        "samples": 2001,
+        "duration_ps": 100.0,
+        "source_xvg_sha256": "1e50f3ffb0f15851b503e1ecacc40156e4c66cee00433ea970cfc88b440da33b"
+      },
+      {
+        "dt_ps": 0.001,
+        "total_energy_sd_kj_mol": 0.40534602764256195,
+        "ols_detrended_sd_kj_mol": 0.35456864208658784,
+        "slope_kj_mol_atom_ns": 0.003492341208211255,
+        "samples": 2001,
+        "duration_ps": 100.0,
+        "source_xvg_sha256": "8f57ad9c6e3a2fd71567bd72a025389c1f1f5acc23d5033d90c6c3a3cd0fb59a"
+      },
+      {
+        "dt_ps": 0.0005,
+        "total_energy_sd_kj_mol": 0.35652085028793534,
+        "ols_detrended_sd_kj_mol": 0.234818207904724,
+        "slope_kj_mol_atom_ns": -0.004769439813833787,
+        "samples": 2001,
+        "duration_ps": 100.0,
+        "source_xvg_sha256": "fdaf89dd103d1caefb40a961c40342385b4f3f695e168a833e89275b38e2d019"
+      }
+    ]
+  },
+  "cleanup": {
+    "status": "deferred_by_explicit_user_request",
+    "decision": "暂不删除，继续科研验证",
+    "live_files_deleted": false,
+    "review": "exports/research_acceptance_20261104/cleanup-reviewed/REVIEW.txt"
+  },
+  "original_workstreams": {
+    "count": 30,
+    "source": "docs/workbench/SCIENTIFIC-ROADMAP.json",
+    "status": "原有范围保留，不能由本次示例一并验收"
+  },
+  "ester_comparison_points": 65,
+  "md_double_precision_comparison": {
+    "passed": true,
+    "rows": [
+      {
+        "dt_ps": 0.002,
+        "total_energy_sd_kj_mol": 1.372926938827107,
+        "ols_detrended_sd_kj_mol": 1.3727208667055801,
+        "slope_kj_mol_atom_ns": -0.00042289360844994936,
+        "samples": 2001,
+        "duration_ps": 100.0,
+        "source_xvg_sha256": "7daf580eed5a81b23753fdcc9ce0fe51123d307eca3502a3f37bbcfc5f1e2a82"
+      },
+      {
+        "dt_ps": 0.001,
+        "total_energy_sd_kj_mol": 0.3409564748953245,
+        "ols_detrended_sd_kj_mol": 0.3409558284955828,
+        "slope_kj_mol_atom_ns": 1.1803585127494314e-05,
+        "samples": 2001,
+        "duration_ps": 100.0,
+        "source_xvg_sha256": "d7b78c47e292f36949922569f88a4a076f84f383d34d13b7902a1d6365d28edf"
+      },
+      {
+        "dt_ps": 0.0005,
+        "total_energy_sd_kj_mol": 0.08511277982990989,
+        "ols_detrended_sd_kj_mol": 0.08496350070133578,
+        "slope_kj_mol_atom_ns": 8.958194892612249e-05,
+        "samples": 2001,
+        "duration_ps": 100.0,
+        "source_xvg_sha256": "4688c44fa511bd629912545eeac82b5e4bad74050d635c06055f36757019294b"
+      }
+    ],
+    "checks": [
+      {
+        "name": "all three matched physical durations complete",
+        "passed": true
+      },
+      {
+        "name": "both raw energy SD ratios agree with dt squared within declared range",
+        "passed": true,
+        "observed": [
+          4.026692671692488,
+          4.00593748173535
+        ]
+      },
+      {
+        "name": "finest strict-run energy drift below declared bound",
+        "passed": true,
+        "observed": 8.958194892612249e-05
+      }
+    ],
+    "scope": "现有 CPU 双精度引擎的列出条件；默认混合精度严格检查仍未通过。两种构建还存在编译器/FFT/MPI 差别，不能把差异唯一归因于精度。"
+  },
+  "previous_acceptance": {
+    "path": "docs/workbench/DOMAIN-ACCEPTANCE-0.12.0.dev7.json",
+    "sha256": "fb7bcb6028f11ba8c78653616b5e984cdd11e4982555178930cbf7da7c90340c",
+    "scope": "Named bounded evidence. Historical evidence is not represented as rerun."
+  },
+  "reaction_barrier_model_comparison": [
+    {
+      "method": "HF",
+      "electronic_barrier_kj_mol": 21.194853536120455,
+      "same_geometry_reference_error_kj_mol": -2.821454880443497,
+      "within_declared_2kj_mol": false
+    },
+    {
+      "method": "PBE",
+      "electronic_barrier_kj_mol": 21.414639145180946,
+      "same_geometry_reference_error_kj_mol": -2.601669271383006,
+      "within_declared_2kj_mol": false
+    },
+    {
+      "method": "B3LYP",
+      "electronic_barrier_kj_mol": 19.63958388234901,
+      "same_geometry_reference_error_kj_mol": -4.37672453421494,
+      "within_declared_2kj_mol": false
+    },
+    {
+      "method": "PBE0",
+      "electronic_barrier_kj_mol": 20.815937132086567,
+      "same_geometry_reference_error_kj_mol": -3.2003712844773844,
+      "within_declared_2kj_mol": false
+    }
+  ],
+  "current_scientific_review_scope": "Local numerical/model validation only, not independent human review or experiment.",
+  "correlated_same_geometry_model_comparison": {
+    "method": "CCSD",
+    "basis": "aug-cc-pvtz",
+    "reference": "CCSD(T)/aug-cc-pVQZ benchmark-only same-geometry",
+    "error_kj_mol": -0.4862271127929283,
+    "within_declared_2kj_mol": true,
+    "basis_and_model_gates_passed": true
+  },
+  "augmented_qz_refinement": [
+    {
+      "method": "MP2",
+      "tz_barrier_kj_mol": 19.80759093740817,
+      "qz_barrier_kj_mol": 19.808391230451697,
+      "change_kj_mol": 0.0008002930435289102,
+      "passed": true
+    },
+    {
+      "method": "CCSD",
+      "tz_barrier_kj_mol": 21.29957918162886,
+      "qz_barrier_kj_mol": 21.3165685153178,
+      "change_kj_mol": 0.016989333688940178,
+      "passed": true
+    },
+    {
+      "method": "CCSD(T)",
+      "tz_barrier_kj_mol": 21.760400079163844,
+      "qz_barrier_kj_mol": 21.78580629442179,
+      "change_kj_mol": 0.025406215257945064,
+      "passed": true
+    }
+  ],
+  "retained_failed_basis_refinement": [
+    {
+      "path": "exports/research_correlated_20261104/correlated-numerical/result.json",
+      "sha256": "84a5d842848b25b8a2dd93defa18ae636f3a12902166f3975edcc4e40a44e365",
+      "scope": "Named bounded evidence; historical sources are not represented as rerun."
+    },
+    {
+      "path": "exports/research_correlated_20261104/correlated-basis-refinement/result.json",
+      "sha256": "528c88e064726dec947f2366295d77cc9b0bb824eb17124f537023ab37a883d6",
+      "scope": "Named bounded evidence; historical sources are not represented as rerun."
+    },
+    {
+      "path": "exports/research_correlated_20261104/correlated-basis-refinement-reviewed/result.json",
+      "sha256": "cd7d8e135738ee4b423888bf17af2738421ed8a7b4dd03506b630759e31d488b",
+      "scope": "Named bounded evidence; historical sources are not represented as rerun."
+    }
+  ],
+  "vertical_excitation_model_comparison": [
+    {
+      "method": "HF",
+      "response": "TDA",
+      "systems": 3,
+      "mae_ev": 0.8391091075129906,
+      "largest_abs_error_ev": 1.0667416110123566,
+      "bounded_model_gate_passed": false
+    },
+    {
+      "method": "PBE",
+      "response": "TDA",
+      "systems": 3,
+      "mae_ev": 0.8069436447511148,
+      "largest_abs_error_ev": 1.2025020250915013,
+      "bounded_model_gate_passed": false
+    },
+    {
+      "method": "B3LYP",
+      "response": "TDA",
+      "systems": 3,
+      "mae_ev": 0.452048599482383,
+      "largest_abs_error_ev": 0.6860441874542733,
+      "bounded_model_gate_passed": false
+    },
+    {
+      "method": "PBE0",
+      "response": "TDA",
+      "systems": 3,
+      "mae_ev": 0.2794203515653364,
+      "largest_abs_error_ev": 0.42756433860564513,
+      "bounded_model_gate_passed": false
+    },
+    {
+      "method": "CAM-B3LYP",
+      "response": "TDA",
+      "systems": 3,
+      "mae_ev": 0.2947499028473379,
+      "largest_abs_error_ev": 0.4756732142753144,
+      "bounded_model_gate_passed": false
+    },
+    {
+      "method": "WB97X",
+      "response": "TDA",
+      "systems": 3,
+      "mae_ev": 0.05241740930458031,
+      "largest_abs_error_ev": 0.12862215123983844,
+      "bounded_model_gate_passed": true
+    },
+    {
+      "method": "HF",
+      "response": "TD",
+      "systems": 3,
+      "mae_ev": 0.7561518376711566,
+      "largest_abs_error_ev": 1.0198201921770513,
+      "bounded_model_gate_passed": false
+    },
+    {
+      "method": "PBE",
+      "response": "TD",
+      "systems": 3,
+      "mae_ev": 0.8230585975264589,
+      "largest_abs_error_ev": 1.2137040486024882,
+      "bounded_model_gate_passed": false
+    },
+    {
+      "method": "B3LYP",
+      "response": "TD",
+      "systems": 3,
+      "mae_ev": 0.4703273754768724,
+      "largest_abs_error_ev": 0.6999688110819964,
+      "bounded_model_gate_passed": false
+    },
+    {
+      "method": "PBE0",
+      "response": "TD",
+      "systems": 3,
+      "mae_ev": 0.29921612818297644,
+      "largest_abs_error_ev": 0.4409403209056011,
+      "bounded_model_gate_passed": false
+    },
+    {
+      "method": "CAM-B3LYP",
+      "response": "TD",
+      "systems": 3,
+      "mae_ev": 0.3172961527416642,
+      "largest_abs_error_ev": 0.4937844920298273,
+      "bounded_model_gate_passed": false
+    },
+    {
+      "method": "WB97X",
+      "response": "TD",
+      "systems": 3,
+      "mae_ev": 0.05761315602234666,
+      "largest_abs_error_ev": 0.14779018680127276,
+      "bounded_model_gate_passed": true
+    }
+  ],
+  "vertical_excitation_protocol": {
+    "absolute_error_limit_ev": 0.3,
+    "mae_limit_ev": 0.2,
+    "systems": [
+      "water",
+      "ammonia",
+      "formaldehyde"
+    ],
+    "reference": "QUEST#1 TBE/aug-cc-pVTZ at exact CC3 ground-state geometries",
+    "experimental": false,
+    "exploratory_no_held_out_test": true
+  }
+}

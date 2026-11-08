@@ -1,0 +1,85 @@
+{
+  "interface_version": 1,
+  "moves": [
+    {
+      "original": "/home/rog/.local/opt/czy-aidd-internal-0.33-dev11/app/czy_aidd/ui/molecular_workbench.py",
+      "authoritative": "/home/rog/.local/opt/czy-molcpmpass/czy_science/ui/molecular_workbench.py",
+      "original_sha256": "4ce8e4dd8062f8d3363ba4ecf0659a570d8bf6b17ecde6c32b38f4f76c19b2b5",
+      "backup": "/home/rog/.local/opt/czy-molcpmpass/backups/20261030_010_completion/provider/ui/molecular_workbench.py"
+    },
+    {
+      "original": "/home/rog/.local/opt/czy-aidd-internal-0.33-dev11/app/czy_aidd/ui/result_report.py",
+      "authoritative": "/home/rog/.local/opt/czy-molcpmpass/czy_science/ui/result_report.py",
+      "original_sha256": "e9b73b9c57c917422db7153a2f1e65446fe6c805ed36f8cfe19e9dba1a369a8b",
+      "backup": "/home/rog/.local/opt/czy-molcpmpass/backups/20261030_010_completion/provider/ui/result_report.py"
+    },
+    {
+      "original": "/home/rog/.local/opt/czy-aidd-internal-0.33-dev11/app/czy_aidd/ui/gromacs_trajectory.py",
+      "authoritative": "/home/rog/.local/opt/czy-molcpmpass/czy_science/ui/gromacs_trajectory.py",
+      "original_sha256": "7b13c30fab5caa8c3f5c4a2243c5482704f73bad1562227fc9d4d2146cd1a8e6",
+      "backup": "/home/rog/.local/opt/czy-molcpmpass/backups/20261030_010_completion/provider/ui/gromacs_trajectory.py"
+    },
+    {
+      "original": "/home/rog/.local/opt/czy-aidd-internal-0.33-dev11/app/czy_aidd/services/molecular_workbench.py",
+      "authoritative": "/home/rog/.local/opt/czy-molcpmpass/czy_science/services/molecular_workbench.py",
+      "original_sha256": "7d786ad000fcf42117cb9930bd30886eb842bcf4744fd295f4a1780b0108a05f",
+      "backup": "/home/rog/.local/opt/czy-molcpmpass/backups/20261030_010_completion/provider/services/molecular_workbench.py"
+    },
+    {
+      "original": "/home/rog/.local/opt/czy-aidd-internal-0.33-dev11/app/czy_aidd/services/amber_gromacs_pairs.py",
+      "authoritative": "/home/rog/.local/opt/czy-molcpmpass/czy_science/services/amber_gromacs_pairs.py",
+      "original_sha256": "a5392b582a3483dd8fa688137cdbe9388974cc1a616826b124a04aefb3c0cde6",
+      "backup": "/home/rog/.local/opt/czy-molcpmpass/backups/20261030_010_completion/provider/services/amber_gromacs_pairs.py"
+    },
+    {
+      "original": "/home/rog/.local/opt/czy-aidd-internal-0.33-dev11/app/czy_aidd/services/result_report.py",
+      "authoritative": "/home/rog/.local/opt/czy-molcpmpass/czy_science/services/result_report.py",
+      "original_sha256": "b5520711473c2288a08e8ff07ed270f547e6aa52aa79d1da3a2f2f7ff7b2de01",
+      "backup": "/home/rog/.local/opt/czy-molcpmpass/backups/20261030_010_completion/provider/services/result_report.py"
+    },
+    {
+      "original": "/home/rog/.local/opt/czy-aidd-internal-0.33-dev11/app/czy_aidd/services/gromacs_view_trajectory.py",
+      "authoritative": "/home/rog/.local/opt/czy-molcpmpass/czy_science/services/gromacs_view_trajectory.py",
+      "original_sha256": "4222619bbb1e8866897ce74592c5c6fe53cc49bfe8030f6f27deffa1373eb0a0",
+      "backup": "/home/rog/.local/opt/czy-molcpmpass/backups/20261030_010_completion/provider/services/gromacs_view_trajectory.py"
+    },
+    {
+      "original": "/home/rog/.local/opt/czy-aidd-internal-0.33-dev11/app/czy_aidd/services/gromacs_view_presentation.py",
+      "authoritative": "/home/rog/.local/opt/czy-molcpmpass/czy_science/services/gromacs_view_presentation.py",
+      "original_sha256": "6abbc19a96641b2e8e3c53597af87ac97a109a65cac22f2187515620d8073ff7",
+      "backup": "/home/rog/.local/opt/czy-molcpmpass/backups/20261030_010_completion/provider/services/gromacs_view_presentation.py"
+    },
+    {
+      "original": "/home/rog/.local/opt/czy-aidd-internal-0.33-dev11/app/czy_aidd/services/gromacs_view_en.json",
+      "authoritative": "/home/rog/.local/opt/czy-molcpmpass/czy_science/services/gromacs_view_en.json",
+      "original_sha256": "81389f50f2c56b890bd4ffc679bc85edb756df24be20398973a63fead4f591d2",
+      "backup": "/home/rog/.local/opt/czy-molcpmpass/backups/20261030_010_completion/provider/services/gromacs_view_en.json"
+    },
+    {
+      "original": "/home/rog/.local/opt/czy-aidd-internal-0.33-dev11/app/czy_aidd/services/gromacs_view_help.json",
+      "authoritative": "/home/rog/.local/opt/czy-molcpmpass/czy_science/services/gromacs_view_help.json",
+      "original_sha256": "d9ba5525c0610824ed857af9d9a2a3c118ef869e70508b85baccbed60cb95a71",
+      "backup": "/home/rog/.local/opt/czy-molcpmpass/backups/20261030_010_completion/provider/services/gromacs_view_help.json"
+    },
+    {
+      "original": "/home/rog/.local/opt/czy-aidd-internal-0.33-dev11/app/czy_aidd/services/result_report_assets/report.css",
+      "authoritative": "/home/rog/.local/opt/czy-molcpmpass/czy_science/services/result_report_assets/report.css",
+      "original_sha256": "d74df3f45fe1b59491cd20bebef9a398f85ec99408c5059a3c3ac71912f71c97",
+      "backup": "/home/rog/.local/opt/czy-molcpmpass/backups/20261030_010_completion/provider/services/result_report_assets/report.css"
+    },
+    {
+      "original": "/home/rog/.local/opt/czy-aidd-internal-0.33-dev11/app/czy_aidd/services/result_report_assets/unlock.html",
+      "authoritative": "/home/rog/.local/opt/czy-molcpmpass/czy_science/services/result_report_assets/unlock.html",
+      "original_sha256": "31edc8344ea647d9596781bb061f8108a9df307c0c61e70bda871f4551b90d39",
+      "backup": "/home/rog/.local/opt/czy-molcpmpass/backups/20261030_010_completion/provider/services/result_report_assets/unlock.html"
+    },
+    {
+      "original": "/home/rog/.local/opt/czy-aidd-internal-0.33-dev11/app/czy_aidd/services/result_report_assets/report.js",
+      "authoritative": "/home/rog/.local/opt/czy-molcpmpass/czy_science/services/result_report_assets/report.js",
+      "original_sha256": "a771c945b32a1f9eda1c1fe834e15ab9a816f90357a042aa1b4fa1d901d51a27",
+      "backup": "/home/rog/.local/opt/czy-molcpmpass/backups/20261030_010_completion/provider/services/result_report_assets/report.js"
+    }
+  ],
+  "aidd_source_tree_modified": false,
+  "installed_compatibility": "Old installed entry paths are symlinks to the single shared implementation; managed AIDD execution controllers are unchanged."
+}

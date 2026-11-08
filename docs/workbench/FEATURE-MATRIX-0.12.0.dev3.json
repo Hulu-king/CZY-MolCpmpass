@@ -1,0 +1,3050 @@
+{
+  "schema_version": 2,
+  "version": "0.12.0.dev3",
+  "source_authority": "/home/rog/.local/opt/czy-molcpmpass",
+  "version_observed_before_work": "0.10.0 (0.8.1 was the earlier handoff observation)",
+  "repository_status": "Authoritative installed tree; no Git repository or applicable AGENTS found in this tree. Installed AIDD development repository and frozen controllers were not modified.",
+  "source_baseline": "backups/20261104_scientific_depth/manifest.json",
+  "validation_levels": [
+    "code",
+    "ui",
+    "dependencies",
+    "real_execution",
+    "numerical_benchmark",
+    "scientific_applicability"
+  ],
+  "features": [
+    {
+      "id": "MD",
+      "name": "经典 GROMACS 项目准备与运行",
+      "entry": "计算 → MD 分步参数 / Docking→MD",
+      "implementation": [
+        "CZY_MolCpmpass.py",
+        "czy_workbench/outputs.py"
+      ],
+      "dependencies": [
+        "GROMACS",
+        "匹配的力场与输入"
+      ],
+      "inputs": [
+        "PDB/GRO、TOP/ITP、MDP、NDX"
+      ],
+      "outputs": [
+        "TPR、GRO、EDR、轨迹、日志与步骤检查"
+      ],
+      "limitations": "完整蛋白/膜长时间平衡与采样收敛没有因本次升级自动通过。",
+      "todo": [
+        "具体研究体系的科研适用性审核待研究者执行；不属于自动科研认证",
+        "独立数值基准尚待按此功能的具体方法设计；现有教学/格式检查不替代"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "已定位当前安装中的实现。",
+          "evidence": [
+            {
+              "path": "CZY_MolCpmpass.py",
+              "sha256": "b7bab8eb4ec4780d5ba5aca8ccdabbc35b73423594ad24496fdc2805e747caec",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_workbench/outputs.py",
+              "sha256": "1a83264965eed98c2111e340abc19665fe5b8f703a845c9e8dbcc3da4ee338f8",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已打开入口/控件；不据此推断完整计算通过。",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "所列界面验收范围与截图"
+            }
+          ]
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：仅指本机所列环境；迁移后须重新核验。",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "9 个本地后端探测；准备环境另有真实教学操作证据"
+            }
+          ]
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：双水纯 CPU 20→40 步与检查点续算；不覆盖所有蛋白生产流程",
+          "evidence": [
+            {
+              "path": "exports/completion_010/recovery_011_first/result.json",
+              "sha256": "128a19d74ae55721ebccdc3870230d065159569fd19d27da1988f2fe3b3feeec",
+              "scope": "双水纯 CPU 20→40 步与检查点续算；不覆盖所有蛋白生产流程"
+            }
+          ]
+        },
+        "numerical_benchmark": {
+          "status": "not_performed",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：未完成独立数值基准。有限数值、正常结束或教学单次运行不替代基准。",
+          "evidence": []
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：尚无覆盖任意研究体系的科研适用性验证；必须按具体模型、参数、采样、误差与研究问题审核。",
+          "evidence": []
+        }
+      },
+      "retained_baseline_version": "0.11.0"
+    },
+    {
+      "id": "DOCK-IMPORT",
+      "name": "已有对接构象导入 → MD 准备",
+      "entry": "计算 → Docking→MD",
+      "implementation": [
+        "CZY_MolCpmpass.py",
+        "czy_docking_pipeline_module.py"
+      ],
+      "dependencies": [
+        "GROMACS",
+        "AmberTools",
+        "明确化学连接与电荷"
+      ],
+      "inputs": [
+        "已有复合物 PDB、配体 SDF/MOL/MOL2"
+      ],
+      "outputs": [
+        "分离结构、准备命令计划、MD 输入"
+      ],
+      "limitations": "此入口导入已有对接结果，本身不是对接搜索引擎；完整对接构象→生产 MD 闭环未验证。",
+      "todo": [
+        "具体研究体系的科研适用性审核待研究者执行；不属于自动科研认证",
+        "独立数值基准尚待按此功能的具体方法设计；现有教学/格式检查不替代"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "已定位当前安装中的实现。",
+          "evidence": [
+            {
+              "path": "CZY_MolCpmpass.py",
+              "sha256": "b7bab8eb4ec4780d5ba5aca8ccdabbc35b73423594ad24496fdc2805e747caec",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_docking_pipeline_module.py",
+              "sha256": "4e9c18e725c2ad97ba3df68598f32a322722a453aa8272d6e709300b4419cfc7",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已打开入口/控件；不据此推断完整计算通过。",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "所列界面验收范围与截图"
+            }
+          ]
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：仅指本机所列环境；迁移后须重新核验。",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "9 个本地后端探测；准备环境另有真实教学操作证据"
+            },
+            {
+              "path": "exports/completion_010/shared_actual/result.json",
+              "sha256": "aed82cd5d970698349c6f9c4ba696ed4985e22718369ed14279ab01a7459dd2b",
+              "scope": "独立准备环境中的已测操作"
+            }
+          ]
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：真实普通复合物准备、全部命令与逐步产物契约编译；完整计划没有执行",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "真实普通复合物准备、全部命令与逐步产物契约编译；完整计划没有执行"
+            }
+          ]
+        },
+        "numerical_benchmark": {
+          "status": "not_performed",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：未完成独立数值基准。有限数值、正常结束或教学单次运行不替代基准。",
+          "evidence": []
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：尚无覆盖任意研究体系的科研适用性验证；必须按具体模型、参数、采样、误差与研究问题审核。",
+          "evidence": []
+        }
+      },
+      "retained_baseline_version": "0.11.0"
+    },
+    {
+      "id": "VINA",
+      "name": "本地分子对接搜索",
+      "entry": "结构、对接与膜体系准备 → 对接",
+      "implementation": [
+        "czy_science/ui/molecular_workbench.py",
+        "czy_science/services/molecular_workbench.py"
+      ],
+      "dependencies": [
+        "Vina",
+        "Meeko",
+        "RDKit"
+      ],
+      "inputs": [
+        "准备好的受体、配体、用户定义搜索盒"
+      ],
+      "outputs": [
+        "对接构象、分值、设置与日志"
+      ],
+      "limitations": "实际搜索位于独立的准备工作台；Vina 分值不是实验亲和力，未验证筛选富集率。",
+      "todo": [
+        "具体研究体系的科研适用性审核待研究者执行；不属于自动科研认证",
+        "独立数值基准尚待按此功能的具体方法设计；现有教学/格式检查不替代"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "已定位当前安装中的实现。",
+          "evidence": [
+            {
+              "path": "czy_science/ui/molecular_workbench.py",
+              "sha256": "3f4c01b8b8efbd804c963e37d918a35dde8f97ee163be53fbec7082de46ae734",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_science/services/molecular_workbench.py",
+              "sha256": "2dbeba963d75e10c9f86bb04e2305d8a4ac67be247299b39a31505da54fdab87",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已打开入口/控件；不据此推断完整计算通过。",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "所列界面验收范围与截图"
+            }
+          ]
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：仅指本机所列环境；迁移后须重新核验。",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "9 个本地后端探测；准备环境另有真实教学操作证据"
+            },
+            {
+              "path": "exports/completion_010/shared_actual/result.json",
+              "sha256": "aed82cd5d970698349c6f9c4ba696ed4985e22718369ed14279ab01a7459dd2b",
+              "scope": "独立准备环境中的已测操作"
+            }
+          ]
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：Vina 普通教学受体/配体实际生成 2 个姿势；低成本功能验收",
+          "evidence": [
+            {
+              "path": "exports/completion_010/shared_actual/result.json",
+              "sha256": "aed82cd5d970698349c6f9c4ba696ed4985e22718369ed14279ab01a7459dd2b",
+              "scope": "Vina 普通教学受体/配体实际生成 2 个姿势；低成本功能验收"
+            }
+          ]
+        },
+        "numerical_benchmark": {
+          "status": "not_performed",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：未完成独立数值基准。有限数值、正常结束或教学单次运行不替代基准。",
+          "evidence": []
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：尚无覆盖任意研究体系的科研适用性验证；必须按具体模型、参数、采样、误差与研究问题审核。",
+          "evidence": []
+        }
+      },
+      "retained_baseline_version": "0.11.0"
+    },
+    {
+      "id": "RDKIT",
+      "name": "小分子读写、连接、电荷和几何",
+      "entry": "结构工作台 / 小分子准备",
+      "implementation": [
+        "czy_workbench/chemistry.py",
+        "czy_workbench/core.py"
+      ],
+      "dependencies": [
+        "RDKit"
+      ],
+      "inputs": [
+        "SMILES、SDF、MOL、标准 MOL2"
+      ],
+      "outputs": [
+        "分子图、原子电荷、结构与映射"
+      ],
+      "limitations": "不从 PDB 猜测形式电荷；MMFF/UFF 优化不解释为反应或量化计算。",
+      "todo": [
+        "具体研究体系的科研适用性审核待研究者执行；不属于自动科研认证"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "已定位当前安装中的实现。",
+          "evidence": [
+            {
+              "path": "czy_workbench/chemistry.py",
+              "sha256": "654b57e3d6ff1fc6d1ca2453016f62bcece80284f83d3e0ae5ba874821742753",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_workbench/core.py",
+              "sha256": "e3bfd13151fb794322f03219d0ba7d383c60014d594dafc5e158afb496ab0f48",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已打开入口/控件；不据此推断完整计算通过。",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "所列界面验收范围与截图"
+            }
+          ]
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：仅指本机所列环境；迁移后须重新核验。",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "9 个本地后端探测；准备环境另有真实教学操作证据"
+            },
+            {
+              "path": "exports/completion_010/shared_actual/result.json",
+              "sha256": "aed82cd5d970698349c6f9c4ba696ed4985e22718369ed14279ab01a7459dd2b",
+              "scope": "独立准备环境中的已测操作"
+            }
+          ]
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：带电 V3000 及多记录 SDF 拒绝；旧教学乙醇准备",
+          "evidence": [
+            {
+              "path": "exports/completion_010/charge_formats/result.json",
+              "sha256": "8afd04d9dfd957accd9fa2e44545317ff6b0b6c9b47b608fbda9c4343ce2597d",
+              "scope": "带电 V3000 及多记录 SDF 拒绝；旧教学乙醇准备"
+            }
+          ]
+        },
+        "numerical_benchmark": {
+          "status": "verified_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：铵离子 +1、甲酸根 -1、两性离子 0 的形式电荷测试",
+          "evidence": [
+            {
+              "path": "exports/completion_010/charge_formats/result.json",
+              "sha256": "8afd04d9dfd957accd9fa2e44545317ff6b0b6c9b47b608fbda9c4343ce2597d",
+              "scope": "铵离子 +1、甲酸根 -1、两性离子 0 的形式电荷测试"
+            }
+          ]
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：尚无覆盖任意研究体系的科研适用性验证；必须按具体模型、参数、采样、误差与研究问题审核。",
+          "evidence": []
+        }
+      },
+      "retained_baseline_version": "0.11.0"
+    },
+    {
+      "id": "EDITOR",
+      "name": "结构编辑、QM 原子与三维显示",
+      "entry": "结构与建模 → 结构工作台",
+      "implementation": [
+        "czy_workbench/ui.py",
+        "czy_workbench/core.py"
+      ],
+      "dependencies": [
+        "RDKit",
+        "PySide6 WebEngine/NGL"
+      ],
+      "inputs": [
+        "PDB/GRO/XYZ、已知连接的分子"
+      ],
+      "outputs": [
+        "另存结构、QM 索引、来源映射"
+      ],
+      "limitations": "编辑坐标或连接不自动同步旧拓扑，必须重新准备匹配体系。",
+      "todo": [
+        "具体研究体系的科研适用性审核待研究者执行；不属于自动科研认证",
+        "独立数值基准尚待按此功能的具体方法设计；现有教学/格式检查不替代"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "已定位当前安装中的实现。",
+          "evidence": [
+            {
+              "path": "czy_workbench/ui.py",
+              "sha256": "7d584722721dd013bcfc923cd9120106d30a053abbeba63d31702f2b34956629",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_workbench/core.py",
+              "sha256": "e3bfd13151fb794322f03219d0ba7d383c60014d594dafc5e158afb496ab0f48",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已打开入口/控件；不据此推断完整计算通过。",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "所列界面验收范围与截图"
+            }
+          ]
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：仅指本机所列环境；迁移后须重新核验。",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "9 个本地后端探测；准备环境另有真实教学操作证据"
+            },
+            {
+              "path": "exports/completion_010/shared_actual/result.json",
+              "sha256": "aed82cd5d970698349c6f9c4ba696ed4985e22718369ed14279ab01a7459dd2b",
+              "scope": "独立准备环境中的已测操作"
+            }
+          ]
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：真实桌面 NGL 显示乙醇 9 个原子、索引及结构编辑契约",
+          "evidence": [
+            {
+              "path": "exports/reliability_090/desktop_completion_010/result.json",
+              "sha256": "f6b400c1db09e93e0df8f183aec5b5dea52856f586bbd571b816883e13b65bfa",
+              "scope": "真实桌面 NGL 显示乙醇 9 个原子、索引及结构编辑契约"
+            }
+          ]
+        },
+        "numerical_benchmark": {
+          "status": "not_performed",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：未完成独立数值基准。有限数值、正常结束或教学单次运行不替代基准。",
+          "evidence": []
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：尚无覆盖任意研究体系的科研适用性验证；必须按具体模型、参数、采样、误差与研究问题审核。",
+          "evidence": []
+        }
+      },
+      "retained_baseline_version": "0.11.0"
+    },
+    {
+      "id": "REPAIR",
+      "name": "普通蛋白检查与修复",
+      "entry": "结构、对接与膜体系准备 → 结构修复",
+      "implementation": [
+        "czy_science/ui/molecular_workbench.py",
+        "czy_science/services/molecular_workbench.py"
+      ],
+      "dependencies": [
+        "PDBFixer/OpenMM"
+      ],
+      "inputs": [
+        "普通蛋白 PDB、用户确认缺失区段"
+      ],
+      "outputs": [
+        "独立修复结构与修复日志"
+      ],
+      "limitations": "补环和质子化不是实验结构验证，复杂辅因子及异常残基需专门准备。",
+      "todo": [
+        "具体研究体系的科研适用性审核待研究者执行；不属于自动科研认证",
+        "独立数值基准尚待按此功能的具体方法设计；现有教学/格式检查不替代"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "已定位当前安装中的实现。",
+          "evidence": [
+            {
+              "path": "czy_science/ui/molecular_workbench.py",
+              "sha256": "3f4c01b8b8efbd804c963e37d918a35dde8f97ee163be53fbec7082de46ae734",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_science/services/molecular_workbench.py",
+              "sha256": "2dbeba963d75e10c9f86bb04e2305d8a4ac67be247299b39a31505da54fdab87",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已打开入口/控件；不据此推断完整计算通过。",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "所列界面验收范围与截图"
+            }
+          ]
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：仅指本机所列环境；迁移后须重新核验。",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "9 个本地后端探测；准备环境另有真实教学操作证据"
+            },
+            {
+              "path": "exports/completion_010/shared_actual/result.json",
+              "sha256": "aed82cd5d970698349c6f9c4ba696ed4985e22718369ed14279ab01a7459dd2b",
+              "scope": "独立准备环境中的已测操作"
+            }
+          ]
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：公开 1CRN 教学结构实际检查与 PDBFixer/OpenMM 修复",
+          "evidence": [
+            {
+              "path": "exports/completion_010/shared_actual/result.json",
+              "sha256": "aed82cd5d970698349c6f9c4ba696ed4985e22718369ed14279ab01a7459dd2b",
+              "scope": "公开 1CRN 教学结构实际检查与 PDBFixer/OpenMM 修复"
+            }
+          ]
+        },
+        "numerical_benchmark": {
+          "status": "not_performed",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：未完成独立数值基准。有限数值、正常结束或教学单次运行不替代基准。",
+          "evidence": []
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：尚无覆盖任意研究体系的科研适用性验证；必须按具体模型、参数、采样、误差与研究问题审核。",
+          "evidence": []
+        }
+      },
+      "retained_baseline_version": "0.11.0"
+    },
+    {
+      "id": "ORIENTATION",
+      "name": "OPM 朝向与膜边界辅助",
+      "entry": "结构、对接与膜体系准备 → OPM",
+      "implementation": [
+        "czy_science/ui/molecular_workbench.py",
+        "czy_science/services/molecular_workbench.py"
+      ],
+      "dependencies": [
+        "NumPy",
+        "OPM 来源结构/边界"
+      ],
+      "inputs": [
+        "结构和明确的膜边界"
+      ],
+      "outputs": [
+        "朝向结构、边界与投影"
+      ],
+      "limitations": "有代码与几何契约测试；未完成真实膜蛋白体系的生产模拟验收。",
+      "todo": [
+        "具体研究体系的科研适用性审核待研究者执行；不属于自动科研认证",
+        "独立数值基准尚待按此功能的具体方法设计；现有教学/格式检查不替代",
+        "完整真实执行闭环尚待专项验证；当前仅记录已发现的实现和入口"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "已定位当前安装中的实现。",
+          "evidence": [
+            {
+              "path": "czy_science/ui/molecular_workbench.py",
+              "sha256": "3f4c01b8b8efbd804c963e37d918a35dde8f97ee163be53fbec7082de46ae734",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_science/services/molecular_workbench.py",
+              "sha256": "2dbeba963d75e10c9f86bb04e2305d8a4ac67be247299b39a31505da54fdab87",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已打开入口/控件；不据此推断完整计算通过。",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "所列界面验收范围与截图"
+            }
+          ]
+        },
+        "dependencies": {
+          "status": "requires_method_specific_check",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已有入口与部分本机后端；所列全部外部参数、许可、模型与具体任务依赖未由 9 项工具探测一并验证。",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "9 个本地后端探测；准备环境另有真实教学操作证据"
+            }
+          ]
+        },
+        "real_execution": {
+          "status": "not_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：未找到该能力完整真实执行通过的证据；不以文件、命令计划或界面替代。",
+          "evidence": []
+        },
+        "numerical_benchmark": {
+          "status": "not_performed",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：未完成独立数值基准。有限数值、正常结束或教学单次运行不替代基准。",
+          "evidence": []
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：尚无覆盖任意研究体系的科研适用性验证；必须按具体模型、参数、采样、误差与研究问题审核。",
+          "evidence": []
+        }
+      },
+      "retained_baseline_version": "0.11.0"
+    },
+    {
+      "id": "MEMBRANE",
+      "name": "膜构建、组分与堆积质量检查",
+      "entry": "结构、对接与膜体系准备 → 膜体系",
+      "implementation": [
+        "czy_science/ui/molecular_workbench.py",
+        "czy_science/services/molecular_workbench.py"
+      ],
+      "dependencies": [
+        "AmberTools",
+        "packmol/packmol-memgen",
+        "脂质参数"
+      ],
+      "inputs": [
+        "结构、脂质组分、盒与随机种子"
+      ],
+      "outputs": [
+        "膜结构、堆积/组成/核心水检查"
+      ],
+      "limitations": "膜构建入口及几何测试已有；真实膜体系完整构建→平衡→科学验收未完成。",
+      "todo": [
+        "具体研究体系的科研适用性审核待研究者执行；不属于自动科研认证",
+        "独立数值基准尚待按此功能的具体方法设计；现有教学/格式检查不替代",
+        "完整真实执行闭环尚待专项验证；当前仅记录已发现的实现和入口"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "已定位当前安装中的实现。",
+          "evidence": [
+            {
+              "path": "czy_science/ui/molecular_workbench.py",
+              "sha256": "3f4c01b8b8efbd804c963e37d918a35dde8f97ee163be53fbec7082de46ae734",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_science/services/molecular_workbench.py",
+              "sha256": "2dbeba963d75e10c9f86bb04e2305d8a4ac67be247299b39a31505da54fdab87",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已打开入口/控件；不据此推断完整计算通过。",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "所列界面验收范围与截图"
+            }
+          ]
+        },
+        "dependencies": {
+          "status": "requires_method_specific_check",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已有入口与部分本机后端；所列全部外部参数、许可、模型与具体任务依赖未由 9 项工具探测一并验证。",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "9 个本地后端探测；准备环境另有真实教学操作证据"
+            },
+            {
+              "path": "exports/completion_010/shared_actual/result.json",
+              "sha256": "aed82cd5d970698349c6f9c4ba696ed4985e22718369ed14279ab01a7459dd2b",
+              "scope": "独立准备环境中的已测操作"
+            }
+          ]
+        },
+        "real_execution": {
+          "status": "not_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：未找到该能力完整真实执行通过的证据；不以文件、命令计划或界面替代。",
+          "evidence": []
+        },
+        "numerical_benchmark": {
+          "status": "not_performed",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：未完成独立数值基准。有限数值、正常结束或教学单次运行不替代基准。",
+          "evidence": []
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：尚无覆盖任意研究体系的科研适用性验证；必须按具体模型、参数、采样、误差与研究问题审核。",
+          "evidence": []
+        }
+      },
+      "retained_baseline_version": "0.11.0"
+    },
+    {
+      "id": "AMBER",
+      "name": "配体参数化与 Amber/GROMACS 组装",
+      "entry": "准备工作台 → Amber / 力场组装",
+      "implementation": [
+        "czy_science/services/molecular_workbench.py",
+        "czy_science/services/amber_gromacs_pairs.py"
+      ],
+      "dependencies": [
+        "AmberTools",
+        "ParmEd"
+      ],
+      "inputs": [
+        "明确连接、电荷、力场与结构"
+      ],
+      "outputs": [
+        "PRMTOP/INPCRD、TOP/ITP/GRO、来源记录"
+      ],
+      "limitations": "没有验证所有有机、金属、共价或非标准参数；转换后仍需方法核查。",
+      "todo": [
+        "具体研究体系的科研适用性审核待研究者执行；不属于自动科研认证",
+        "独立数值基准尚待按此功能的具体方法设计；现有教学/格式检查不替代"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "已定位当前安装中的实现。",
+          "evidence": [
+            {
+              "path": "czy_science/services/molecular_workbench.py",
+              "sha256": "2dbeba963d75e10c9f86bb04e2305d8a4ac67be247299b39a31505da54fdab87",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_science/services/amber_gromacs_pairs.py",
+              "sha256": "a5392b582a3483dd8fa688137cdbe9388974cc1a616826b124a04aefb3c0cde6",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已打开入口/控件；不据此推断完整计算通过。",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "所列界面验收范围与截图"
+            }
+          ]
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：仅指本机所列环境；迁移后须重新核验。",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "9 个本地后端探测；准备环境另有真实教学操作证据"
+            },
+            {
+              "path": "exports/completion_010/shared_actual/result.json",
+              "sha256": "aed82cd5d970698349c6f9c4ba696ed4985e22718369ed14279ab01a7459dd2b",
+              "scope": "独立准备环境中的已测操作"
+            }
+          ]
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：教学乙醇实际参数化，9 原子及原始电荷路径；默认不修正舍入电荷",
+          "evidence": [
+            {
+              "path": "exports/completion_010/shared_actual/result.json",
+              "sha256": "aed82cd5d970698349c6f9c4ba696ed4985e22718369ed14279ab01a7459dd2b",
+              "scope": "教学乙醇实际参数化，9 原子及原始电荷路径；默认不修正舍入电荷"
+            }
+          ]
+        },
+        "numerical_benchmark": {
+          "status": "not_performed",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：未完成独立数值基准。有限数值、正常结束或教学单次运行不替代基准。",
+          "evidence": []
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：尚无覆盖任意研究体系的科研适用性验证；必须按具体模型、参数、采样、误差与研究问题审核。",
+          "evidence": []
+        }
+      },
+      "retained_baseline_version": "0.11.0"
+    },
+    {
+      "id": "CP2K",
+      "name": "CP2K 自定义输入与引用文件",
+      "entry": "QM/MM 与 CP2K → 独立计算",
+      "implementation": [
+        "czy_workbench/ui.py",
+        "czy_workbench/core.py",
+        "czy_workbench/quality.py"
+      ],
+      "dependencies": [
+        "CP2K",
+        "CP2K 数据目录"
+      ],
+      "inputs": [
+        "自定义 INP、坐标、基组、势函数与 includes"
+      ],
+      "outputs": [
+        "原始输出、能量、输入引用/修改证据、方法状态"
+      ],
+      "limitations": "完整输入执行通道不等于具备任意反应向导；方法、基组及势函数准确度需研究验证。",
+      "todo": [
+        "具体研究体系的科研适用性审核待研究者执行；不属于自动科研认证",
+        "独立数值基准尚待按此功能的具体方法设计；现有教学/格式检查不替代"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "已定位当前安装中的实现。",
+          "evidence": [
+            {
+              "path": "czy_workbench/ui.py",
+              "sha256": "7d584722721dd013bcfc923cd9120106d30a053abbeba63d31702f2b34956629",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_workbench/core.py",
+              "sha256": "e3bfd13151fb794322f03219d0ba7d383c60014d594dafc5e158afb496ab0f48",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_workbench/quality.py",
+              "sha256": "07a514077d2124846173cca3761aaeef02a215967fadfd2b04a18308271e759e",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已打开入口/控件；不据此推断完整计算通过。",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "所列界面验收范围与截图"
+            }
+          ]
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：仅指本机所列环境；迁移后须重新核验。",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "9 个本地后端探测；准备环境另有真实教学操作证据"
+            }
+          ]
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：实际水分子能量/力输入闭环，SCF/结束/有限数值检查",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "实际水分子能量/力输入闭环，SCF/结束/有限数值检查"
+            }
+          ]
+        },
+        "numerical_benchmark": {
+          "status": "not_performed",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：未完成独立数值基准。有限数值、正常结束或教学单次运行不替代基准。",
+          "evidence": []
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：尚无覆盖任意研究体系的科研适用性验证；必须按具体模型、参数、采样、误差与研究问题审核。",
+          "evidence": []
+        }
+      },
+      "retained_baseline_version": "0.11.0"
+    },
+    {
+      "id": "CP2K-METHOD",
+      "name": "CP2K GEO_OPT / MD 方法结果摘要",
+      "entry": "QM/MM 与 CP2K → 自定义输入",
+      "implementation": [
+        "czy_workbench/quality.py",
+        "czy_workbench/ui.py"
+      ],
+      "dependencies": [
+        "CP2K"
+      ],
+      "inputs": [
+        "明确 RUN_TYPE 与步数等输入"
+      ],
+      "outputs": [
+        "SCF/优化/MD 覆盖观察与限制"
+      ],
+      "limitations": "优化结束标记不证明 Hessian 或全局最低点；短 MD 不证明能量守恒或平衡。",
+      "todo": [
+        "具体研究体系的科研适用性审核待研究者执行；不属于自动科研认证",
+        "独立数值基准尚待按此功能的具体方法设计；现有教学/格式检查不替代"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "已定位当前安装中的实现。",
+          "evidence": [
+            {
+              "path": "czy_workbench/quality.py",
+              "sha256": "07a514077d2124846173cca3761aaeef02a215967fadfd2b04a18308271e759e",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_workbench/ui.py",
+              "sha256": "7d584722721dd013bcfc923cd9120106d30a053abbeba63d31702f2b34956629",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已打开入口/控件；不据此推断完整计算通过。",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "所列界面验收范围与截图"
+            }
+          ]
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：仅指本机所列环境；迁移后须重新核验。",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "9 个本地后端探测；准备环境另有真实教学操作证据"
+            }
+          ]
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：保留的水 GEO_OPT 和 2 步 MD 真实输出，并由当前解析器复核",
+          "evidence": [
+            {
+              "path": "exports/completion_010/methods_actual/result.json",
+              "sha256": "5e0545f2a84f06ac2223e1a0f9f8232973a02d041399c0320f7ccfc038afdb8f",
+              "scope": "保留的水 GEO_OPT 和 2 步 MD 真实输出，并由当前解析器复核"
+            }
+          ]
+        },
+        "numerical_benchmark": {
+          "status": "not_performed",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：未完成独立数值基准。有限数值、正常结束或教学单次运行不替代基准。",
+          "evidence": []
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：尚无覆盖任意研究体系的科研适用性验证；必须按具体模型、参数、采样、误差与研究问题审核。",
+          "evidence": []
+        }
+      },
+      "retained_baseline_version": "0.11.0"
+    },
+    {
+      "id": "QMMM",
+      "name": "GROMACS–CP2K QM/MM",
+      "entry": "QM/MM 与 CP2K → 联合计算",
+      "implementation": [
+        "czy_workbench/ui.py",
+        "czy_workbench/core.py"
+      ],
+      "dependencies": [
+        "GROMACS–CP2K",
+        "CP2K 数据与严格 QM 索引"
+      ],
+      "inputs": [
+        "GRO/PDB、TOP、MDP、NDX、QM 电荷/多重度"
+      ],
+      "outputs": [
+        "TPR、QM/MM EDR/日志、CP2K 输出"
+      ],
+      "limitations": "仅能量/力接口教学，不覆盖酶反应、断键边界及生产 QM/MM 采样。",
+      "todo": [
+        "具体研究体系的科研适用性审核待研究者执行；不属于自动科研认证",
+        "独立数值基准尚待按此功能的具体方法设计；现有教学/格式检查不替代"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "已定位当前安装中的实现。",
+          "evidence": [
+            {
+              "path": "czy_workbench/ui.py",
+              "sha256": "7d584722721dd013bcfc923cd9120106d30a053abbeba63d31702f2b34956629",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_workbench/core.py",
+              "sha256": "e3bfd13151fb794322f03219d0ba7d383c60014d594dafc5e158afb496ab0f48",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已打开入口/控件；不据此推断完整计算通过。",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "所列界面验收范围与截图"
+            }
+          ]
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：仅指本机所列环境；迁移后须重新核验。",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "9 个本地后端探测；准备环境另有真实教学操作证据"
+            }
+          ]
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：双水零步能量/力实际接口闭环；逐步 TPR/EDR 和数值检查",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "双水零步能量/力实际接口闭环；逐步 TPR/EDR 和数值检查"
+            }
+          ]
+        },
+        "numerical_benchmark": {
+          "status": "not_performed",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：未完成独立数值基准。有限数值、正常结束或教学单次运行不替代基准。",
+          "evidence": []
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：尚无覆盖任意研究体系的科研适用性验证；必须按具体模型、参数、采样、误差与研究问题审核。",
+          "evidence": []
+        }
+      },
+      "retained_baseline_version": "0.11.0"
+    },
+    {
+      "id": "GPU",
+      "name": "普通 MD / CP2K GPU 后端选择",
+      "entry": "环境设置 / QM/MM 后端",
+      "implementation": [
+        "czy_workbench/core.py",
+        "czy_workbench/ui.py"
+      ],
+      "dependencies": [
+        "对应 CUDA 二进制、驱动、库与 GPU"
+      ],
+      "inputs": [
+        "匹配 CPU/GPU 的同一输入"
+      ],
+      "outputs": [
+        "编译能力、历史验证身份与实际运行记录"
+      ],
+      "limitations": "历史 GPU 记录需与当前二进制哈希匹配；本版未重新做 GPU 性能基准，不承诺更快。",
+      "todo": [
+        "具体研究体系的科研适用性审核待研究者执行；不属于自动科研认证",
+        "独立数值基准尚待按此功能的具体方法设计；现有教学/格式检查不替代",
+        "完整真实执行闭环尚待专项验证；当前仅记录已发现的实现和入口"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "已定位当前安装中的实现。",
+          "evidence": [
+            {
+              "path": "czy_workbench/core.py",
+              "sha256": "e3bfd13151fb794322f03219d0ba7d383c60014d594dafc5e158afb496ab0f48",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_workbench/ui.py",
+              "sha256": "7d584722721dd013bcfc923cd9120106d30a053abbeba63d31702f2b34956629",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已打开入口/控件；不据此推断完整计算通过。",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "所列界面验收范围与截图"
+            }
+          ]
+        },
+        "dependencies": {
+          "status": "requires_method_specific_check",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已有入口与部分本机后端；所列全部外部参数、许可、模型与具体任务依赖未由 9 项工具探测一并验证。",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "9 个本地后端探测；准备环境另有真实教学操作证据"
+            }
+          ]
+        },
+        "real_execution": {
+          "status": "not_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：未找到该能力完整真实执行通过的证据；不以文件、命令计划或界面替代。",
+          "evidence": []
+        },
+        "numerical_benchmark": {
+          "status": "not_performed",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：未完成独立数值基准。有限数值、正常结束或教学单次运行不替代基准。",
+          "evidence": []
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：尚无覆盖任意研究体系的科研适用性验证；必须按具体模型、参数、采样、误差与研究问题审核。",
+          "evidence": []
+        }
+      },
+      "retained_baseline_version": "0.11.0"
+    },
+    {
+      "id": "PLUMED-DRIVER",
+      "name": "PLUMED 轨迹 CV 计算",
+      "entry": "计算 → PLUMED → driver",
+      "implementation": [
+        "czy_workbench/ui.py",
+        "czy_workbench/core.py"
+      ],
+      "dependencies": [
+        "PLUMED"
+      ],
+      "inputs": [
+        "XYZ/XTC/TRR、PLUMED 输入和长度单位"
+      ],
+      "outputs": [
+        "COLVAR 与质量记录"
+      ],
+      "limitations": "CV 定义、周期盒、质量与轨迹一致性仍需按具体方法设计。",
+      "todo": [
+        "具体研究体系的科研适用性审核待研究者执行；不属于自动科研认证"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "已定位当前安装中的实现。",
+          "evidence": [
+            {
+              "path": "czy_workbench/ui.py",
+              "sha256": "7d584722721dd013bcfc923cd9120106d30a053abbeba63d31702f2b34956629",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_workbench/core.py",
+              "sha256": "e3bfd13151fb794322f03219d0ba7d383c60014d594dafc5e158afb496ab0f48",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已打开入口/控件；不据此推断完整计算通过。",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "所列界面验收范围与截图"
+            }
+          ]
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：仅指本机所列环境；迁移后须重新核验。",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "9 个本地后端探测；准备环境另有真实教学操作证据"
+            }
+          ]
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：真实 driver 执行两帧普通双原子教学轨迹",
+          "evidence": [
+            {
+              "path": "exports/reliability_090/desktop_completion_010/result.json",
+              "sha256": "f6b400c1db09e93e0df8f183aec5b5dea52856f586bbd571b816883e13b65bfa",
+              "scope": "真实 driver 执行两帧普通双原子教学轨迹"
+            }
+          ]
+        },
+        "numerical_benchmark": {
+          "status": "verified_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：两个已知距离 1 Å、2 Å，容差 1e-6 Å",
+          "evidence": [
+            {
+              "path": "exports/reliability_090/desktop_completion_010/result.json",
+              "sha256": "f6b400c1db09e93e0df8f183aec5b5dea52856f586bbd571b816883e13b65bfa",
+              "scope": "两个已知距离 1 Å、2 Å，容差 1e-6 Å"
+            }
+          ]
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：尚无覆盖任意研究体系的科研适用性验证；必须按具体模型、参数、采样、误差与研究问题审核。",
+          "evidence": []
+        }
+      },
+      "retained_baseline_version": "0.11.0"
+    },
+    {
+      "id": "PLUMED-FES",
+      "name": "FES 重建、诊断与人工审核",
+      "entry": "PLUMED sum_hills / 统计比较 / 任务审核",
+      "implementation": [
+        "czy_workbench/scientific_workflow.py",
+        "czy_workbench/research_ui.py",
+        "czy_workbench/research.py"
+      ],
+      "dependencies": [
+        "PLUMED",
+        "明确的 FES 单位与可比网格"
+      ],
+      "inputs": [
+        "HILLS、FES 列选择、诊断证据与人工判断"
+      ],
+      "outputs": [
+        "追加式重建/诊断/审核事件、证据失效状态"
+      ],
+      "limitations": "自动验收中的审核决定只测试流程；没有生产研究的人工科学批准。1D 同网格差异不证明收敛。",
+      "todo": [
+        "具体研究体系的科研适用性审核待研究者执行；不属于自动科研认证",
+        "独立数值基准尚待按此功能的具体方法设计；现有教学/格式检查不替代"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "已定位当前安装中的实现。",
+          "evidence": [
+            {
+              "path": "czy_workbench/scientific_workflow.py",
+              "sha256": "61af7eb5b431e23bbd49cc0a3dec41f227f334a2d4228899462a857824ad0a41",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_workbench/research_ui.py",
+              "sha256": "8c3a2b55bd3397e8ee3ae2f059612d48d64067c23ecfe18359968fb8497c9dc7",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_workbench/research.py",
+              "sha256": "eabd83eaa24006811666dfecc7eb70e25c490a407ff0e88cb2040ee87471d15b",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已打开入口/控件；不据此推断完整计算通过。",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "所列界面验收范围与截图"
+            }
+          ]
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：仅指本机所列环境；迁移后须重新核验。",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "9 个本地后端探测；准备环境另有真实教学操作证据"
+            }
+          ]
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：真实 sum_hills、界面诊断与显式审核对话框；审核者为自动验收夹具身份",
+          "evidence": [
+            {
+              "path": "exports/closure_011/desktop_release/result.json",
+              "sha256": "dde53c4f3253370d910a24263ef62f3183246ccf42ba6d87b10e9044e6a3a655",
+              "scope": "真实 sum_hills、界面诊断与显式审核对话框；审核者为自动验收夹具身份"
+            }
+          ]
+        },
+        "numerical_benchmark": {
+          "status": "not_performed",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：未完成独立数值基准。有限数值、正常结束或教学单次运行不替代基准。",
+          "evidence": []
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：尚无覆盖任意研究体系的科研适用性验证；必须按具体模型、参数、采样、误差与研究问题审核。",
+          "evidence": []
+        }
+      },
+      "retained_baseline_version": "0.11.0"
+    },
+    {
+      "id": "ANALYSIS",
+      "name": "原有轨迹分析与绘图",
+      "entry": "结果 → 分析与报告",
+      "implementation": [
+        "CZY_MolCpmpass.py",
+        "czy_workbench/outputs.py"
+      ],
+      "dependencies": [
+        "GROMACS",
+        "Matplotlib",
+        "匹配 TPR/轨迹/分组"
+      ],
+      "inputs": [
+        "轨迹、索引、时间范围与分析选项"
+      ],
+      "outputs": [
+        "XVG/PDB/XPM、图像、逐步产物检查"
+      ],
+      "limitations": "RMSD/RMSF/SASA/PCA/FEL/氢键等逐项产物门禁已接入；并非每项算法都完成独立数值基准。",
+      "todo": [
+        "具体研究体系的科研适用性审核待研究者执行；不属于自动科研认证",
+        "独立数值基准尚待按此功能的具体方法设计；现有教学/格式检查不替代"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "已定位当前安装中的实现。",
+          "evidence": [
+            {
+              "path": "CZY_MolCpmpass.py",
+              "sha256": "b7bab8eb4ec4780d5ba5aca8ccdabbc35b73423594ad24496fdc2805e747caec",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_workbench/outputs.py",
+              "sha256": "1a83264965eed98c2111e340abc19665fe5b8f703a845c9e8dbcc3da4ee338f8",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已打开入口/控件；不据此推断完整计算通过。",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "所列界面验收范围与截图"
+            }
+          ]
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：仅指本机所列环境；迁移后须重新核验。",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "9 个本地后端探测；准备环境另有真实教学操作证据"
+            }
+          ]
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：双水 41 帧，能量、RMSD、RMSF、Rg、SASA 和快照的真实 GROMACS 执行与步骤产物检查",
+          "evidence": [
+            {
+              "path": "exports/closure_011/analysis_final/result.json",
+              "sha256": "b022eaf3308d77dfcb23da0196f99af90c46e6057535038e339729e91df5f2aa",
+              "scope": "双水 41 帧，能量、RMSD、RMSF、Rg、SASA 和快照的真实 GROMACS 执行与步骤产物检查"
+            }
+          ]
+        },
+        "numerical_benchmark": {
+          "status": "not_performed",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：未完成独立数值基准。有限数值、正常结束或教学单次运行不替代基准。",
+          "evidence": []
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：尚无覆盖任意研究体系的科研适用性验证；必须按具体模型、参数、采样、误差与研究问题审核。",
+          "evidence": []
+        }
+      },
+      "retained_baseline_version": "0.11.0"
+    },
+    {
+      "id": "TRAJECTORY",
+      "name": "轨迹检查、分组与独立预处理",
+      "entry": "三维轨迹 / 轨迹检查与预处理",
+      "implementation": [
+        "czy_science/ui/gromacs_trajectory.py",
+        "czy_science/services/gromacs_view_trajectory.py"
+      ],
+      "dependencies": [
+        "GROMACS"
+      ],
+      "inputs": [
+        "TPR、轨迹、NDX"
+      ],
+      "outputs": [
+        "独立轨迹、帧数/时间/原子数复查与接收凭据"
+      ],
+      "limitations": "原子数一致不证明原子身份、拓扑、选择组或物理处理一定正确。",
+      "todo": [
+        "具体研究体系的科研适用性审核待研究者执行；不属于自动科研认证",
+        "独立数值基准尚待按此功能的具体方法设计；现有教学/格式检查不替代"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "已定位当前安装中的实现。",
+          "evidence": [
+            {
+              "path": "czy_science/ui/gromacs_trajectory.py",
+              "sha256": "8098a3fdf9acd17c94c69b3de2aef28163e76b06905d0d6e60c3d4e0685a039b",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_science/services/gromacs_view_trajectory.py",
+              "sha256": "f8432b6cece9b89436cb133d5576a81361caf69c9e416ea1c763d9588cc4f11b",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已打开入口/控件；不据此推断完整计算通过。",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "所列界面验收范围与截图"
+            }
+          ]
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：仅指本机所列环境；迁移后须重新核验。",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "9 个本地后端探测；准备环境另有真实教学操作证据"
+            }
+          ]
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：真实双水完整化/居中：6 原子、41 帧、0–0.02 ps 保持；源文件哈希不变",
+          "evidence": [
+            {
+              "path": "exports/closure_011/analysis_final/result.json",
+              "sha256": "b022eaf3308d77dfcb23da0196f99af90c46e6057535038e339729e91df5f2aa",
+              "scope": "真实双水完整化/居中：6 原子、41 帧、0–0.02 ps 保持；源文件哈希不变"
+            }
+          ]
+        },
+        "numerical_benchmark": {
+          "status": "not_performed",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：未完成独立数值基准。有限数值、正常结束或教学单次运行不替代基准。",
+          "evidence": []
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：尚无覆盖任意研究体系的科研适用性验证；必须按具体模型、参数、采样、误差与研究问题审核。",
+          "evidence": []
+        }
+      },
+      "retained_baseline_version": "0.11.0"
+    },
+    {
+      "id": "ENDPOINT",
+      "name": "端点结合能与分解分析",
+      "entry": "分析与报告 → MMPBSA",
+      "implementation": [
+        "czy_analysis_support.py",
+        "czy_endpoint_runner.py",
+        "czy_endpoint_decomposition.py"
+      ],
+      "dependencies": [
+        "gmx_MMPBSA 或 Amber MMPBSA",
+        "匹配参数与输入"
+      ],
+      "inputs": [
+        "受体/配体互斥分组、轨迹、参数和 MMPBSA 输入"
+      ],
+      "outputs": [
+        "逐帧能量、摘要、分解与原始结果"
+      ],
+      "limitations": "保留既有实现与验证；本轮没有新增生产端点能量闭环或独立亲和力基准。",
+      "todo": [
+        "具体研究体系的科研适用性审核待研究者执行；不属于自动科研认证",
+        "独立数值基准尚待按此功能的具体方法设计；现有教学/格式检查不替代",
+        "完整真实执行闭环尚待专项验证；当前仅记录已发现的实现和入口"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "已定位当前安装中的实现。",
+          "evidence": [
+            {
+              "path": "czy_analysis_support.py",
+              "sha256": "f38dc7c9cfa51ce5120645dfb8f0a706709c3174110fe9449fe6b967e3a6581e",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_endpoint_runner.py",
+              "sha256": "9712630723a3576df90b436e7c60a802df63bc25a5fc5bd250d59e041cfe28da",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_endpoint_decomposition.py",
+              "sha256": "262d53df56e8bd84b8bae8a0d8645acb5e5b9be11e61726e699c7ce0120b131f",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已打开入口/控件；不据此推断完整计算通过。",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "所列界面验收范围与截图"
+            }
+          ]
+        },
+        "dependencies": {
+          "status": "requires_method_specific_check",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已有入口与部分本机后端；所列全部外部参数、许可、模型与具体任务依赖未由 9 项工具探测一并验证。",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "9 个本地后端探测；准备环境另有真实教学操作证据"
+            }
+          ]
+        },
+        "real_execution": {
+          "status": "not_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：未找到该能力完整真实执行通过的证据；不以文件、命令计划或界面替代。",
+          "evidence": []
+        },
+        "numerical_benchmark": {
+          "status": "not_performed",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：未完成独立数值基准。有限数值、正常结束或教学单次运行不替代基准。",
+          "evidence": []
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：尚无覆盖任意研究体系的科研适用性验证；必须按具体模型、参数、采样、误差与研究问题审核。",
+          "evidence": []
+        }
+      },
+      "retained_baseline_version": "0.11.0"
+    },
+    {
+      "id": "STATISTICS",
+      "name": "区间、多次运行、分块与误差",
+      "entry": "研究工具 → 统计与重复比较",
+      "implementation": [
+        "czy_workbench/research.py",
+        "czy_workbench/research_ui.py"
+      ],
+      "dependencies": [
+        "Python 标准库",
+        "Matplotlib"
+      ],
+      "inputs": [
+        "CSV/XVG/COLVAR、列/单位、区间、独立重复声明"
+      ],
+      "outputs": [
+        "均值/波动/块诊断、重复均值 t 区间、图/CSV/报告"
+      ],
+      "limitations": "相关轨迹帧不作为独立重复；ESS 和分块是探索性诊断，不能自动证明收敛。",
+      "todo": [
+        "具体研究体系的科研适用性审核待研究者执行；不属于自动科研认证"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "已定位当前安装中的实现。",
+          "evidence": [
+            {
+              "path": "czy_workbench/research.py",
+              "sha256": "eabd83eaa24006811666dfecc7eb70e25c490a407ff0e88cb2040ee87471d15b",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_workbench/research_ui.py",
+              "sha256": "8c3a2b55bd3397e8ee3ae2f059612d48d64067c23ecfe18359968fb8497c9dc7",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已打开入口/控件；不据此推断完整计算通过。",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "所列界面验收范围与截图"
+            }
+          ]
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：仅指本机所列环境；迁移后须重新核验。",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "9 个本地后端探测；准备环境另有真实教学操作证据"
+            }
+          ]
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：实际界面读取 FES 指定列与诊断；统计 UI 教学序列",
+          "evidence": [
+            {
+              "path": "exports/closure_011/desktop_release/result.json",
+              "sha256": "dde53c4f3253370d910a24263ef62f3183246ccf42ba6d87b10e9044e6a3a655",
+              "scope": "实际界面读取 FES 指定列与诊断；统计 UI 教学序列"
+            }
+          ]
+        },
+        "numerical_benchmark": {
+          "status": "verified_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：t 置信区间与独立 SciPy 数值参考比较；已知 AR(1) 串行相关夹具",
+          "evidence": [
+            {
+              "path": "exports/completion_010/methods_actual/result.json",
+              "sha256": "5e0545f2a84f06ac2223e1a0f9f8232973a02d041399c0320f7ccfc038afdb8f",
+              "scope": "t 置信区间与独立 SciPy 数值参考比较；已知 AR(1) 串行相关夹具"
+            }
+          ]
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：尚无覆盖任意研究体系的科研适用性验证；必须按具体模型、参数、采样、误差与研究问题审核。",
+          "evidence": []
+        }
+      },
+      "retained_baseline_version": "0.11.0"
+    },
+    {
+      "id": "CHEMISTRY",
+      "name": "反应配平、电荷/元素守恒与物料衡算",
+      "entry": "研究工具 → 反应配平与单位",
+      "implementation": [
+        "czy_workbench/research.py",
+        "czy_workbench/research_ui.py"
+      ],
+      "dependencies": [
+        "Python 标准库"
+      ],
+      "inputs": [
+        "明确化学式、离子电荷、反应物摩尔量"
+      ],
+      "outputs": [
+        "整数配平、守恒、限量试剂和理论产量"
+      ],
+      "limitations": "计量结果不能解释为真实反应可行性、动力学或实验收率；欠定反应拒绝猜测。",
+      "todo": [
+        "具体研究体系的科研适用性审核待研究者执行；不属于自动科研认证"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "已定位当前安装中的实现。",
+          "evidence": [
+            {
+              "path": "czy_workbench/research.py",
+              "sha256": "eabd83eaa24006811666dfecc7eb70e25c490a407ff0e88cb2040ee87471d15b",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_workbench/research_ui.py",
+              "sha256": "8c3a2b55bd3397e8ee3ae2f059612d48d64067c23ecfe18359968fb8497c9dc7",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已打开入口/控件；不据此推断完整计算通过。",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "所列界面验收范围与截图"
+            }
+          ]
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：仅指本机所列环境；迁移后须重新核验。",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "9 个本地后端探测；准备环境另有真实教学操作证据"
+            }
+          ]
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：实际 UI Ca(OH)2 / HCl 教学计算",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "实际 UI Ca(OH)2 / HCl 教学计算"
+            }
+          ]
+        },
+        "numerical_benchmark": {
+          "status": "verified_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已知配平、电荷、嵌套基团、水合物和限量试剂解析基准",
+          "evidence": [
+            {
+              "path": "exports/closure_011/unit-final-105.log",
+              "sha256": "9b75e39cefd3270f330c31f13a5efe8c22ccb0e50f7bad69d57d58567706bf24",
+              "scope": "已知配平、电荷、嵌套基团、水合物和限量试剂解析基准"
+            }
+          ]
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：尚无覆盖任意研究体系的科研适用性验证；必须按具体模型、参数、采样、误差与研究问题审核。",
+          "evidence": []
+        }
+      },
+      "retained_baseline_version": "0.11.0"
+    },
+    {
+      "id": "UNITS",
+      "name": "单位、量纲与来源数据",
+      "entry": "研究工具 → 反应配平与单位",
+      "implementation": [
+        "czy_workbench/research.py",
+        "czy_workbench/research_ui.py"
+      ],
+      "dependencies": [
+        "Python 标准库"
+      ],
+      "inputs": [
+        "值、原单位、目标单位、热物性来源和温压范围"
+      ],
+      "outputs": [
+        "转换结果或可追溯数据表"
+      ],
+      "limitations": "没有内建万能热物性库；缺失数据不补造，不进行任意反应热力学预测。",
+      "todo": [
+        "具体研究体系的科研适用性审核待研究者执行；不属于自动科研认证"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "已定位当前安装中的实现。",
+          "evidence": [
+            {
+              "path": "czy_workbench/research.py",
+              "sha256": "eabd83eaa24006811666dfecc7eb70e25c490a407ff0e88cb2040ee87471d15b",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_workbench/research_ui.py",
+              "sha256": "8c3a2b55bd3397e8ee3ae2f059612d48d64067c23ecfe18359968fb8497c9dc7",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已打开入口/控件；不据此推断完整计算通过。",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "所列界面验收范围与截图"
+            }
+          ]
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：仅指本机所列环境；迁移后须重新核验。",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "9 个本地后端探测；准备环境另有真实教学操作证据"
+            }
+          ]
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：nm/Å、时间、能量、温度与量纲拒绝契约",
+          "evidence": [
+            {
+              "path": "exports/closure_011/unit-final-105.log",
+              "sha256": "9b75e39cefd3270f330c31f13a5efe8c22ccb0e50f7bad69d57d58567706bf24",
+              "scope": "nm/Å、时间、能量、温度与量纲拒绝契约"
+            }
+          ]
+        },
+        "numerical_benchmark": {
+          "status": "verified_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：精确定义转换和不可换量纲拒绝",
+          "evidence": [
+            {
+              "path": "exports/closure_011/unit-final-105.log",
+              "sha256": "9b75e39cefd3270f330c31f13a5efe8c22ccb0e50f7bad69d57d58567706bf24",
+              "scope": "精确定义转换和不可换量纲拒绝"
+            }
+          ]
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：尚无覆盖任意研究体系的科研适用性验证；必须按具体模型、参数、采样、误差与研究问题审核。",
+          "evidence": []
+        }
+      },
+      "retained_baseline_version": "0.11.0"
+    },
+    {
+      "id": "REPORTS",
+      "name": "统一科研报告与可编辑导出",
+      "entry": "分析报告 / 任务 → 导出运行报告",
+      "implementation": [
+        "czy_workbench/records.py",
+        "czy_workbench/research_ui.py",
+        "czy_science/services/result_report.py"
+      ],
+      "dependencies": [
+        "PySide6 QTextDocument",
+        "本地报告服务",
+        "可选报告依赖"
+      ],
+      "inputs": [
+        "运行/分析、单位、来源、图表和局限"
+      ],
+      "outputs": [
+        "可编辑 ODT、HTML、图像及原始表格"
+      ],
+      "limitations": "报告展示计算事实与局限，不自动认证科学结论；桌面版无网站支付墙或强制水印。",
+      "todo": [
+        "具体研究体系的科研适用性审核待研究者执行；不属于自动科研认证",
+        "独立数值基准尚待按此功能的具体方法设计；现有教学/格式检查不替代"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "已定位当前安装中的实现。",
+          "evidence": [
+            {
+              "path": "czy_workbench/records.py",
+              "sha256": "4e6c8b35f8ccdb07fd3bac412597befc6e6bac3b43e1aa191f8f2e2e1295196a",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_workbench/research_ui.py",
+              "sha256": "8c3a2b55bd3397e8ee3ae2f059612d48d64067c23ecfe18359968fb8497c9dc7",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_science/services/result_report.py",
+              "sha256": "787d40b6c3d27c6409cb2fde2613092747abf7c75bd5912c38f38aff458f00af",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已打开入口/控件；不据此推断完整计算通过。",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "所列界面验收范围与截图"
+            }
+          ]
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：仅指本机所列环境；迁移后须重新核验。",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "9 个本地后端探测；准备环境另有真实教学操作证据"
+            }
+          ]
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：实际 ODT 带图导出，报告源单位与事实资源可读；新审核状态可追溯",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "实际 ODT 带图导出，报告源单位与事实资源可读；新审核状态可追溯"
+            }
+          ]
+        },
+        "numerical_benchmark": {
+          "status": "not_performed",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：未完成独立数值基准。有限数值、正常结束或教学单次运行不替代基准。",
+          "evidence": []
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：尚无覆盖任意研究体系的科研适用性验证；必须按具体模型、参数、采样、误差与研究问题审核。",
+          "evidence": []
+        }
+      },
+      "retained_baseline_version": "0.11.0"
+    },
+    {
+      "id": "HISTORY",
+      "name": "持久历史、搜索与运行比较",
+      "entry": "任务与日志",
+      "implementation": [
+        "czy_workbench/records.py",
+        "czy_workbench/research_ui.py"
+      ],
+      "dependencies": [
+        "本地 JSON 记录"
+      ],
+      "inputs": [
+        "run.json、输入/参数/工具/方法/结果"
+      ],
+      "outputs": [
+        "筛选列表、失败原因、产物定位与差异"
+      ],
+      "limitations": "历史 running 状态不等于当前存活，不自动重提任务。",
+      "todo": [
+        "具体研究体系的科研适用性审核待研究者执行；不属于自动科研认证",
+        "独立数值基准尚待按此功能的具体方法设计；现有教学/格式检查不替代"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "已定位当前安装中的实现。",
+          "evidence": [
+            {
+              "path": "czy_workbench/records.py",
+              "sha256": "4e6c8b35f8ccdb07fd3bac412597befc6e6bac3b43e1aa191f8f2e2e1295196a",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_workbench/research_ui.py",
+              "sha256": "8c3a2b55bd3397e8ee3ae2f059612d48d64067c23ecfe18359968fb8497c9dc7",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已打开入口/控件；不据此推断完整计算通过。",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "所列界面验收范围与截图"
+            }
+          ]
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：仅指本机所列环境；迁移后须重新核验。",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "9 个本地后端探测；准备环境另有真实教学操作证据"
+            }
+          ]
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：历史落盘、重载、筛选及状态核对",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "历史落盘、重载、筛选及状态核对"
+            }
+          ]
+        },
+        "numerical_benchmark": {
+          "status": "not_performed",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：未完成独立数值基准。有限数值、正常结束或教学单次运行不替代基准。",
+          "evidence": []
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：尚无覆盖任意研究体系的科研适用性验证；必须按具体模型、参数、采样、误差与研究问题审核。",
+          "evidence": []
+        }
+      },
+      "retained_baseline_version": "0.11.0"
+    },
+    {
+      "id": "RECOVERY",
+      "name": "失败重试与物理检查点续算",
+      "entry": "MD 失败步骤 / 任务恢复",
+      "implementation": [
+        "czy_workbench/safety.py",
+        "czy_workbench/recovery.py",
+        "czy_workbench/schema.py"
+      ],
+      "dependencies": [
+        "匹配 GROMACS、TPR、库和检查点"
+      ],
+      "inputs": [
+        "预先封存输入/参数/工具与检查点"
+      ],
+      "outputs": [
+        "新目录 noappend 续跑、重复提交防护"
+      ],
+      "limitations": "只支持已封存的普通 GROMACS 状态；外部 PLUMED/QM/MM/multidir 状态没有通用自动续算。",
+      "todo": [
+        "具体研究体系的科研适用性审核待研究者执行；不属于自动科研认证",
+        "独立数值基准尚待按此功能的具体方法设计；现有教学/格式检查不替代"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "已定位当前安装中的实现。",
+          "evidence": [
+            {
+              "path": "czy_workbench/safety.py",
+              "sha256": "332cbdff224382dab1d6ed9fa6869eabf388a5a1ae699127746c40387e8d816d",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_workbench/recovery.py",
+              "sha256": "9816ca8205b0252663ef3a2b7c6e7945298c2cd8a335702709987f59c19e1842",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_workbench/schema.py",
+              "sha256": "da350c2fe7d28d5e107a9b70614825512532d2dbc6e7790f40f4059cda924545",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已打开入口/控件；不据此推断完整计算通过。",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "所列界面验收范围与截图"
+            }
+          ]
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：仅指本机所列环境；迁移后须重新核验。",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "9 个本地后端探测；准备环境另有真实教学操作证据"
+            }
+          ]
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：双水 20→40 步，变更拒绝、重复拒绝、崩溃后核对及真实续跑",
+          "evidence": [
+            {
+              "path": "exports/completion_010/recovery_011_first/result.json",
+              "sha256": "128a19d74ae55721ebccdc3870230d065159569fd19d27da1988f2fe3b3feeec",
+              "scope": "双水 20→40 步，变更拒绝、重复拒绝、崩溃后核对及真实续跑"
+            }
+          ]
+        },
+        "numerical_benchmark": {
+          "status": "not_performed",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：未完成独立数值基准。有限数值、正常结束或教学单次运行不替代基准。",
+          "evidence": []
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：尚无覆盖任意研究体系的科研适用性验证；必须按具体模型、参数、采样、误差与研究问题审核。",
+          "evidence": []
+        }
+      },
+      "retained_baseline_version": "0.11.0"
+    },
+    {
+      "id": "PORTABILITY",
+      "name": "项目包、依赖清单与路径核验",
+      "entry": "任务 → 导出项目包 / 检查外部依赖",
+      "implementation": [
+        "czy_workbench/records.py",
+        "czy_workbench/dependencies.py"
+      ],
+      "dependencies": [
+        "ZIP/JSON",
+        "外部软件及参数需另配"
+      ],
+      "inputs": [
+        "项目目录、轨迹包含选择、依赖映射"
+      ],
+      "outputs": [
+        "哈希清单、只读导入、缺失/变更检查与映射"
+      ],
+      "limitations": "只读导入不能执行包内工具路径；动态宏、插件、运行库和许可证需另核查。",
+      "todo": [
+        "具体研究体系的科研适用性审核待研究者执行；不属于自动科研认证",
+        "独立数值基准尚待按此功能的具体方法设计；现有教学/格式检查不替代"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "已定位当前安装中的实现。",
+          "evidence": [
+            {
+              "path": "czy_workbench/records.py",
+              "sha256": "4e6c8b35f8ccdb07fd3bac412597befc6e6bac3b43e1aa191f8f2e2e1295196a",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_workbench/dependencies.py",
+              "sha256": "a8a554e690908577d1134e132d907930672195ebbf7778748910cf29f041350c",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已打开入口/控件；不据此推断完整计算通过。",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "所列界面验收范围与截图"
+            }
+          ]
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：仅指本机所列环境；迁移后须重新核验。",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "9 个本地后端探测；准备环境另有真实教学操作证据"
+            }
+          ]
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：实际项目包与外部参数移位、缺失检测、同哈希重定位",
+          "evidence": [
+            {
+              "path": "exports/closure_011/desktop_release/result.json",
+              "sha256": "dde53c4f3253370d910a24263ef62f3183246ccf42ba6d87b10e9044e6a3a655",
+              "scope": "实际项目包与外部参数移位、缺失检测、同哈希重定位"
+            }
+          ]
+        },
+        "numerical_benchmark": {
+          "status": "not_performed",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：未完成独立数值基准。有限数值、正常结束或教学单次运行不替代基准。",
+          "evidence": []
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：尚无覆盖任意研究体系的科研适用性验证；必须按具体模型、参数、采样、误差与研究问题审核。",
+          "evidence": []
+        }
+      },
+      "retained_baseline_version": "0.11.0"
+    },
+    {
+      "id": "INTERFACES",
+      "name": "独立启动、共享服务与接口握手",
+      "entry": "桌面启动器 / 可选集成",
+      "implementation": [
+        "czy_workbench/standalone.py",
+        "czy_workbench/integration.py",
+        "czy_science/interfaces.py"
+      ],
+      "dependencies": [
+        "PySide6",
+        "共享接口清单 1.x",
+        "可选桥代码登记"
+      ],
+      "inputs": [
+        "配置的组件位置和版本清单"
+      ],
+      "outputs": [
+        "内置启动、兼容桥或明确的降级提示"
+      ],
+      "limitations": "旧配置扩展字段由内置迁移器打开；共享实现单份，冻结的 AIDD 桥和控制器字节未修改。",
+      "todo": [
+        "具体研究体系的科研适用性审核待研究者执行；不属于自动科研认证"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "已定位当前安装中的实现。",
+          "evidence": [
+            {
+              "path": "czy_workbench/standalone.py",
+              "sha256": "dd489f2738f1e20a99dae167907080e802706b52b3c330b58fd138816a0cff94",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_workbench/integration.py",
+              "sha256": "412442d7f2906178925fc938414f9cab2dc6f3d95960dd4f2c9eecdc97a5deaf",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_science/interfaces.py",
+              "sha256": "26d3384f2644bfda61d3cc9863366b3864130e1cbd27d26dab126e174d2f6acc",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已打开入口/控件；不据此推断完整计算通过。",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "所列界面验收范围与截图"
+            }
+          ]
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：仅指本机所列环境；迁移后须重新核验。",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "9 个本地后端探测；准备环境另有真实教学操作证据"
+            }
+          ]
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：实际已登记可选桥启动及原入口兼容；默认内置独立启动另验收",
+          "evidence": [
+            {
+              "path": "exports/closure_011/provider_candidate/result.json",
+              "sha256": "ca34f05e334fb301161ea096947344afad7c7c20cb435028c5c72d1834dcb7ab",
+              "scope": "实际已登记可选桥启动及原入口兼容；默认内置独立启动另验收"
+            }
+          ]
+        },
+        "numerical_benchmark": {
+          "status": "verified_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：缺失/错误版本、身份和桥代码变更的拒绝契约",
+          "evidence": [
+            {
+              "path": "exports/closure_011/unit-final-105.log",
+              "sha256": "9b75e39cefd3270f330c31f13a5efe8c22ccb0e50f7bad69d57d58567706bf24",
+              "scope": "缺失/错误版本、身份和桥代码变更的拒绝契约"
+            }
+          ]
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：尚无覆盖任意研究体系的科研适用性验证；必须按具体模型、参数、采样、误差与研究问题审核。",
+          "evidence": []
+        }
+      },
+      "retained_baseline_version": "0.11.0"
+    },
+    {
+      "id": "CONFIG",
+      "name": "项目、工具和运行记录模式迁移",
+      "entry": "项目配置 / 环境 / 历史",
+      "implementation": [
+        "czy_workbench/settings.py",
+        "czy_workbench/schema.py",
+        "CZY_MolCpmpass.py"
+      ],
+      "dependencies": [
+        "有限 JSON、schema 版本"
+      ],
+      "inputs": [
+        "无版本/旧版本配置及历史记录"
+      ],
+      "outputs": [
+        "内存规范化、扩展字段保留、显式保存修订"
+      ],
+      "limitations": "拒绝未知未来版本；未在所有个人历史项目逐一执行计算。",
+      "todo": [
+        "具体研究体系的科研适用性审核待研究者执行；不属于自动科研认证",
+        "独立数值基准尚待按此功能的具体方法设计；现有教学/格式检查不替代"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "已定位当前安装中的实现。",
+          "evidence": [
+            {
+              "path": "czy_workbench/settings.py",
+              "sha256": "ead047be4b5dfd081cd55c7569b7febee27dc7d6fa85b9bc0c9266a24af42457",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_workbench/schema.py",
+              "sha256": "da350c2fe7d28d5e107a9b70614825512532d2dbc6e7790f40f4059cda924545",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "CZY_MolCpmpass.py",
+              "sha256": "b7bab8eb4ec4780d5ba5aca8ccdabbc35b73423594ad24496fdc2805e747caec",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已打开入口/控件；不据此推断完整计算通过。",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "所列界面验收范围与截图"
+            }
+          ]
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：仅指本机所列环境；迁移后须重新核验。",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "9 个本地后端探测；准备环境另有真实教学操作证据"
+            }
+          ]
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：0.8.x 形式教学旧项目由真实 UI 恢复、参数保持、旧文件哈希不变、显式保存留备份",
+          "evidence": [
+            {
+              "path": "exports/closure_011/desktop_release/result.json",
+              "sha256": "dde53c4f3253370d910a24263ef62f3183246ccf42ba6d87b10e9044e6a3a655",
+              "scope": "0.8.x 形式教学旧项目由真实 UI 恢复、参数保持、旧文件哈希不变、显式保存留备份"
+            }
+          ]
+        },
+        "numerical_benchmark": {
+          "status": "not_performed",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：未完成独立数值基准。有限数值、正常结束或教学单次运行不替代基准。",
+          "evidence": []
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：尚无覆盖任意研究体系的科研适用性验证；必须按具体模型、参数、采样、误差与研究问题审核。",
+          "evidence": []
+        }
+      },
+      "retained_baseline_version": "0.11.0"
+    },
+    {
+      "id": "EXECUTION",
+      "name": "统一执行、逐步质量与取消",
+      "entry": "各本地计算入口",
+      "implementation": [
+        "czy_workbench/execution.py",
+        "czy_workbench/outputs.py",
+        "czy_workbench/ui.py",
+        "CZY_MolCpmpass.py"
+      ],
+      "dependencies": [
+        "明确 argv/stdin/env/cwd、产物契约"
+      ],
+      "inputs": [
+        "任务步骤、超时、输入和预期产物"
+      ],
+      "outputs": [
+        "进程/产物/方法/审核分维记录"
+      ],
+      "limitations": "未知自定义程序必须显式声明产物；未配置校验时保持 not_configured，不自动视作科研成功。",
+      "todo": [
+        "具体研究体系的科研适用性审核待研究者执行；不属于自动科研认证"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "已定位当前安装中的实现。",
+          "evidence": [
+            {
+              "path": "czy_workbench/execution.py",
+              "sha256": "94a3e0bff2a4ad7940035179488d1a1cdffc868b727ce76592c07b70d2aef262",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_workbench/outputs.py",
+              "sha256": "1a83264965eed98c2111e340abc19665fe5b8f703a845c9e8dbcc3da4ee338f8",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_workbench/ui.py",
+              "sha256": "7d584722721dd013bcfc923cd9120106d30a053abbeba63d31702f2b34956629",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "CZY_MolCpmpass.py",
+              "sha256": "b7bab8eb4ec4780d5ba5aca8ccdabbc35b73423594ad24496fdc2805e747caec",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已打开入口/控件；不据此推断完整计算通过。",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "所列界面验收范围与截图"
+            }
+          ]
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：仅指本机所列环境；迁移后须重新核验。",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "9 个本地后端探测；准备环境另有真实教学操作证据"
+            }
+          ]
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：退出零但产物缺失停止下一步；真实新旧执行器、中文空格路径、互斥与失败释放",
+          "evidence": [
+            {
+              "path": "exports/closure_011/desktop_release/result.json",
+              "sha256": "dde53c4f3253370d910a24263ef62f3183246ccf42ba6d87b10e9044e6a3a655",
+              "scope": "退出零但产物缺失停止下一步；真实新旧执行器、中文空格路径、互斥与失败释放"
+            }
+          ]
+        },
+        "numerical_benchmark": {
+          "status": "verified_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：非有限、溢出、截断、陈旧输出、路径逃逸与配置边界回归",
+          "evidence": [
+            {
+              "path": "exports/closure_011/unit-final-105.log",
+              "sha256": "9b75e39cefd3270f330c31f13a5efe8c22ccb0e50f7bad69d57d58567706bf24",
+              "scope": "非有限、溢出、截断、陈旧输出、路径逃逸与配置边界回归"
+            }
+          ]
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：尚无覆盖任意研究体系的科研适用性验证；必须按具体模型、参数、采样、误差与研究问题审核。",
+          "evidence": []
+        }
+      },
+      "retained_baseline_version": "0.11.0"
+    },
+    {
+      "id": "RESOURCE",
+      "name": "全部本地计算入口资源互斥",
+      "entry": "MD / QM/MM / 准备 / 轨迹 / 编辑器",
+      "implementation": [
+        "czy_workbench/execution.py",
+        "czy_science/ui/molecular_workbench.py",
+        "czy_science/ui/gromacs_trajectory.py",
+        "czy_workbench/ui.py"
+      ],
+      "dependencies": [
+        "本机内核 flock、进程组"
+      ],
+      "inputs": [
+        "用户/项目、进程生命周期"
+      ],
+      "outputs": [
+        "跨窗口/项目/进程的互斥与释放"
+      ],
+      "limitations": "不提供桌面并行队列或 HPC 资源预订；版本探测、文件浏览和外部查看器不作为计算作业。",
+      "todo": [
+        "具体研究体系的科研适用性审核待研究者执行；不属于自动科研认证",
+        "独立数值基准尚待按此功能的具体方法设计；现有教学/格式检查不替代"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "已定位当前安装中的实现。",
+          "evidence": [
+            {
+              "path": "czy_workbench/execution.py",
+              "sha256": "94a3e0bff2a4ad7940035179488d1a1cdffc868b727ce76592c07b70d2aef262",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_science/ui/molecular_workbench.py",
+              "sha256": "3f4c01b8b8efbd804c963e37d918a35dde8f97ee163be53fbec7082de46ae734",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_science/ui/gromacs_trajectory.py",
+              "sha256": "8098a3fdf9acd17c94c69b3de2aef28163e76b06905d0d6e60c3d4e0685a039b",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_workbench/ui.py",
+              "sha256": "7d584722721dd013bcfc923cd9120106d30a053abbeba63d31702f2b34956629",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已打开入口/控件；不据此推断完整计算通过。",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "所列界面验收范围与截图"
+            }
+          ]
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：仅指本机所列环境；迁移后须重新核验。",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "9 个本地后端探测；准备环境另有真实教学操作证据"
+            }
+          ]
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：原生、准备、轨迹、编辑器实际相互排斥；启动失败释放，另有跨进程/崩溃契约",
+          "evidence": [
+            {
+              "path": "exports/closure_011/desktop_release/result.json",
+              "sha256": "dde53c4f3253370d910a24263ef62f3183246ccf42ba6d87b10e9044e6a3a655",
+              "scope": "原生、准备、轨迹、编辑器实际相互排斥；启动失败释放，另有跨进程/崩溃契约"
+            }
+          ]
+        },
+        "numerical_benchmark": {
+          "status": "not_performed",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：未完成独立数值基准。有限数值、正常结束或教学单次运行不替代基准。",
+          "evidence": []
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：尚无覆盖任意研究体系的科研适用性验证；必须按具体模型、参数、采样、误差与研究问题审核。",
+          "evidence": []
+        }
+      },
+      "retained_baseline_version": "0.11.0"
+    },
+    {
+      "id": "PROTECTION",
+      "name": "原文件、参数与续跑输入保护",
+      "entry": "保存 / 新任务 / 失败重试",
+      "implementation": [
+        "czy_workbench/safety.py",
+        "czy_workbench/settings.py"
+      ],
+      "dependencies": [
+        "SHA256、独立目录和修订副本"
+      ],
+      "inputs": [
+        "原始输入、明确修改理由/用户操作"
+      ],
+      "outputs": [
+        "哈希、差异、原件副本和不匹配拒绝"
+      ],
+      "limitations": "用户明确编辑会生成新修订；保护证据不能替代对科学参数正确性的审核。",
+      "todo": [
+        "具体研究体系的科研适用性审核待研究者执行；不属于自动科研认证",
+        "独立数值基准尚待按此功能的具体方法设计；现有教学/格式检查不替代"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "已定位当前安装中的实现。",
+          "evidence": [
+            {
+              "path": "czy_workbench/safety.py",
+              "sha256": "332cbdff224382dab1d6ed9fa6869eabf388a5a1ae699127746c40387e8d816d",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            },
+            {
+              "path": "czy_workbench/settings.py",
+              "sha256": "ead047be4b5dfd081cd55c7569b7febee27dc7d6fa85b9bc0c9266a24af42457",
+              "scope": "本轮当前源码指纹；不据此推断科学有效性"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：已打开入口/控件；不据此推断完整计算通过。",
+          "evidence": [
+            {
+              "path": "exports/completion_010/ui_011_final/result.json",
+              "sha256": "2e5c26c7ae65e21ac67a60bab13d4c5afb1c62c92a9c26fead737090e5532bb8",
+              "scope": "所列界面验收范围与截图"
+            }
+          ]
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：仅指本机所列环境；迁移后须重新核验。",
+          "evidence": [
+            {
+              "path": "exports/closure_011/native_candidate/result.json",
+              "sha256": "fc692016b4c85505a5df27003841ca597accd1540f964e1df81e5c81b6b83a11",
+              "scope": "9 个本地后端探测；准备环境另有真实教学操作证据"
+            }
+          ]
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：旧项目文件读取不改写；显式配置保存保留原始字节与修订",
+          "evidence": [
+            {
+              "path": "exports/closure_011/desktop_release/result.json",
+              "sha256": "dde53c4f3253370d910a24263ef62f3183246ccf42ba6d87b10e9044e6a3a655",
+              "scope": "旧项目文件读取不改写；显式配置保存保留原始字节与修订"
+            }
+          ]
+        },
+        "numerical_benchmark": {
+          "status": "not_performed",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：未完成独立数值基准。有限数值、正常结束或教学单次运行不替代基准。",
+          "evidence": []
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "保留的 0.11.0 证据，非本轮逐项重跑：尚无覆盖任意研究体系的科研适用性验证；必须按具体模型、参数、采样、误差与研究问题审核。",
+          "evidence": []
+        }
+      },
+      "retained_baseline_version": "0.11.0"
+    },
+    {
+      "id": "MODEL-GEOMETRY",
+      "name": "内坐标分支编辑与等式约束优化",
+      "entry": "分子建模 → 建模 → 几何与约束",
+      "implementation": [
+        "czy_workbench/molecular_geometry.py",
+        "czy_workbench/molecular_constraints.py",
+        "czy_workbench/molecular_geometry_ui.py"
+      ],
+      "dependencies": [
+        "RDKit",
+        "SciPy"
+      ],
+      "inputs": [
+        "明确化学图、按顺序原子 ID、Å/° 目标、冻结定义"
+      ],
+      "outputs": [
+        "分支新坐标、约束误差、投影梯度、能量与终止原因"
+      ],
+      "limitations": "直接编辑仅支持可切分的成键分支；闭环不可刚体切开。最多 32 个内坐标约束；约束数值通过不证明模型或机制正确。",
+      "todo": [
+        "扩展到明确的研究体系、更多方法/基组和独立科研审核；本轮普通分子通过不替代这些阶段"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "当前独立实现；未并入 Ester 源码",
+          "evidence": [
+            {
+              "path": "czy_workbench/molecular_geometry.py",
+              "sha256": "b133ac01eb7d4e8c6bb1a28e34d9860ea3bdc8954f1bec7e5a01f9807c6bb4b9"
+            },
+            {
+              "path": "czy_workbench/molecular_constraints.py",
+              "sha256": "bc89ff78d78f36867d81124e8822cf050c315b533716ef6d98671ffe2fac761b"
+            },
+            {
+              "path": "czy_workbench/molecular_geometry_ui.py",
+              "sha256": "84d2c2d128a8ca37057c0668d3cf9506572c25084dce31d1ff6ce71eb3eebde3"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "真实桌面编辑/撤销/保存/重开/约束与输入交接；见 desktop-second/result.json",
+          "evidence": []
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "当前 Linux 本机 RDKit 2026.09.1、SciPy 1.16.3、PySCF 2.14.0；其他机器未因此通过",
+          "evidence": []
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "丁烷键长+扭转目标和冻结坐标实算；水三种力场受限优化。",
+          "evidence": []
+        },
+        "numerical_benchmark": {
+          "status": "verified_in_listed_scope",
+          "scope": "独立角度网格对照同一 MMFF94/MMFF94s/UFF 势能；能量差 <1e-4 kcal/mol。未以此验证力场物理精度。",
+          "evidence": []
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "方法、基组、质子化/电子态、采样、误差和具体研究结论仍需按研究问题审核",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "OPEN-QUANTUM",
+      "name": "开源分子量化计算",
+      "entry": "分子建模 → 量化计算 → PySCF",
+      "implementation": [
+        "czy_workbench/electronic_backend.py",
+        "czy_workbench/electronic_worker.py",
+        "czy_workbench/molecular_ui.py"
+      ],
+      "dependencies": [
+        "PySCF",
+        "NumPy",
+        "SciPy",
+        "h5py"
+      ],
+      "inputs": [
+        "显式 H–Ar 分子、总电荷、多重度、HF/PBE/B3LYP、基组、约束"
+      ],
+      "outputs": [
+        "真实 SCF/梯度、优化、解析频率、Mulliken、轨道、自旋诊断、CHK/Molden/Hessian、methods.json"
+      ],
+      "limitations": "本路线为有限气相全电子 H–Ar；100 原子/300 基函数，解析 Hessian 限 50 原子/150 基函数。内存设置是库软设置。无重元素/ECP、溶剂、TD/NMR、IR/Raman 强度或任意 Gaussian 功能等价承诺。PySCF 原生 Windows 需 WSL。",
+      "todo": [
+        "扩展到明确的研究体系、更多方法/基组和独立科研审核；本轮普通分子通过不替代这些阶段"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "当前独立实现；未并入 Ester 源码",
+          "evidence": [
+            {
+              "path": "czy_workbench/electronic_backend.py",
+              "sha256": "4151d30e34ffd316feddd90fbcc8828ceb90bdc9b8ebcd014ce014c601e8314d"
+            },
+            {
+              "path": "czy_workbench/electronic_worker.py",
+              "sha256": "4ec57dcde35b37d908f38cf74dcafc5afca39a336e0998fc56927c3f3b76b7c8"
+            },
+            {
+              "path": "czy_workbench/molecular_ui.py",
+              "sha256": "02e5835b61c9614c603c8256ee70b07629eb03a2af54b99a79e8d9b68f8ad8fd"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "默认开源引擎；真实运行/采用/详情/JSON 拖入/取消，见 open-desktop 验证目录。",
+          "evidence": []
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "当前 Linux 本机 RDKit 2026.09.1、SciPy 1.16.3、PySCF 2.14.0；其他机器未因此通过",
+          "evidence": []
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "真实 H2/H2O/H：HF、PBE、B3LYP、UHF、受限优化、解析 Hessian；没有调用 Gaussian。",
+          "evidence": []
+        },
+        "numerical_benchmark": {
+          "status": "verified_in_listed_scope",
+          "scope": "H2 HF/STO-3G 能量 1e-8 Eh 参考；解析梯度对独立能量差分；振动频率对曲率和 SI 单位参考，差约 0.008 cm-1。仅覆盖所列数值案例。",
+          "evidence": []
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "方法、基组、质子化/电子态、采样、误差和具体研究结论仍需按研究问题审核",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "QUANTUM-SOURCES",
+      "name": "量化来源、作业分离与受控采用",
+      "entry": "计算结果 → 导入量化输出 / 载入优化结构",
+      "implementation": [
+        "czy_workbench/molecular_results.py",
+        "czy_workbench/molecular_quantum.py",
+        "czy_workbench/molecular_ui.py"
+      ],
+      "dependencies": [
+        "标准 Python",
+        "已支持的原生输出格式"
+      ],
+      "inputs": [
+        "Gaussian/ORCA 有限输出、原生 PySCF JSON、来源字节"
+      ],
+      "outputs": [
+        "按原生边界分离的作业、完整指数能量、SCF 诊断、校验副本、坐标来源"
+      ],
+      "limitations": "G/O 仍为有界简读器，32 MiB；没有因本轮实现通用波函数或全格式多 job 解析。G/O 只用文本夹具，未运行商业引擎。外部原子顺序仍需显式核对。",
+      "todo": [
+        "扩展到明确的研究体系、更多方法/基组和独立科研审核；本轮普通分子通过不替代这些阶段"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "当前独立实现；未并入 Ester 源码",
+          "evidence": [
+            {
+              "path": "czy_workbench/molecular_results.py",
+              "sha256": "3b47378d978ecccca0b375fc6abe56ef71bd8c7de2f7b6e86587228b98c9902e"
+            },
+            {
+              "path": "czy_workbench/molecular_quantum.py",
+              "sha256": "4249adf67544c4799f3564d10cfb5097618cac5e0fa70db06c9d8855b37d62f5"
+            },
+            {
+              "path": "czy_workbench/molecular_ui.py",
+              "sha256": "02e5835b61c9614c603c8256ee70b07629eb03a2af54b99a79e8d9b68f8ad8fd"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "多作业选择、源副本、电子态变更阻止采用、JSON 拖入与约束交接。",
+          "evidence": []
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "当前 Linux 本机 RDKit 2026.09.1、SciPy 1.16.3、PySCF 2.14.0；其他机器未因此通过",
+          "evidence": []
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "真实 PySCF 结果与 CP2K 回归；G/O 正负指数、失败/截断、多作业与源变化夹具。",
+          "evidence": []
+        },
+        "numerical_benchmark": {
+          "status": "not_performed",
+          "scope": "未完成该功能独立数值基准",
+          "evidence": []
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "方法、基组、质子化/电子态、采样、误差和具体研究结论仍需按研究问题审核",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "NORMAL-MODE-VIEW",
+      "name": "正常模式位移预览",
+      "entry": "计算结果 → 振动预览",
+      "implementation": [
+        "czy_workbench/molecular_vibrations.py",
+        "czy_workbench/ui.py"
+      ],
+      "dependencies": [
+        "PySCF 正常模式",
+        "NGL/Qt WebEngine"
+      ],
+      "inputs": [
+        "与当前几何/原子顺序匹配的正常模式位移"
+      ],
+      "outputs": [
+        "可播放位移、负频率方向、显示振幅、停止恢复"
+      ],
+      "limitations": "显示速度/振幅是观察参数，非真实 MD 或热振幅；不修改科学坐标/撤销/保存。外部结果仅有频率数字时不能播放。",
+      "todo": [
+        "扩展到明确的研究体系、更多方法/基组和独立科研审核；本轮普通分子通过不替代这些阶段"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "当前独立实现；未并入 Ester 源码",
+          "evidence": [
+            {
+              "path": "czy_workbench/molecular_vibrations.py",
+              "sha256": "eb481ee6467a95a632d7d02794d174629f252e261f84692a43570a77bc913ed5"
+            },
+            {
+              "path": "czy_workbench/ui.py",
+              "sha256": "7d584722721dd013bcfc923cd9120106d30a053abbeba63d31702f2b34956629"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "真实 NGL 坐标变化与原模型/历史完全不变、停止恢复。",
+          "evidence": []
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "当前 Linux 本机 RDKit 2026.09.1、SciPy 1.16.3、PySCF 2.14.0；其他机器未因此通过",
+          "evidence": []
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "真实 HF H2 优化+解析 Hessian 产生的模式播放。",
+          "evidence": []
+        },
+        "numerical_benchmark": {
+          "status": "verified_in_listed_scope",
+          "scope": "模式来源频率通过能量曲率对照；播放本身只做显示隔离验收。",
+          "evidence": []
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "方法、基组、质子化/电子态、采样、误差和具体研究结论仍需按研究问题审核",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "CONFORMER-QUALITY",
+      "name": "构象能量比较与优化采用质量",
+      "entry": "几何优化 / 计算结果 → 构象比较",
+      "implementation": [
+        "czy_workbench/molecular_backend.py",
+        "czy_workbench/chemistry.py",
+        "czy_workbench/molecular_ui.py"
+      ],
+      "dependencies": [
+        "RDKit"
+      ],
+      "inputs": [
+        "同一化学物种与力场候选、步数、立体化学"
+      ],
+      "outputs": [
+        "已收敛候选相对能量、未收敛保留、来源状态、禁止混合方法"
+      ],
+      "limitations": "仍为单级 ETKDG+力场去重，不是完整多级搜索/布居或实验构象证明。",
+      "todo": [
+        "扩展到明确的研究体系、更多方法/基组和独立科研审核；本轮普通分子通过不替代这些阶段"
+      ],
+      "validation": {
+        "code": {
+          "status": "source_discovered",
+          "scope": "当前独立实现；未并入 Ester 源码",
+          "evidence": [
+            {
+              "path": "czy_workbench/molecular_backend.py",
+              "sha256": "a5b95caafa755b8ab7e7d0037cce468fea68f0a6b580580f53445656643ecffb"
+            },
+            {
+              "path": "czy_workbench/chemistry.py",
+              "sha256": "654b57e3d6ff1fc6d1ca2453016f62bcece80284f83d3e0ae5ba874821742753"
+            },
+            {
+              "path": "czy_workbench/molecular_ui.py",
+              "sha256": "02e5835b61c9614c603c8256ee70b07629eb03a2af54b99a79e8d9b68f8ad8fd"
+            }
+          ]
+        },
+        "ui": {
+          "status": "entry_verified",
+          "scope": "统一默认/兼容入口；未收敛不自动采用，旧构象表与量化结果分开展示。",
+          "evidence": []
+        },
+        "dependencies": {
+          "status": "verified_for_listed_environment",
+          "scope": "当前 Linux 本机 RDKit 2026.09.1、SciPy 1.16.3、PySCF 2.14.0；其他机器未因此通过",
+          "evidence": []
+        },
+        "real_execution": {
+          "status": "executed_in_listed_scope",
+          "scope": "真实力场和原有分子/手动建模回归；低步数不收敛与混方法反例。",
+          "evidence": []
+        },
+        "numerical_benchmark": {
+          "status": "not_performed",
+          "scope": "未完成该功能独立数值基准",
+          "evidence": []
+        },
+        "scientific_applicability": {
+          "status": "requires_project_specific_review",
+          "scope": "方法、基组、质子化/电子态、采样、误差和具体研究结论仍需按研究问题审核",
+          "evidence": []
+        }
+      }
+    }
+  ],
+  "scope": "Desktop original-plan implementation and explicit evidence levels. Unknown scientific/numerical scopes remain unknown, not backlog silently declared complete.",
+  "baseline_version": "0.12.0.dev2",
+  "evidence_note": "Older 0.11.0 execution evidence remains dated; this snapshot does not relabel it as a fresh research validation."
+}

@@ -1,0 +1,1972 @@
+{
+  "schema_version": 1,
+  "project": "CZY MolCpmpass",
+  "created_utc": "2026-11-05T01:09:23.037731+00:00",
+  "mode": "native_goal",
+  "root": "/home/rog/.local/opt/czy-molcpmpass",
+  "baseline_commit": "f26175532999e6c7361bd85dc2634bf592810ee1",
+  "user_request": "先汇报详细可执行计划，再持续补全至全领域科研验收；不分阶段汇报、防止无边界扩散和烂代码",
+  "status": "active",
+  "scope_lock": {
+    "domains": 16,
+    "features": 56,
+    "ester_comparison_points": 65,
+    "original_workflows": 30,
+    "source_scope": "docs/workbench/RESEARCH-SCOPE-0.12.0.dev8.json",
+    "source_features": "docs/workbench/FEATURE-MATRIX-0.12.0.dev8.json",
+    "source_ester": "docs/workbench/ESTER-GAPS-0.12.0.dev8.json",
+    "source_original": "docs/workbench/SCIENTIFIC-ROADMAP.json",
+    "policy": "原义务逐条保留；范围外想法先评估，不直接插入。方法支持范围必须明确，但不能删除既有验收义务以结项。"
+  },
+  "execution_order": [
+    "F01",
+    "F02",
+    "M01",
+    "M02",
+    "M03",
+    "Q01",
+    "Q02",
+    "Q05",
+    "Q03",
+    "Q04",
+    "Q06",
+    "Q07",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "P01",
+    "P02",
+    "P03",
+    "W01",
+    "W02",
+    "V01"
+  ],
+  "work_items": [
+    {
+      "id": "F01",
+      "title": "源码基线与修改边界",
+      "domains": [
+        15,
+        16
+      ],
+      "depends_on": [],
+      "feature_ids": [
+        "RESOURCE",
+        "PROTECTION"
+      ],
+      "ester_ids": [],
+      "module_boundaries": [
+        ".gitignore",
+        "packaging/maintenance",
+        "czy_workbench"
+      ],
+      "actions": [
+        "建立源码/测试/文档本地Git基线；环境、数据、导出、备份不入库，不设置远端。",
+        "核验dev8全部38个增改文件；明确最近清理记录取代旧报告中的历史暂停状态。",
+        "修改前查已有模块/调用者，不另造控制框架或按轮复制维护脚本。"
+      ],
+      "acceptance": [
+        "源算法与dev8清单一致，改动可审阅、提交、回退。",
+        "16领域/56功能/65对比/30原工作流全部有任务归属。"
+      ],
+      "public_reference_plan": [
+        "当前实际安装源码；已有实际计算和清理复验"
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "F02",
+      "title": "响应计算内存复现与受控优化",
+      "domains": [
+        5,
+        15
+      ],
+      "depends_on": [
+        "F01"
+      ],
+      "feature_ids": [
+        "RESPONSE",
+        "RESOURCE"
+      ],
+      "ester_ids": [],
+      "module_boundaries": [
+        "czy_workbench/electronic_response.py",
+        "tests/workbench/test_response.py"
+      ],
+      "actions": [
+        "对实际方法/基组做新子进程实测，分开SCF、A/B构造、求解的RSS和时间，先验证瓶颈。",
+        "证据支持后仅优化矩阵构造，不更换物理模型、放大适用范围或放宽阈值。",
+        "比较原实现、候选实现、独立响应API，覆盖HF、纯/全局/长程DFT与TDA/TD，再做原生与取消回归。"
+      ],
+      "acceptance": [
+        "同参考/基组/网格/态数的能量差<=1e-7 Eh、振子强度绝对差<=1e-6；维持默认残差<=1e-8 Eh和归一化误差<=1e-8。",
+        "同环境/线程/体系有实际最大RSS和时间对照，不能把PySCF软设置写成OS硬限制。",
+        "未同时证明数值等价和改善时不采用候选实现。"
+      ],
+      "public_reference_plan": [
+        "当前PySCF 2.14.0源码；QUEST原始几何；旧RSS观察仅用于提出假设"
+      ],
+      "status": "completed",
+      "evidence": "exports/continuous_development_20261105/F02-acceptance.json"
+    },
+    {
+      "id": "M01",
+      "title": "立体化学、复杂环与配位建模",
+      "domains": [
+        1
+      ],
+      "depends_on": [
+        "F01"
+      ],
+      "feature_ids": [
+        "RDKIT",
+        "EDITOR"
+      ],
+      "ester_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05"
+      ],
+      "module_boundaries": [
+        "czy_workbench/molecular_backend.py",
+        "czy_workbench/molecular_canvas.py",
+        "czy_workbench/molecular_ui.py",
+        "czy_workbench/molecular_stereo.py",
+        "czy_workbench/desktop.py",
+        "czy_workbench/ui.py",
+        "czy_workbench/translations_en.json",
+        "czy_workbench/molecular_drawing.py",
+        "czy_workbench/molecular_bonds.py",
+        "czy_workbench/chemistry.py",
+        "czy_workbench/core.py",
+        "czy_workbench/research.py",
+        "czy_workbench/molecular_coordination.py",
+        "czy_workbench/molecular_coordination_ui.py",
+        "czy_workbench/coordination_geometries.json",
+        "czy_workbench/i18n.py",
+        "czy_workbench/molecular_stereo_ui.py",
+        "czy_workbench/electronic_masses.py",
+        "czy_workbench/translations_en.tsv"
+      ],
+      "actions": [
+        "可编辑楔线、E/Z、三维立体检查；共点/共边并环及明确配位几何/端口。",
+        "分开形式电荷、价态、配位连接与显示用键，保护可靠连接表。"
+      ],
+      "acceptance": [
+        "空白画布建模、编辑、撤销、保存/重开，连接与立体往返一致。",
+        "对映体、E/Z、杂/稠环和配位反例；模板不冒称金属量化验收。"
+      ],
+      "public_reference_plan": [
+        "RDKit官方API；公开有明确定义的小分子"
+      ],
+      "status": "engineering_accepted",
+      "partial_evidence": [
+        "exports/continuous_development_20261105/M01-stereochemistry.json",
+        "exports/continuous_development_20261105/M01-rings.json",
+        "exports/continuous_development_20261105/M01-bond-semantics.json",
+        "exports/continuous_development_20261105/M01-geometry-ports.json",
+        "exports/continuous_development_20261105/M01-coupled-stereochemistry.json",
+        "exports/continuous_development_20261105/M01-isotope-edit.json",
+        "exports/continuous_development_20261105/M01-final-template-audit.json",
+        "exports/continuous_development_20261105/M01-cyclopentadiene.json",
+        "exports/continuous_development_20261105/M01-post-diene-audit.json",
+        "exports/continuous_development_20261105/M01-aromatic-sites.json",
+        "exports/continuous_development_20261105/M01-engineering-acceptance.json"
+      ],
+      "completed_capabilities": [
+        "Actual solid/hashed wedge mouse gestures realize 3D stereochemistry rather than setting a display flag.",
+        "Local proper branch rotations preserve other stereocenters, atom IDs, ordinary bond connectivity, lengths and angles; frozen atoms and internal constraints are enforced. Planar drawings explicitly acquire out-of-plane geometry and remain labelled unoptimized.",
+        "2D wedge parity derives from actual 3D coordinates in the current layout; a mirrored layout does not mirror the molecule. Isotopic atoms remain visible.",
+        "R/S and E/Z controls, current CIP/EZ labels, undo/redo, preference-only dirty detection, save/reopen and English mode labels.",
+        "Manual blank-canvas CH2ClFO -> chosen stereo -> explicit-H 3D -> actual MMFF94 optimization -> actual HF/STO-3G -> native electronic readback with original atom identities and unchanged source archive.",
+        "Twenty-five explicit sanitized monocyclic carbocycle/heterocycle templates reuse the existing drawing worker. No external template framework or package was added.",
+        "True graph unions share one existing atom or one existing edge. Stable IDs, coordinates, layout, element, formal charge and isotope of retained source atoms are preserved exactly. Only the selected shared edge is explicitly promoted when the template requires a higher multiple or aromatic bond order; RDKit sanitizes/perceives the union and the edge occurs once.",
+        "Template atom/edge ports and reversed endpoint mapping determine constitutional isomers; directed bond-to-side dragging controls 2D placement. A local initial 3D construction does not move the source scaffold, and spiro planes are separated.",
+        "Only excess ordinary terminal H at edited ports, or the ordinary [nH] H count, can be consumed. Isotopic/charged/radical H, frozen/QM-marked H and internal-constraint H identities are protected. Invalid valence, mismatched element/charge ports and aromatic spiro requests refuse atomically.",
+        "Native blank drawing -> spiro/fused heterocycle -> exact undo/redo -> portable archive/reopen -> explicit-H 3D generation -> actual MMFF94 optimization is verified. Existing real stereo -> MMFF94 -> HF/STO-3G -> native readback and canvas cancellation workflows were rerun.",
+        "Typed covalent/aromatic/dative/zero-order connection records preserve donor-to-acceptor direction; dative order is null and cannot alias a covalent single bond or a stereo wedge. Explicit conflicting rows refuse instead of being retyped by organometallic cleanup.",
+        "The existing 118-element catalogue is available in manual drawing; newly introduced metals do not acquire guessed implicit hydrides. The original graph table retains isotope/formal-charge/radical/H attributes and directed connection types.",
+        "Canonical V3000 remains authoritative through coordinate projection, archive/editor/SDF roundtrip. A separate V2000 covalent-only viewer projection plus actual 2D/3D arrows retains the original graph; native picking, drag-preview/cancel, undo/redo and source-byte preservation are verified. Unordered bond clicks cannot guess a new donor direction; the existing vibration display also updates and restores actual arrow buffers without modifying the molecule.",
+        "Twenty-one explicit ideal direction sets through ten sites, including organic linear/sp, trigonal/sp2 and tetrahedral/sp3 initial construction. Twenty ChemEnv datasets are pinned and their exact Git blob bytes and radial normalization verified; one D3d family prototype has declared analytic parameters. No new runtime dependency.",
+        "Geometric sites are persistent metadata, never atoms or fabricated bonds. Centers require explicit element, formal charge and isotope; each site carries a covalent or directed dative role, length and occupant identity. Binding must account for every existing center connection.",
+        "Atoms, common covalent fragments, explicit simple ligands and disconnected existing ligands attach through proper rigid transforms with requested distances and twist. Old scaffold coordinates and drawing positions, stable IDs, isotope and stereo are retained. Protected terminal H cannot be consumed.",
+        "Native site picking in actual 2D and NGL 3D buffers selects the same center/table row. Square-planar cis/trans reassignment changes real branch geometry, preserving internal ligand distances and original center-ligand lengths by default; explicit changed lengths, frozen atoms and internal constraints are checked.",
+        "One H-fill action creates actual explicit atoms with one undo transaction. Undo/redo, metadata-only dirty detection and work-archive reopen retain complete definitions and full precision. Incomplete sites refuse native calculation, geometry export and MD handoff; removing editing definitions is explicit and reversible.",
+        "Site-built methane -> actual MMFF94 -> actual two-thread HF/STO-3G succeeds through the existing native controller. Native Pt/ammonia/chloride and Fe/chloride construction preserve directed graphs and declared charges. These are synthetic initial geometries and engineering/geometry checks, not metal model accuracy or independent scientific acceptance.",
+        "Explicit non-rigid ring/cage reconstruction reuses ETKDGv3 and the existing equality-constrained force-field solver. It never silently replaces rigid branch edits: their 1e-8 bond/angle invariants and closed-ring refusal tests remain unchanged.",
+        "A single connected component supports explicit single or multiple tetrahedral R/S/r/s and cyclic E/Z targets. New 3D perception must match every target; unselected tetrahedral local orientation and other double-bond configurations remain. Coupled decalin r/s relabels are recorded separately from local inversion.",
+        "Original atom count/IDs, charge, isotope and real connections persist. Frozen coordinates and spectator-fragment coordinates remain exact, including a metal spectator with no inferred force field. The original B/A/D thresholds apply, including cross-fragment user equalities. Reconstructed lengths/angles may change and their maximum changes are recorded.",
+        "Every accepted seed passes real equality-force-field convergence, projected gradient <=1e-3 kcal/mol/angstrom, a <=0.20 angstrom deviation from chosen force-field equilibrium bond parameters, finite coordinates and a 0.5 angstrom severe-overlap gate. No global minimum, configurational stability or experimental/metal-model accuracy is implied.",
+        "Public cyclooctene E/Z, decalin coupled pseudoasymmetry, methyl-decalin junctions, isoborneol/borneol epimers and a full cage enantiomer match explicit stereochemical identities. Impossible/incompatible cage construction, unsupported small-ring E/Z perception, duplicate/invalid targets, nonconvergence and all-frozen targets refuse without changing the source.",
+        "The native target table uses the existing job controller, cancellation, source stamps and history. Actual cancel/retry and edit-during-running scenarios preserve current work; archive reopen retains exact coordinates, targets and a hashed result reference. Native rebuilt cyclooctene -> real HF/STO-3G -> existing electronic readback is verified.",
+        "Existing atoms now have an explicit native nuclide command with current-value input, source-stamp validation, true cancel/no-op semantics and one-step undo/redo. Geometry, layout, atom IDs, real connections, formal charge, frozen/QM identities and constraints persist.",
+        "Nuclide identity uses the original integer 0..300 and registered-positive-mass gate shared by editing, new geometry atoms and the quantum mass projector. Unknown source labels remain identifiable but their mass and derived molecular weight are unavailable; integer mass numbers never masquerade as registered masses.",
+        "Fresh 3D perception and independent 2D/SDF readback verify isotope-created stereochemistry, isotope-priority R/S relabeling and removal of the stereocenter without moving any coordinates. Directed V3000 complexes retain original donor directions and other nuclides.",
+        "Selected atom inspection reports neutral nuclide mass or element-table default mass. Isotope-labeled H and isolated H/H2 remain visible when ordinary terminal H is hidden. Nuclear identity and mass survive work-archive and SDF roundtrip with original source-byte hashes unchanged.",
+        "Real native 1H2 optimization/frequency followed by fixed-geometry HD and D2 frequency calculations match reduced-mass ratios and unchanged clamped-nuclei electronic energy. The existing nonprojecting-engine refusal remains. The unverified molecular MD isotope handoff now reports its projection boundary and is explicitly retained under D01.",
+        "Twenty-five explicit ring presets now include the exact cyclopentadiene graph: C5H6, two nonaromatic double bonds and three singles. All eight locked Ester ring names independently match their defined graphs.",
+        "Public PubChem cyclopentadiene, 1H-indene and 2H-indene match independently reloaded canonical graphs, formulae and InChIKeys. Distinct same-formula port products are not conflated.",
+        "Native CPD and fused indene construction reaches actual explicit-H 3D and MMFF94 optimization. Undo/redo and archive/SDF readback preserve the graph and source hashes. Detailed ring/port/shared-order provenance now uses the existing portable coordinate-provenance channel.",
+        "Geometric sites distinguish actual typed aromatic edges from single/double/triple/dative/zero connections. The target two-aromatic/one-single profile binds existing complete aromatic centers; pyrrole N, pyridine N and fused-ring carbon roles are also independently read back.",
+        "Read existing center connections prepares compatible rows from actual typed neighbors and distances, preserving valid user row assignments. It changes no molecule or history; missing capacity/type, duplicate/foreign occupants and unsupported roles refuse.",
+        "Binding/clearing definitions preserves coordinates, layout, atom IDs, real connections, isotope, charge, existing coordinate provenance and preparation state. Portable archives now retain that preparation-state field instead of dropping it.",
+        "Single-site substitution of ordinary aromatic H and H refill retain the actual cyclic graph. Protected frozen/QM/constraint/isotopic H, typed-role contradictions and rigid tearing of cyclic branches refuse atomically.",
+        "Open aromatic roles remain metadata, never fake aromatic atoms/bonds or H-filled aromatic bonds. Native structure export, MD, quantum and optimization reject incomplete sites. A single-ended aromatic attachment refuses before any fragment movement; actual aromatic construction is available through full ring tools.",
+        "Actual blank-canvas benzene -> explicit-H 3D -> 13C identity -> native read/bind -> methyl substitution at the requested 1.52 angstrom -> undo/archive/SDF -> actual MMFF94 -> actual two-thread HF retains atom identities and source bytes.",
+        "Geometry and connection presets occupy separate rows, and the actual Qt style text rectangle is tested for the complete English labels. Construction lengths use eight decimal places. No dependency, numerical threshold, external engine or framework was added."
+      ],
+      "remaining": [
+        "Independent scientific review and applicable experiment/model/domain requirements remain pending; this is engineering acceptance only."
+      ],
+      "engineering_acceptance": {
+        "status": "passed",
+        "evidence": "exports/continuous_development_20261105/M01-engineering-acceptance.json",
+        "utc": "2026-11-05T07:56:52.946448+00:00"
+      },
+      "independent_scientific_review": "pending",
+      "experimental_validation": "pending"
+    },
+    {
+      "id": "M02",
+      "title": "选区变换、个人片段和约束交互",
+      "domains": [
+        1
+      ],
+      "depends_on": [
+        "M01"
+      ],
+      "feature_ids": [
+        "MODEL-GEOMETRY",
+        "EDITOR"
+      ],
+      "ester_ids": [
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11"
+      ],
+      "module_boundaries": [
+        "czy_workbench/molecular_geometry.py",
+        "czy_workbench/molecular_constraints.py",
+        "czy_workbench/molecular_ui.py",
+        "czy_workbench/molecular_backend.py",
+        "czy_workbench/molecular_canvas.py",
+        "czy_workbench/molecular_geometry_ui.py",
+        "czy_workbench/i18n.py",
+        "czy_workbench/translations_en.json",
+        "czy_workbench/translations_en.tsv",
+        "czy_workbench/ui.py",
+        "czy_workbench/molecular_viewer_edit.js",
+        "czy_workbench/molecular_fragments.py",
+        "czy_workbench/molecular_fragments_ui.py",
+        "czy_workbench/molecular_fragment_library.py",
+        "czy_workbench/desktop.py",
+        "czy_workbench/electronic_options.py",
+        "czy_workbench/electronic_paths.py",
+        "czy_workbench/electronic_results.py",
+        "czy_workbench/molecular_quantum.py",
+        "czy_workbench/molecular_quantum_options.py",
+        "czy_workbench/molecular_spectra.py",
+        "czy_workbench/cp2k_backend.py",
+        "czy_workbench/electronic_worker.py",
+        "tests/workbench/acceptance_quantum_settings.py"
+      ],
+      "actions": [
+        "框选、刚体变换、提取/复制、个人片段与多连接端口。",
+        "统一分支内坐标、冻结、约束和选区整理；镜像、主轴等实际结构操作维护立体信息。"
+      ],
+      "acceptance": [
+        "距离/身份不变量，闭环/冲突反例；完整撤销、保存/重开及跨文档粘贴。"
+      ],
+      "public_reference_plan": [
+        "解析几何不变量；显式身份/连接的公开结构"
+      ],
+      "status": "active",
+      "dependency_evidence": "exports/continuous_development_20261105/M01-engineering-acceptance.json",
+      "known_gaps": [
+        {
+          "id": "multi_anchor_aromatic_cycle_completion",
+          "scope": "Complete multiple compatible aromatic ports in one real cyclic union; never emulate it with an isolated aromatic edge. This is part of original M02 multiple-port/fragment work.",
+          "status": "engineering_verified_for_compatible_rigid_ports",
+          "resolution_evidence": "exports/continuous_development_20261105/M02-fragment-graft.json",
+          "remaining": "Native catalog and named-source extension now measured in M02-personal-fragment-catalog.json and M02-named-source-sites.json. All original scientific/independent gates remain open; incompatible geometry is not silently stretched."
+        },
+        {
+          "id": "raw_drag_and_table_geometry_policy",
+          "evidence": "exports/continuous_development_20261105/rigid-selection-drag-baseline/result.json",
+          "scope": "Original single/group native viewer route and original table policy now use the existing geometry owner. Current table drafts/source/frozen/constraints/stereo/history/raw and cached-input cases have local Xcb engineering evidence; old failing viewer/table and all model/format/platform/independent duties remain retained.",
+          "viewer_resolution": "exports/continuous_development_20261105/M02-viewer-selection.json",
+          "coordinate_table_resolution": "exports/continuous_development_20261105/M02-coordinate-table.json"
+        }
+      ],
+      "current_chain": "M02/M11：笛卡尔裁切 API 已提交03acea4，包含精确含端点边界、明确切边/封端QM/开壳层声明、真实候选结构及新氢坐标、来源与候选摘要、逐项损失预览及原始来源保留。631项在工作安装环境通过，包含四份保留的既有未提交改动，不能称为精确提交隔离全量门；最后候选结构与准备状态一致性改动由11项受影响裁切/词库检查覆盖。尚未暴露原生界面，电子设置历史与原生裁切是下一步；全部科研义务保留。",
+      "partial_evidence": [
+        "exports/continuous_development_20261105/M02-rigid-selection.json",
+        "exports/continuous_development_20261105/M02-viewer-selection.json",
+        "exports/continuous_development_20261105/M02-layout-preview.json",
+        "exports/continuous_development_20261105/M02-fragment-kernel.json",
+        "exports/continuous_development_20261105/M02-fragment-native.json",
+        "exports/continuous_development_20261105/M02-graft-target-protection.json",
+        "exports/continuous_development_20261105/M02-fragment-graft.json",
+        "exports/continuous_development_20261105/M02-fragment-template-packets.json",
+        "exports/continuous_development_20261105/M02-fragment-library-store.json",
+        "exports/continuous_development_20261105/M02-personal-fragment-catalog.json",
+        "exports/continuous_development_20261105/M02-named-source-sites.json",
+        "exports/continuous_development_20261105/M02-coordinate-table.json",
+        "exports/continuous_development_20261105/M02-internal-coordinates.json",
+        "exports/continuous_development_20261105/M02-shared-scans.json",
+        "exports/continuous_development_20261105/M02-cp2k-equalities.json",
+        "exports/continuous_development_20261105/quantum-step-settings.json",
+        "exports/continuous_development_20261105/cp2k-original-slsqp-complete-grid-reviewed/launch-review.json",
+        "exports/continuous_development_20261105/cp2k-gth-state-preflight-reviewed/commit.json",
+        "exports/continuous_development_20261105/cp2k-original-slsqp-complete-grid-reviewed/first-point-independent-force-audit.json",
+        "exports/continuous_development_20261105/cp2k-gth-state-preflight-reviewed/import-custody-commit.json",
+        "exports/continuous_development_20261105/cp2k-original-slsqp-complete-grid-reviewed/completed-prefix-independent-force-audit.json",
+        "exports/continuous_development_20261105/quantum-step-validation-reviewed/commit.json",
+        "exports/continuous_development_20261105/cp2k-original-slsqp-complete-grid-reviewed/failure-review.json",
+        "exports/continuous_development_20261105/cp2k-original-slsqp-tight-scf-complete-grid-reviewed/predeclared-limits.json",
+        "exports/continuous_development_20261105/cp2k-original-slsqp-tight-scf-complete-grid-reviewed/launch-review.json",
+        "exports/continuous_development_20261105/cp2k-source-coordinate-custody-reviewed/commit.json",
+        "exports/continuous_development_20261105/cp2k-scan-point-convergence-reviewed/commit.json",
+        "exports/continuous_development_20261105/cp2k-scan-state-consistency-reviewed/commit.json",
+        "exports/continuous_development_20261105/quantum-export-source-custody-reviewed/commit.json",
+        "exports/continuous_development_20261105/scan-submitted-source-reviewed/commit.json",
+        "exports/continuous_development_20261105/cp2k-original-slsqp-tight-scf-complete-grid-reviewed/failure-review.json",
+        "exports/continuous_development_20261105/cp2k-analytic-jacobian-known-controls-reviewed/reviewed-result.json",
+        "exports/continuous_development_20261105/cp2k-analytic-jacobian-complete-grid-reviewed/launch-review.json",
+        "exports/continuous_development_20261105/cp2k-analytic-jacobian-complete-grid-reviewed/failure-review.json",
+        "exports/continuous_development_20261105/cp2k-analytic-jacobian-complete-grid-reviewed/point3-trajectory-diagnostics.json",
+        "exports/continuous_development_20261105/cp2k-projected-bfgs-known-controls-reviewed/result.json",
+        "exports/continuous_development_20261105/cp2k-projected-bfgs-known-controls-reviewed/contract-result.json",
+        "exports/continuous_development_20261105/cp2k-projected-bfgs-known-controls-reviewed/native-reader-contract-result.json",
+        "exports/continuous_development_20261105/cp2k-projected-bfgs-complete-grid-reviewed/launch-review.json",
+        "exports/continuous_development_20261105/cp2k-projected-bfgs-complete-grid-reviewed/intentional-stop-review.json",
+        "exports/continuous_development_20261105/cp2k-projected-bfgs-known-controls-reviewed/rejection-review.json",
+        "exports/continuous_development_20261105/cp2k-feasible-analytic-slsqp-proposal.json",
+        "exports/continuous_development_20261105/cp2k-feasible-analytic-known-controls-reviewed/verification.json",
+        "exports/continuous_development_20261105/cp2k-feasible-analytic-complete-grid-reviewed/launch-review.json",
+        "exports/continuous_development_20261105/cp2k-initial-curvature-slsqp-known-controls-reviewed/rejection-review.json",
+        "exports/continuous_development_20261105/cp2k-signed-curvature-sr1-known-controls-reviewed/rejection-review.json",
+        "exports/continuous_development_20261105/cp2k-signed-curvature-sr1-known-controls-reviewed/curvature-diagnosis/review.json",
+        "exports/continuous_development_20261105/cp2k-feasible-extension-known-controls-reviewed/kkt-root-projection/review.json",
+        "exports/continuous_development_20261105/cp2k-feasible-extension-known-controls-reviewed/native-slsqp-extension/rejection-review.json",
+        "exports/continuous_development_20261105/cp2k-optking-kernel-review/api-review.json",
+        "exports/continuous_development_20261105/cp2k-optking-kernel-review/native-rfo-diagnosis/review.json",
+        "exports/continuous_development_20261105/M02-M10-mechanical-clean/generation3d-source-controls/constraint-aware-reference/integration/REVIEW.json",
+        "exports/continuous_development_20261105/M02-M11-coordinate-transforms/REVIEW.json",
+        "exports/continuous_development_20261105/M02-M11-coordinate-transforms/improper-geometry/API-REVIEW.json",
+        "exports/continuous_development_20261105/M02-M11-coordinate-transforms/graph-order-crop/cartesian-crop/REVIEW.json"
+      ],
+      "completed_capabilities": [
+        "A physical 2D rectangle selects visible atom centers through stable IDs and the existing table owner. Ctrl-add, Esc-cancel and document/source-stamp changes are exercised without adding selection history or changing coordinates.",
+        "The existing model_geometry entry supports actual 3D translations and proper axis-angle/matrix rotations, with explicit selected/component/entire-molecule scope, optional attached terminal-H expansion and declared geometric-center or explicit origin. Unknown parameters, 3D scaling, shear/reflection and ambiguous rotations refuse.",
+        "Selected pair distances and crossing typed-edge lengths retain the original 1e-8 angstrom gates. Unselected and accepted frozen-axis coordinates remain exact; fresh 3D CIP/EZ, collisions, nuclear identity, dative direction and complete/open geometry frames are checked.",
+        "The original B/A/D branch operation bypassed existing internal constraints. The exact failing request now refuses at the shared geometry entry without weakening B=1e-5 angstrom or A/D=1e-3 degree tolerances. The retained native raw-viewer drag bypass has subsequently been repaired through the same owner; original coordinate-table routes still require their recorded M02 policy review.",
+        "Grouped 2D translation/rotation/scale affects only depiction positions and records one undo step. Displayed quantum-result currency excludes only layout2d; adoption, in-flight editing and source guards keep the original strict whole-document stamp.",
+        "Real native labeled chiral structure -> rectangle -> proper transform -> undo/redo -> source archive/reopen -> actual HF before/after matches the analytic coordinate transform and the predeclared energy-equivalence gate. Identity operations do not add history. The declared origin and dynamic selection counts are readable in English.",
+        "Original single-atom 3D drag submits a checked displacement to model_geometry instead of writing rounded renderer coordinates directly. The existing frozen, B/A/D, real-3D stereo, collision, source and no-op rules apply. GUI source-origin tolerance remains the original float32/V2000 projection bound.",
+        "Explicit native 3D rectangle selection chooses actual model atom projections inside the camera clipping range, including depth-occluded atoms. Ctrl-add, Escape cancellation, source changes and unchanged camera/history are physically exercised through the existing table owner. Editing sites and arrows are not atom records.",
+        "Native 3D group dragging previews one anchor displacement over the selected body plus real attached terminal H, including isotope H. The geometry owner applies that displacement to full-precision source coordinates in one proper rigid-translation transaction, retaining selected distances and crossing typed-edge lengths.",
+        "All preview members restore before validation submission, on Escape and on group selection changes; frozen groups cannot begin a preview. Actual negative constraint dragging restores the renderer and leaves the complete source graph/history unchanged. Mode/document/blur restoration uses the same cancellation helper.",
+        "Physical native group drag, exact undo/redo and portable archive reopen preserve coordinates, stable identities, isotope, stereochemistry, layout and provenance. A selected isotope-carbon component carries terminal D while a disconnected Ne spectator remains exact.",
+        "Native 3D rectangle/group mode names and guidance translate, and the actual styled English control fits the full active name. The initially retained 2D direction-line-only preview has now been replaced by actual moved-structure preview; historical viewer-chain evidence remains unchanged.",
+        "Actual 2D selected-body drag paints temporary atom positions and all incident chemical drawings through the existing renderer. The existing rigid_selection expansion includes real terminal H and isotope H; unselected spectators stay exact. The temporary layout never replaces source XYZ, graph, canonical molblock, history or result-display currency.",
+        "Temporary layout is passed into existing stereo depiction rather than changing the molecular stereoisomer. A physical partial F-layout reflection changes actual wedge graphics and cancels exactly; original 3D CIP/graph and source coordinates remain unchanged.",
+        "A physical partial-ligand preview redraws the donor-to-acceptor arrow toward the fixed center. Actual geometric-site graphics move with their selected center and remain editing markers, never fake atoms or bonds. These synthetic Pt/carbon fixtures establish depiction behavior, not metal model accuracy.",
+        "Accepted release applies precisely the displayed drawing displacement to the full-precision source layout in one existing history transaction; undo/redo and portable archive reopen preserve coordinates, identities, frozen/isotope state and archive bytes. A frozen atom may change depiction only, matching the preexisting layout contract.",
+        "Escape, selection/source/document changes, mode switches, focus loss and resize are physically exercised and cancel the temporary body without late mutation. Zoom/centering/pan reuse the same cancellation helper. Source view transform and scene bounds remain unchanged during a drag.",
+        "The existing layout_edit helper applies a pure translation directly to source points, avoiding unnecessary center-subtract/add rounding. Full rotation/scale behavior and original 3D branch/rigid/point functions, constraint code and scientific gates remain unchanged.",
+        "The existing model_ worker dispatch now supports one typed selection-packet implementation. Packets preserve a validated canonical parent and normalized selected stable identities, including optional real terminal isotope H. All cut bonds retain actual covalent/aromatic/dative/zero type, ordered endpoints, atom isotope/charge and frozen/QM descriptors; no partial aromatic path is fabricated as a sanitized molecule.",
+        "Canonical extraction creates fresh identities and remaps retained full-precision XYZ/layout, isotope/formal-charge/radical/H properties, real typed edges, internal B/A/D constraints, geometric sites/frames, stereo drawing preferences and frozen/QM state. Actual 3D perception and separate canonical MOL/SDF readback retain complete chiral/nuclide and directed metal examples.",
+        "Every cut requires an explicit boundary action. Ordinary single-H caps and dative/zero detachment remain. The same staged path now reconnects faithful single/double/triple/aromatic/dative edges in the real final union; compatible actual aromatic/chelate closure is verified. Unresolved/incompatible ports refuse without an invented standalone aromatic molecule or relaxed original gates.",
+        "Independent append applies only proper rigid placement plus separate drawing translation, regenerates incoming identity and preserves old target canonical coordinates, identities, frozen/QM, constraint, site and depiction state. Copied frozen marks attach to the newly created pose; existing target frozen coordinates never move. Constraint tolerances, no-reflection/scale and new severe-overlap gates apply. Electron settings are not inferred.",
+        "A retained API counterexample treated a coordinate-only target as empty. The exact request now refuses before materialization; empty-target append requires no target fields, while a nonempty target requires its canonical graph. Unknown parameters also refuse instead of silently selecting a default placement.",
+        "A real explicit 13C methyl cut -> declared H cap -> separate canonical readback -> MMFF94 optimization converges, retains the isotope and exact frozen carbon, and preserves the source. Existing plain deletion here leaves one implicit H, whereas explicit capping produces its real coordinate; no failure of the delete operation itself is asserted.",
+        "Native Ctrl+C/Ctrl+V/Ctrl+Shift+C and toolbar/palette actions now expose copy, non-destructive extraction and independent paste through existing owner and serial resource guards. Per-cut actions, constraint-loss acknowledgement, explicit XYZ/axis/origin, cancellation/stale guards, whole-body undo and portable archive reopen are physically checked. Unresolved cut reconnection remains visible and unfinished.",
+        "Identity-bound complete table labels persist through canonical source, placement and portable archives; incoming serial conflicts remap explicitly. The original manual-add custom-serial conflict was physically reproduced and fixed with the same pure allocator while preserving old rows exactly; undo/redo remain one transaction.",
+        "Final 408 units, native transfer 33 and final original manual 57 pass; retained canvas73/stereo50/coordination60/fusion28 child checks bring current native evidence to301 with the exact pre/post-helper phases recorded. Real pasted-body HF and capped-13C MMFF94 execute. Clipboard payloads were restored and privately verified without disk/content logging; subsequent user clipboard changes remain untouched.",
+        "Original builtin attach_fragment no longer consumes isotope, frozen, QM or internally constrained target H. Four accepted destructive counterexamples are preserved and the exact requests now refuse; actual native refusal leaves full document/history unchanged, while original positive graft and real MMFF94/CP2K workflows still pass. Full409 units and original native fusion32 pass. Typed compatible copied-fragment graft is now separately verified in M02-fragment-graft.json; personal library and remaining M02 duties stay open.",
+        "Actual native port selection and explicit source ordinary-H consumption create one fresh-ID graft with proper rigid placement, exact surviving target state, nuclear/charge/radical/H and stereo/slot/constraint checks. Compatible two-port isotope naphthalene and a connected donor chelate form actual typed cycles. Covalent vacancies only complete target valence through an explicit labeled choice; total spin/charge are never inferred.",
+        "A retained archive counterexample omitted transfer records; the existing archive now validates and preserves them. Same-graph force-field optimization retains construction lineage under an explicit source wrapper. Failed fit choices remain editable; cancellation during the real worker prevents adoption; stale target results are rejected. Existing historical quantum provenance is now displayed before its old energy.",
+        "Full421 units, 40 native port checks and all five original native suites (canvas73/manual57/stereo50/coordination60/fusion32) pass with actual child and parent exit0 under session isolation. 17 exact native inputs and8 proposals are retained; exact API replay accepts7 and rejects the incompatible mapping. Generated fixture packets bypass clipboard IO; the earlier actual-clipboard33 proof stays dated separately. Model/independent/experiment gates remain pending.",
+        "Reusable selected-only raw packets now preserve selected real nuclei/typed ports/XYZ/labels/constraints/frames without exporting parent-only nuclei/IDs/provenance; shared final-union path passes actual aromatic/chelate graft and archival custody. Full433 unit core sources remain exact; X11 native v2/v1 each44 and direct original fusion32 verify final affected paths, with broader earlier7 suites352 retained. Exact5 captures/8 proposals replay and measured source hashes bind evidence; no actual clipboard IO in these new suites. Visual review fixed stale energy headline through the existing monotonic source-epoch gate. Library UI/persistence/active ports and full original obligations stay open; Wayland/native-input and signal143 observations are explicit W02 gaps.",
+        "Original M07 backend now has named/category local activity metadata, identity-bound replace/import/skip conflict rules, retained standalone categories and bounded LibraryStore. Existing chemical worker validates every load/save; closed fragments also pass real final graph perception (a concrete previously admitted invalid aromatic closed template was exposed and corrected). Existing QtCore cross-process lock + raw SHA version check + scientific revision writer protect edits; actual other-process update, stale refusal and two prior exact revisions are retained. Reopened chiral-nuclide, isotope naphthalene and directed chelate candidates independently match real graphs; active p1 actually leads the union even after extra H opening. Full446 unit at d619ba7 and final53 affected at bedb0c9 exit0. Actual native catalog, active atom placement and named vacancy ports remain open.",
+        "Original M07 native catalog now captures selected/all bodies, preserves named/category drafts, saves/reopens/exports/imports with collective explicit identity conflicts and uses the same transfer/owner path. Actual active-origin rotation and post-placement nucleus selection survive leading-H removal; priority p1 survives additional H-port derivation and closes true isotope naphthalene. Internal B constraints survive rotated copy/undo and boundary loss requires explicit checkbox choice. Real isotope ether MMFF, stale-source cancellation, other-process version conflicts, unsaved drafts and category/activity reload are measured. Broad ad6968e448 units+8 native396 pass with parent0; final catalog41 at current source passes. Prior exact51 inputs replay50 valid+1 expected refusal; final4 adopted graphs equal actual replies and analytic Rz90 residual2.22e-16 with target0/internal thresholds unchanged. Initial category, busy-modal, checkbox fixture, stale feedback and popup-timing failures are retained. Named vacant construction sites/source valence and full remaining obligations stay open.",
+        "Original M07 named vacant source-site extension now uses the existing raw v2/stage/final-union/catalog. Actual single/double/triple and incoming/outgoing dative roles plus true named aromatic multiport closure are measured; explicit final source radical/aromatic declarations preserve unchanged original nuclei/charge/H and are checked only on the actual final union. Source-H coexistence, metadata/constraint/frame/activity and one-step history remain. Affected59 plus final16 template tests and current native70/120 actual requests pass/parent0; six named adopted graphs equal exact real worker replies, with independent coordinate/frame/source-state checks. See exports/continuous_development_20261105/M02-named-source-sites.json. Exact no_implicit MOL policy is a retained M03 gap; no original task/domain gate is closed by this feature.",
+        "Original coordinate-table source/frozen/constraint/stereo chain now has real numeric drafts and atomic Apply/Cancel, full editor precision/no-op, actual shared final geometry gates, raw-file source preservation, one-step history/archive and live-job queued validation. Baseline actual frozen/B/rounding and stale-preview source mismatch are retained and fixed; source stamps now gate provided quantum inputs. Full456 unit and seven native suites/340 at b043fc3 terminal0; current table46+NTO19 at4e73a3a and unchanged correlated18 source paths pass/parents0. Independent Rz90 residual1.11e-16 A, B1.11e-16 A/A1.42e-14 deg under original thresholds, exact scientific reply fields and raw SHA/readback custody verified. Compact product overlap and fixture failures retained separately. See exports/continuous_development_20261105/M02-coordinate-table.json. No original domain/model/independent/experimental gate is closed.",
+        "Original M08 has equal-geometric two-side B/A/D edits and explicit branch/endpoint/selected/fixed scopes through the existing geometry owner. Frozen-side transfer, stationary axes, typed ring/chelate topology, precision/no-op, boundary records, current collision/stereo/constraint gates, actual ring equality optimization, one-step history and archives are measured. Full464 units, current native52 and serial canvas73/table46/coordination60 pass with observed parent/child terminal0. Earlier two actual CP2K runs succeed while their later ORCA-parent failure remains failed. The parser-eligibility eager-default compatibility bug and English cropping/failure feedback were repaired. Ten actual native requests retain seven valid replies and three expected refusals; independent transforms differ <=8.89e-16 angstrom, and real coupled ring B/A/D with a frozen atom satisfies unchanged tolerances. Source/algorithm/scientific, independent and experimental boundaries remain explicit.",
+        "Original M09 PySCF scan chain now has strict shared stable-ID definitions and genuine one/two/three-axis grids with adjacent traversal, continuous/wrapped torsions, exact frozen coordinates, current equality thresholds, full point records and retained real later nonconvergence. Locked geometry transfers into source-bound local drafts; actual archive/2D/3D grid/slices/CSV/selected point/undo workflows and full-fingerprint adoption are verified. Product42fb2c3 passes469 units, numeric11 and five native suites39/52/73/46/60 with observed serial parent/children0. Test-only capture/native39 and independently minimized free-coordinate numeric13 add actual adopted-body custody and genuine free O-H relaxation; max free-bond error3.805e-6A and energy1.71e-11Eh meet predeclared1e-4A/1e-7Eh. Earlier fixed-coordinate checks alone were not used to claim free relaxation. Broad engine/model/independent/experimental obligations remain open.",
+        "Original M09 now has an installed CP2K2026.2 C_API energy/analytic-force adapter to the existing equality solver and electronic worker/result reader. Native GEO_OPT candidate actually missed0.85A; initial mixed-Bohr readback failure and baseline-reproduced stale PySCF dictionary assertion remain preserved. Correct CP2K constant gives input residual1.78e-15A; independent CLI derivative error3.33e-8Eh/Bohr. Genuine free water OH relaxes1.1->0.96725404565A and agrees with independent scalar reference to3.64e-7A/2.13e-14Eh, with exact frozen atoms. Real iteration limit and native impossible SCF do not produce adoptable optimization. Current lifecycle H2 and full476 units/PySCF10 numerical checks pass with observed parent0 and fixed source hashes. See M02-cp2k-equalities.json; CP2K scan and native UI remain pending, including a single declared cell across grid nodes. No entire original feature/domain/scientific gate is closed."
+      ],
+      "remaining": [
+        "Original M07 catalog, persistence/conflicts/activity, cut/H/named vacant source ports and explicit final source-state records now have local engineering evidence. Preserve the full original research/model/independent/experimental/platform obligations; do not infer scientific certification from these construction cases.",
+        "Original broader M08/M09 coordinate/constraint/scan and M10 local-clean obligations remain. M11 centers/principal/matrix have local native engineering evidence; mirror/inversion numeric/API is committed but its new native workflow is pending. Mixed declared-site subsets and crop/reorder remain, with all research/model/independent/platform gates preserved.",
+        "All original model-accuracy, complete-workflow, independent scientific review and applicable experiment/domain gates remain pending."
+      ],
+      "viewer_module_reason": "Reuse existing PickBridge/NGL owner in ui.py; extract its original drag, construction and normal-mode handlers into one package-local JS asset to keep source-stamped rectangle/group preview readable. No new controller or dependency.",
+      "fragment_module_reason": "Add molecular_fragments.py as the single selection packet/extraction/merge implementation reusable by the original personal-fragment work; keep execution in the existing molecular backend.",
+      "fragment_ui_reason": "One domain dialog for explicit cut choices and initial placement; existing MolecularWorkspace remains sole execution/document/history owner. Shared canonical label helper also supports the existing archive model_info path.",
+      "fragment_template_boundary": "Reusable selected-only raw packet codec stays in molecular_fragments.py and reconstructs staging data only, without a second chemical engine. Same final-union perception/validation, identities/history owner and asynchronous execution path. Complete-parent clipboard v1 is not a library export. Original persistence/category/active-port/conflict/concurrency and all M02/scientific duties remain.",
+      "fragment_library_module_reason": "One domain metadata/persistence module for personal names/categories/active identities, explicit conflicts, bounded files and optimistic concurrent saves. Reuse existing safety.write_scientific_text revisions and lazy QtCore QLockFile; full packet validation stays in the existing model_fragment worker action and _unpack staging codec. No second chemical kernel, generic persistence framework or extra execution/document owner.",
+      "coordinate_table_owner_reason": "Existing ui.AtomModel stores visible unapplied numbers only; existing MolecularWorkspace owns source-bound Apply and existing geometry/commit/resource/history paths. Minimal desktop.StructureHistory.dirty dependency includes unconfirmed coordinates in close/replace checks; no second document/history/scientific engine.",
+      "coordinate_table_test_reason": "One maintained feature-native harness acceptance_coordinate_table.py exercises actual delegates/proxy/history/resource/worker/format/quantum-source paths that pure numerical tests cannot cover. Existing affected suites use explicit Apply and retain or strengthen real target-coordinate/no-overwrite assertions; outputs are evidence, not per-round maintenance scripts.",
+      "cp2k_adapter_reason": "Original M09 backend mapping: the native collective candidate actually converged to0.7208744071 A instead of0.85 A. Use one domain adapter for the already installed public libcp2k energy/analytic-force API, retaining molecular_quantum input generation, shared equality optimizer, existing electronic worker/controller and results ingestion. No new SCF, optimizer, controller, dependency or document owner. The CP2K CODATA2006 Bohr0.52917720859 is independently verified by original input readback and finite differences; do not silently reuse the PySCF constant. Keep the native UI restriction until free-coordinate optimization, failure handling and ingestion are measured.",
+      "quantum_execution_budget_reason": "Original M09 native grid must finish under the actual declared resource budget. The real four-node CP2K free-bond worker exceeded1800s with only two points complete; the old fixed30min GUI deadline would terminate this legitimate workload. Add one document-owned1..1440min setting (default60) in the existing quantum options and consume it in the existing RunController.timeout_seconds for both existing quantum routes. Keep it outside scientific settings/input protocols; no new timer/controller or relaxed numerical gate. Verify persistence, stale-input guard, actual timeout/cancel and retry.",
+      "cp2k_feasible_initial_geometry_reason": "Actual closed point2 used68 physical SCFs,54 outside the original coordinate tolerances; the interrupted four-node case has only two converged nodes. A geometry-only closest-displacement initial guess reuses the existing SLSQP equality minimizer, records its nonphysical angstrom^2 objective separately, retains actual original-source energy, and still runs the unchanged physical constrained optimization. No alternate physical optimizer/penalty, reduced point count, changed Hamiltonian or relaxed convergence. Adopt only after complete original grid/reference and measured resource comparison.",
+      "M10_readonly_source_notes": {
+        "reference": "Readonly pinned Ester src/web/modeling/ModelWorkspace.tsx:1162,1433-1434",
+        "finding": "Selection cleanup passes the complete molecular structure with scoped movableAtomIds and a current-document owner/source stamp. Preserve full-system interactions and separate temporary immobility from permanent user freezes.",
+        "next_original_scope_only": "When originalM10 begins, reuse existing model_optimize owner; validate selected/movable stableIDs, preserve original frozen settings after local optimization, source/history/archive/stale/undo behavior, full-structure energy and boundary interactions. Do not copy uncalibrated mechanical fallback scores as physical energies.",
+        "implementation_started": true,
+        "current_plan": "exports/continuous_development_20261105/M02-M10-mechanical-clean/IMPLEMENTATION-PLAN.json"
+      },
+      "next_bounded_optimizer_test": "exports/continuous_development_20261105/cp2k-sella-kernel-review/remaining-full-curvature-interface-note.json",
+      "sella_worker_candidate": {
+        "status": "fixed_Cartesian_profile_rejected_native_curvature_model_not_adapter",
+        "evidence": "exports/continuous_development_20261105/cp2k-sella-kernel-review/worker-controls/control-census.json",
+        "source_and_return_audit": "exports/continuous_development_20261105/cp2k-sella-kernel-review/worker-controls/source-and-return-audit.json",
+        "original20_passed": 18,
+        "original20_total": 20,
+        "all30_executed": true,
+        "required_failures": 6,
+        "actual_native_Eg_pairs": 737,
+        "energy_offset_reference_fixed_in_isolation": true,
+        "initial_exact_pose_cache_refusal_retained": "exports/continuous_development_20261105/cp2k-sella-kernel-review/worker-controls/initial-cache-failure.json",
+        "physical_CP2K_executed": false,
+        "production_unchanged": true,
+        "next_plan": "exports/continuous_development_20261105/cp2k-sella-kernel-review/complete-internal-worker-plan.json",
+        "failed_history_review": "exports/continuous_development_20261105/cp2k-sella-kernel-review/failed-history-diagnosis/review.json",
+        "family_retirement": "exports/continuous_development_20261105/cp2k-sella-kernel-review/complete-internal-worker-controls/rejection-and-family-retirement.json"
+      },
+      "sella_complete_internal_mapping": {
+        "status": "full_coordinate_API_mapping_only_passed_not_optimization_accepted",
+        "evidence": "exports/continuous_development_20261105/cp2k-sella-kernel-review/complete-internal-API/review.json",
+        "next_plan": "exports/continuous_development_20261105/cp2k-sella-kernel-review/complete-internal-worker-plan.json",
+        "extra_constraints": false,
+        "water_full_rank": 9,
+        "water_free_dimension": 4,
+        "H2_full_rank": 6,
+        "H2_free_dimension": 2,
+        "native_force_is_not_Euclidean": true,
+        "physical_CP2K_executed": false,
+        "production_unchanged": true,
+        "worker_outcome": "exports/continuous_development_20261105/cp2k-sella-kernel-review/complete-internal-worker-controls/rejection-and-family-retirement.json"
+      },
+      "sella_family_status": "retired_for_this_original_equality_minimum_workload_no_further_variants",
+      "active_original_subitem": "M11",
+      "active_chain_plan": "exports/continuous_development_20261105/M02-M11-coordinate-transforms/IMPLEMENTATION-PLAN.json",
+      "M10_selected_forcefield_workflow": {
+        "status": "engineering_and_numerical_gates_passed_not_whole_M10_or_scientific_acceptance",
+        "commit": "a0610c5b70990e8e12402d26d38515d52f4c7a36",
+        "evidence": "exports/continuous_development_20261105/M02-M10-selected-clean/REVIEW.json",
+        "scope": "Selected/complementary original full-molecule MMFF94/MMFF94s/UFF physical potential, existing source/history/portable owner.",
+        "remaining_mechanical_plan": "exports/continuous_development_20261105/M02-M10-mechanical-clean/IMPLEMENTATION-PLAN.json",
+        "independent_science_and_model_accuracy_pending": true
+      },
+      "M10_mechanical_geometry": {
+        "status": "declared_geometry_numerics_strict_reader_and_native_workflow_verified_remaining_construction_and_science_open",
+        "evidence": "exports/continuous_development_20261105/M02-M10-mechanical-clean/WORKFLOW-REVIEW.json",
+        "implementation_plan": "exports/continuous_development_20261105/M02-M10-mechanical-clean/IMPLEMENTATION-PLAN.json",
+        "numerical_commit": "b10aaa7aa6d72835ba3d99a4c2c9322df0f1237d",
+        "reader_and_owner_commit": "639ff991f44e4c10b813b9338e0aed7cb9748fd5",
+        "full_unit_tests": 571,
+        "interval_backend_and_reader_test_methods": 37,
+        "catalog_geometry_templates": 21,
+        "native_workflow_checks": 58,
+        "original_canvas_checks": 73,
+        "product_candidate_uncommitted": false,
+        "GUI_action_exposed": true,
+        "physical_potential": false,
+        "large_archive_bytes": 4324288,
+        "all_original_M10_obligations_retained": true,
+        "independent_science_and_model_accuracy_pending": true,
+        "next_action": "M02/M11: finish the finite source/metadata inventory and freeze the center/principal-frame/proper-matrix contract in the existing molecular_geometry/backend/GeometryDialog owners before editing product code. First analytic mass/isotope and frame/degeneracy/source-ID numerical controls, then same-source backend/constraint/center/provenance and native history/archive workflow. Mirror/inversion and crop/reorder remain explicitly required later in the same original M11 chain. Retain all M09 failures and remaining M10 scientific/platform/periodic duties; no unchanged computation or retired optimizer variants.",
+        "generation3d_recovery": {
+          "status": "guard_contract_verified_constraint_recovery_pending",
+          "commit": "09eda845687eb05fbe985d0f3418bc8b527599ac",
+          "evidence": "exports/continuous_development_20261105/M02-M10-mechanical-clean/generation3d-source-controls/GUARDS-REVIEW.json",
+          "model_decision": "exports/continuous_development_20261105/M02-M10-mechanical-clean/generation3d-source-controls/MODEL-DECISION-REVIEW.json",
+          "affected_tests": 49,
+          "full_unit_tests": 574,
+          "existing_interval_route_controls": 5,
+          "accepted_whole_generation_workflow": false,
+          "existing_target_tension": "Actual isotope/chiral explicit C-C target1.5302513388angstrom lies above the native1.524angstrom prior. Original geometry cleanup remains truthfully partial_targets; do not pretend the source constraint is scientifically invalid or override completion flags.",
+          "next_action": "M02/M10 existing explicit3D constraint recovery: use the retained five unchanged ETKDG/reference cases and the existing geometry_clean/strict-reader components. Define and verify generation eligibility versus the explicit B-prior conflict without relabeling partial cleanup or relaxing any original gate. Then implement model_embed two-stage provenance and the same RunController/async/source/history/archive workflow. No Cartesian-reference projection variants, M09 retired families or new frameworks."
+        },
+        "latest_reference_product_commit": "76004ad2df92b31f67a15db5991e59569bb95a77",
+        "latest_reference_evidence": "exports/continuous_development_20261105/M02-M10-mechanical-clean/generation3d-source-controls/public-prior-audit/integration/REVIEW.json",
+        "latest_declared_reference_integration": {
+          "status": "versioned_declared_reference_local_engineering_pass_science_open",
+          "product_commit": "669c3ab6c28c38c23baa0b7a977fa0c48373abe5",
+          "evidence": "exports/continuous_development_20261105/M02-M10-mechanical-clean/generation3d-source-controls/constraint-aware-reference/integration/REVIEW.json",
+          "geometry_reference_policy": "rdkit-declared-internal-bounds-v1",
+          "legacy_absent_request_policy": "rdkit-topology-v1",
+          "legacy_complete_role_policy": "rdkit-native-complete-hbond-roles-v1",
+          "full_unit_tests": 593,
+          "high_precision_samples": 992,
+          "catalog_reader_profiles": 63,
+          "actual_generation_cases": 6,
+          "native_owner_checks": 122,
+          "native_fragment_checks": 26,
+          "actual500_checks": 14,
+          "original_canvas_checks": 73,
+          "scientific_acceptance": false,
+          "all_domains_accepted": false
+        }
+      },
+      "latest_explicit3D_engineering": {
+        "product_commit": "a095c485a2687f2cb42629f10c91e5f47a947bbe",
+        "evidence": "exports/continuous_development_20261105/M02-M10-mechanical-clean/generation3d-source-controls/WORKFLOW-REVIEW.json",
+        "unit_tests": 582,
+        "native_owner_checks": 99,
+        "original_canvas_checks": 73,
+        "actual500_capacity": "two_prescribed_native_generation_read_archive_controls_passed14_checks",
+        "historical_native_results_read": 17,
+        "compact3D_viewport": "local_xcb_load_order_camera_and_compact_workflow_verified",
+        "scientific_acceptance": false,
+        "viewport_fit_commit": "fe3a274f065d1aa3d1fd7621bf67218003b15048",
+        "viewport_evidence": "exports/continuous_development_20261105/M02-M10-mechanical-clean/generation3d-source-controls/viewport/REVIEW.json",
+        "viewport_native_checks": 18,
+        "disconnected_fragment_native_checks": 26,
+        "disconnected_fragment_evidence": "exports/continuous_development_20261105/M02-M10-mechanical-clean/generation3d-source-controls/fragment-joint-native/REVIEW.json",
+        "schema": 3,
+        "latest_reference_product_commit": "76004ad2df92b31f67a15db5991e59569bb95a77",
+        "latest_reference_evidence": "exports/continuous_development_20261105/M02-M10-mechanical-clean/generation3d-source-controls/public-prior-audit/integration/REVIEW.json",
+        "latest_declared_reference_integration": {
+          "status": "versioned_declared_reference_local_engineering_pass_science_open",
+          "product_commit": "669c3ab6c28c38c23baa0b7a977fa0c48373abe5",
+          "evidence": "exports/continuous_development_20261105/M02-M10-mechanical-clean/generation3d-source-controls/constraint-aware-reference/integration/REVIEW.json",
+          "geometry_reference_policy": "rdkit-declared-internal-bounds-v1",
+          "legacy_absent_request_policy": "rdkit-topology-v1",
+          "legacy_complete_role_policy": "rdkit-native-complete-hbond-roles-v1",
+          "full_unit_tests": 593,
+          "high_precision_samples": 992,
+          "catalog_reader_profiles": 63,
+          "actual_generation_cases": 6,
+          "native_owner_checks": 122,
+          "native_fragment_checks": 26,
+          "actual500_checks": 14,
+          "original_canvas_checks": 73,
+          "scientific_acceptance": false,
+          "all_domains_accepted": false
+        }
+      },
+      "latest_native_reference_audit": {
+        "status": "versioned_provider_and_hydrogen_state_transport_committed_local_engineering_pass",
+        "evidence": "exports/continuous_development_20261105/M02-M10-mechanical-clean/generation3d-source-controls/public-prior-audit/integration/REVIEW.json",
+        "geometry_reference_policy": "rdkit-native-complete-hbond-roles-v1",
+        "legacy_absent_request_policy": "rdkit-topology-v1",
+        "full_unit_tests": 585,
+        "public_construction_checks": 120,
+        "declared_catalog_reader_profiles": 42,
+        "scientific_acceptance": false,
+        "all_domains_accepted": false,
+        "product_commit": "76004ad2df92b31f67a15db5991e59569bb95a77",
+        "native_owner_checks": 106,
+        "native_fragment_checks": 26,
+        "actual500_checks": 14,
+        "original_canvas_checks": 73
+      },
+      "latest_constraint_reference_prerequisite": {
+        "status": "general_prerequisites_promoted_and_source_bound_native_integration_committed",
+        "evidence": "exports/continuous_development_20261105/M02-M10-mechanical-clean/generation3d-source-controls/constraint-aware-reference/GENERAL-REVIEW.json",
+        "frozen_source": {
+          "sha256": "bdc3219c317280b0864bc6cfbd567d70338a95180526bcd964d215c45b1692ee",
+          "path": "exports/continuous_development_20261105/M02-M10-mechanical-clean/generation3d-source-controls/source-revisions/bdc3219c317280b0864bc6cfbd567d70338a95180526bcd964d215c45b1692ee-kinematic_enclosures.py"
+        },
+        "scientific_acceptance": false,
+        "next_action": "M02/M11: finish the finite source/metadata inventory and freeze the center/principal-frame/proper-matrix contract in the existing molecular_geometry/backend/GeometryDialog owners before editing product code. First analytic mass/isotope and frame/degeneracy/source-ID numerical controls, then same-source backend/constraint/center/provenance and native history/archive workflow. Mirror/inversion and crop/reorder remain explicitly required later in the same original M11 chain. Retain all M09 failures and remaining M10 scientific/platform/periodic duties; no unchanged computation or retired optimizer variants.",
+        "integration_evidence": "exports/continuous_development_20261105/M02-M10-mechanical-clean/generation3d-source-controls/constraint-aware-reference/integration/REVIEW.json",
+        "product_commit": "669c3ab6c28c38c23baa0b7a977fa0c48373abe5"
+      },
+      "latest_declared_reference_integration": {
+        "status": "versioned_declared_reference_local_engineering_pass_science_open",
+        "product_commit": "669c3ab6c28c38c23baa0b7a977fa0c48373abe5",
+        "evidence": "exports/continuous_development_20261105/M02-M10-mechanical-clean/generation3d-source-controls/constraint-aware-reference/integration/REVIEW.json",
+        "geometry_reference_policy": "rdkit-declared-internal-bounds-v1",
+        "legacy_absent_request_policy": "rdkit-topology-v1",
+        "legacy_complete_role_policy": "rdkit-native-complete-hbond-roles-v1",
+        "full_unit_tests": 593,
+        "high_precision_samples": 992,
+        "catalog_reader_profiles": 63,
+        "actual_generation_cases": 6,
+        "native_owner_checks": 122,
+        "native_fragment_checks": 26,
+        "actual500_checks": 14,
+        "original_canvas_checks": 73,
+        "scientific_acceptance": false,
+        "all_domains_accepted": false
+      },
+      "latest_coordinate_frame_engineering": {
+        "status": "centers_principal_axes_matrix_local_engineering_committed_M11_remaining_open",
+        "numerical_commit": "7d25f46e1316128911fdbc3e9d1cfd8b3a4670e9",
+        "UI_commit": "628e58e7eec80a1a30e76a85c5d5c3f168c9ad42",
+        "evidence": "exports/continuous_development_20261105/M02-M11-coordinate-transforms/REVIEW.json",
+        "full_unit_tests": 602,
+        "additional_catalog_coverage_tests": 1,
+        "native_owner_checks": 21,
+        "actual_owner_geometry_requests": 9,
+        "original_canvas_checks": 73,
+        "compact_horizontal_overflow": false,
+        "HF_proper_transform_difference_hartree": 6.821210263296962e-13,
+        "whole_M11_accepted": false,
+        "scientific_acceptance": false,
+        "all_domains_accepted": false
+      },
+      "latest_improper_API": {
+        "status": "mirror_inversion_numeric_API_committed_GUI_not_exposed",
+        "product_commit": "03aa287b03d5309599ba301218c8ce6cb975d1ad",
+        "evidence": "exports/continuous_development_20261105/M02-M11-coordinate-transforms/improper-geometry/API-REVIEW.json",
+        "full_unit_tests": 611,
+        "focused_methods": 41,
+        "mathematical_catalog_cases": 84,
+        "actual_API_molecular_cases": 22,
+        "actual_API_catalog_cases": 42,
+        "actual_API_negative_controls": 5,
+        "API_embedding_optimization_bounds_calls": 0,
+        "GUI_exposure": false,
+        "whole_M11_accepted": false,
+        "scientific_acceptance": false,
+        "all_domains_accepted": false
+      },
+      "latest_improper_native": {
+        "status": "mirror_inversion_native_local_engineering_committed_M11_crop_reorder_remaining",
+        "product_commit": "8b85d3cc72a234094bcc06d98f86598175c95d3b",
+        "API_product_commit": "03aa287b03d5309599ba301218c8ce6cb975d1ad",
+        "evidence": "exports/continuous_development_20261105/M02-M11-coordinate-transforms/improper-geometry/native-ui/REVIEW.json",
+        "exact_product_tree": "d4122330de676d4d900cc6f9f2fb9706a34ef018",
+        "exact_staged_native_checks": 24,
+        "actual_geometry_requests": 12,
+        "coordinate_regression_checks": 21,
+        "original_canvas_regression_checks": 73,
+        "additional_runtime_catalog_tests": 1,
+        "previous_numerical_API_unit_tests": 611,
+        "HF_improper_difference_hartree": 9.094947017729282e-13,
+        "HF_proper_difference_hartree": 6.821210263296962e-13,
+        "GUI_exposure": true,
+        "compact_horizontal_overflow": false,
+        "whole_M11_accepted": false,
+        "scientific_acceptance": false,
+        "all_domains_accepted": false
+      },
+      "latest_reorder_API": {
+        "status": "actual_graph_reorder_API_committed_native_UI_and_electronic_mapping_pending",
+        "product_commit": "f6280bd9ea363d85d0018b9294495e7fe12293b6",
+        "evidence": "exports/continuous_development_20261105/M02-M11-coordinate-transforms/graph-order-crop/REORDER-API-REVIEW.json",
+        "prior_full_regression_tests": 617,
+        "prior_full_regression_wall_seconds": 149.453,
+        "full_regression_before_final_reorder_only_lossless_guard": true,
+        "final_affected_tests": 7,
+        "actual_catalog_geometries": 21,
+        "max_transport_nuclei": 500,
+        "actual_original_graphs": 6,
+        "native_reorder_verified": false,
+        "crop_implemented": false,
+        "whole_M11_accepted": false,
+        "scientific_acceptance": false,
+        "all_domains_accepted": false
+      },
+      "latest_reorder_native": {
+        "status": "atom_reorder_native_and_quantum_draft_mapping_local_engineering_committed",
+        "product_commit": "401b08db1d7b67dd53c186351eea8deb3e7f05f1",
+        "API_product_commit": "f6280bd9ea363d85d0018b9294495e7fe12293b6",
+        "evidence": "exports/continuous_development_20261105/M02-M11-coordinate-transforms/graph-order-crop/native-reorder/REVIEW.json",
+        "product_tree": "a97f6c1cd0357219bb70e6916350761bfc0b6eb8",
+        "full_unit_tests": 621,
+        "full_unit_wall_seconds": 152.691,
+        "final_native_reorder_checks": 26,
+        "coordinate_regression_checks": 21,
+        "improper_regression_checks": 24,
+        "original_canvas_regression_checks": 73,
+        "final_difference_from_full_unit_source": "Order-table selected-row visibility refinement only; final26 checks include the complete500th-row rectangle. Computational/settings/history sources unchanged.",
+        "actual_reorder_geometry_requests": 7,
+        "HF_reorder_difference_hartree": 1.1368683772161603e-13,
+        "NEB_or_scan_computation_performed": false,
+        "native_reorder_verified": true,
+        "crop_implemented": false,
+        "whole_M11_accepted": false,
+        "scientific_acceptance": false,
+        "all_domains_accepted": false
+      },
+      "latest_crop_API": {
+        "status": "cartesian_crop_API_committed_native_and_quantum_history_pending",
+        "product_commit": "03acea4efb7ee3fb16f3453e41b16dafd7e65a6d",
+        "evidence": "exports/continuous_development_20261105/M02-M11-coordinate-transforms/graph-order-crop/cartesian-crop/REVIEW.json",
+        "full_working_installation_unit_tests": 631,
+        "full_unit_wall_seconds": 147.636,
+        "final_affected_tests": 11,
+        "final_affected_wall_seconds": 2.853,
+        "source_scope_note": "631 tests ran in the maintained working installation, including the four pre-existing uncommitted files listed below. This is not described as an isolated exact-commit631 gate. The final11 affected crop/catalog tests use the final committed crop sources; the pre-existing four files are outside this crop change and remain unstaged.",
+        "exact_candidate_and_cap_positions_available": true,
+        "native_crop_exposed": false,
+        "native_crop_verified": false,
+        "quantum_history_implemented": false,
+        "whole_M11_accepted": false,
+        "scientific_acceptance": false,
+        "all_domains_accepted": false
+      }
+    },
+    {
+      "id": "M03",
+      "title": "格式、拖入和多文档",
+      "domains": [
+        1,
+        15
+      ],
+      "depends_on": [
+        "M02"
+      ],
+      "feature_ids": [
+        "RDKIT",
+        "QUANTUM-SOURCES"
+      ],
+      "ester_ids": [
+        "I01",
+        "I02",
+        "I03",
+        "I05",
+        "W01",
+        "W02"
+      ],
+      "module_boundaries": [
+        "czy_workbench/desktop.py",
+        "czy_workbench/molecular_results.py",
+        "czy_workbench/molecular_ui.py"
+      ],
+      "actions": [
+        "多文件角色归组、独立文档；CDX/CDXML/KET等格式核对实际字段与可用解析器。",
+        "离线图片识别先审核模型许可和精度，加入人工校改；不猜测后直接计算。"
+      ],
+      "acceptance": [
+        "乱序/重复/缺配套、双作业/双态、源变化、大文件取消反例。",
+        "原子/键/电荷/核素/立体格式往返；识别模型误差单独评价。"
+      ],
+      "public_reference_plan": [
+        "格式原始规格与官方样本；许可明确的离线识别测试集"
+      ],
+      "status": "pending",
+      "known_gaps": [
+        {
+          "id": "explicit_no_implicit_mol_policy",
+          "evidence": "exports/continuous_development_20261105/fragment-named-sites-format-observation/result.json",
+          "status": "open",
+          "scope": "Actual native source with all H explicit retains physical charge/nuclide/radical/H/aromatic state but saturated carbon no_implicit True becomes False on canonical MOL re-read. Define and verify working-archive/format/next-edit policy; do not silently treat the exact flag as preserved."
+        },
+        {
+          "id": "exported_optimization_step_limit",
+          "scope": "Original input-format and explicit-parameter fidelity: Gaussian/ORCA exported optimization inputs are identical for max_steps37 and1234.",
+          "evidence": "exports/continuous_development_20261105/quantum-export-step-budget-observation.json",
+          "status": "engineering_verified",
+          "orca_primary_reference": "https://www.faccts.de/docs/orca/6.1/manual/contents/structurereactivity/optimizations.html",
+          "orca_verified_keyword": "geom.MaxIter",
+          "gaussian_primary_reference": "https://gaussian.com/opt/",
+          "gaussian_reference_status": "Supplier Gaussian16 optimization manual verified MaxCycles; official fetch failure retained.",
+          "engines_invoked": false,
+          "resolution_evidence": "exports/continuous_development_20261105/quantum-export-step-budget-reviewed/commit.json",
+          "product_commit": "3269186bf0211fb81341da1220a96518ea540320",
+          "remaining": "Compatibility export only; no Gaussian/ORCA engine execution or whole M03 acceptance."
+        },
+        {
+          "id": "cp2k_exact_optimization_step_limit_and_result_count",
+          "status": "engineering_verified",
+          "scope": "Original explicit input-parameter fidelity: nativeCP2K opt builder silently coerced bool/string/float step limits; saved C_API results admitted invalid budgets and iteration counts above the claimed limit.",
+          "resolution_evidence": "exports/continuous_development_20261105/quantum-step-validation-reviewed/commit.json",
+          "product_commit": "1b90551a69b12eed2491a551d3a8fce92f2a2f7c",
+          "remaining": "Whole format, file handling, domain/model, independent scientific and applicable experimental acceptance remain open."
+        },
+        {
+          "id": "geometry_only_quantum_result_adoption_and_archive",
+          "status": "source_audit_requires_actual_end_to_end_reproduction",
+          "scope": "Geometry-only input has an explicit atom source, while the result-adoption and portable-document paths still require a molecular connection graph. Verify and complete raw XYZ optimization -> source-bound coordinates -> undo -> save/reopen without guessing bonds.",
+          "evidence": "exports/continuous_development_20261105/quantum-export-source-custody-reviewed/geometry-only-workflow-source-audit.json"
+        }
+      ]
+    },
+    {
+      "id": "Q01",
+      "title": "基态方法、基组和适用性",
+      "domains": [
+        2
+      ],
+      "depends_on": [
+        "F02"
+      ],
+      "feature_ids": [
+        "OPEN-QUANTUM",
+        "SCF-STABILITY",
+        "CP2K",
+        "CP2K-METHOD"
+      ],
+      "ester_ids": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q10",
+        "Q11",
+        "Q12",
+        "S01",
+        "S02"
+      ],
+      "module_boundaries": [
+        "czy_workbench/electronic_backend.py",
+        "czy_workbench/electronic_options.py",
+        "czy_workbench/molecular_quantum.py"
+      ],
+      "actions": [
+        "按真实后端补齐色散、分区基组/ECP、自旋和必要相对论约定；逐方法建立允许任务表。",
+        "采用可复核开源内核；保留G/O文件兼容核对，不调用Gaussian，也不把商业程序设为依赖。",
+        "xTB等新后端先核对安装/许可、数值、参数和输入，再复用现有任务协议。"
+      ],
+      "acceptance": [
+        "新组合逐一验证能量/导数/稳定性及失败拒绝；SCF收敛不等于模型精度。"
+      ],
+      "public_reference_plan": [
+        "PySCF/CP2K/xTB/LibXC官方资料与原始基组/赝势、性质基准"
+      ],
+      "status": "pending",
+      "known_gaps": [
+        {
+          "id": "cp2k_registered_gth_valence_electron_state_preflight",
+          "status": "engineering_verified_for_registered_molecular_route",
+          "evidence": "exports/continuous_development_20261105/cp2k-gth-electron-state-preflight-observation/result.json",
+          "scope": "Original electron-state/model boundary: all-electron parity admits impossible GTH core spin or removal of frozen-core electrons. Pure counterexamples only, never executed. Must add valence count/spin checks before broad CP2K scientific acceptance; current M09 numerical core remains frozen while its real job runs.",
+          "resolution_evidence": "exports/continuous_development_20261105/cp2k-gth-state-preflight-reviewed/commit.json",
+          "product_commit": "456da92666fe5d28add65815ebe2701601255344",
+          "remaining": "General manual-input potential/model/state applicability, actual heavy-element model accuracy, independent scientific review and all other originalQ01 gates remain pending.",
+          "import_custody_evidence": "exports/continuous_development_20261105/cp2k-gth-state-preflight-reviewed/import-custody-commit.json"
+        }
+      ],
+      "partial_evidence": [
+        "exports/continuous_development_20261105/cp2k-gth-state-preflight-reviewed/commit.json"
+      ]
+    },
+    {
+      "id": "Q02",
+      "title": "关联导数与复杂电子态",
+      "domains": [
+        2,
+        4
+      ],
+      "depends_on": [
+        "Q01"
+      ],
+      "feature_ids": [
+        "CORRELATED"
+      ],
+      "ester_ids": [
+        "Q07"
+      ],
+      "module_boundaries": [
+        "czy_workbench/correlated.py",
+        "czy_workbench/electronic_backend.py"
+      ],
+      "actions": [
+        "由闭壳层关联单点补齐有可靠后端支持的梯度、优化和Hessian。",
+        "开壳层、多参考/强关联、重元素逐项做可行性及诊断，不用单参考强行覆盖。"
+      ],
+      "acceptance": [
+        "双步长差分、驻点、同态能差、冻结轨道与基组收敛；保留原失败基组门槛。"
+      ],
+      "public_reference_plan": [
+        "已有NH3证据；公开小体系精确解及原始方法参考"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "Q05",
+      "title": "振动、热化学和磁共振",
+      "domains": [
+        6
+      ],
+      "depends_on": [
+        "Q01"
+      ],
+      "feature_ids": [
+        "NORMAL-MODE-VIEW",
+        "ISOTOPES-DIPOLES",
+        "RRHO"
+      ],
+      "ester_ids": [
+        "Q07",
+        "R01",
+        "R02",
+        "R04"
+      ],
+      "module_boundaries": [
+        "czy_workbench/thermochemistry.py",
+        "czy_workbench/molecular_spectra.py",
+        "czy_workbench/electronic_backend.py"
+      ],
+      "actions": [
+        "真实IR/Raman强度、低频转子、非谐、构象布居；明确温压、质量、对称数。",
+        "NMR屏蔽/耦合按明确规范与参考物实现，保留张量和原数值。"
+      ],
+      "acceptance": [
+        "偶极/极化率导数和单位独立核对；旋转/平移、温压律与参考约定。",
+        "扩展公开参考，区分谐频/基频、屏蔽/位移；不重标定同一集后冒称留出验证。"
+      ],
+      "public_reference_plan": [
+        "NIST原始热化学/光谱资料；公开磁共振参考"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "Q03",
+      "title": "完整反应路径与动力学",
+      "domains": [
+        4
+      ],
+      "depends_on": [
+        "Q02",
+        "Q05"
+      ],
+      "feature_ids": [
+        "SCAN",
+        "NEB",
+        "SADDLE",
+        "IRC"
+      ],
+      "ester_ids": [
+        "Q04",
+        "Q05"
+      ],
+      "module_boundaries": [
+        "czy_workbench/electronic_paths.py",
+        "czy_workbench/electronic_neb.py",
+        "czy_workbench/electronic_irc.py",
+        "czy_workbench/electronic_saddle.py"
+      ],
+      "actions": [
+        "扫描、NEB、鞍点、双向IRC、独立端点与多路径/分叉。",
+        "标准态明确的活化自由能、速率与适用隧穿/变分修正。"
+      ],
+      "acceptance": [
+        "图像/步长/端点/虚频/模型收敛，原子、电荷和自旋路径一致。",
+        "电子势垒、自由能、实验速率分开验收；不由能量猜转化率。"
+      ],
+      "public_reference_plan": [
+        "公开小分子原始反应与速率；独立端点Hessian及高阶参考"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "Q04",
+      "title": "溶剂化、标准态和自由能循环",
+      "domains": [
+        3
+      ],
+      "depends_on": [
+        "Q01",
+        "Q05"
+      ],
+      "feature_ids": [
+        "PCM"
+      ],
+      "ester_ids": [
+        "Q02"
+      ],
+      "module_boundaries": [
+        "czy_workbench/electronic_options.py",
+        "czy_workbench/electronic_backend.py",
+        "czy_workbench/thermochemistry.py"
+      ],
+      "actions": [
+        "非静电溶剂化、气液标准态及反应/pKa/氧化还原循环。",
+        "显式溶剂须有构型和采样、电荷、组成、温压、电极约定。"
+      ],
+      "acceptance": [
+        "导数、循环闭合、单位/标准态反例；具体数据集计算前固定误差和划分。",
+        "PCM静电项不标作完整溶剂化自由能。"
+      ],
+      "public_reference_plan": [
+        "明确许可的FreeSolv等原始数据；条件明确的pKa/电化学参考"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "Q06",
+      "title": "激发态完整研究流程",
+      "domains": [
+        5
+      ],
+      "depends_on": [
+        "F02",
+        "Q01"
+      ],
+      "feature_ids": [
+        "RESPONSE",
+        "NTO"
+      ],
+      "ester_ids": [
+        "Q06",
+        "R03",
+        "R10"
+      ],
+      "module_boundaries": [
+        "czy_workbench/electronic_response.py",
+        "czy_workbench/electronic_nto.py",
+        "czy_workbench/electronic_analysis.py"
+      ],
+      "actions": [
+        "先态对应/跟踪，再梯度和优化；完整TD/溶剂分析采用明确物理定义。",
+        "逐项处理振动耦合、发光、非绝热与周期光学所需方法/状态身份。"
+      ],
+      "acceptance": [
+        "QUEST扩大并按分子划分开发/独立验证集；原三分子不充当留出证据。",
+        "导数差分、态交换/近简并、不稳定参考反例；能量/密度/NTO/转移量分别验证。"
+      ],
+      "public_reference_plan": [
+        "QUEST原始结构与TBE；原始态跟踪/激发态方法文献"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "Q07",
+      "title": "波函数、密度和分区分析",
+      "domains": [
+        7
+      ],
+      "depends_on": [
+        "Q01"
+      ],
+      "feature_ids": [
+        "FIELDS",
+        "COUNTERPOISE"
+      ],
+      "ester_ids": [
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R13"
+      ],
+      "module_boundaries": [
+        "czy_workbench/molecular_fields.py",
+        "czy_workbench/interactions.py",
+        "czy_workbench/electronic_analysis.py"
+      ],
+      "actions": [
+        "自旋/电荷/键级/轨道组成及RDG/IGM/ALIE/Hirshfeld/Bader等逐方法实现。",
+        "波函数格式与配套源严格绑定；分开分子分区和晶体表面/指纹。"
+      ],
+      "acceptance": [
+        "积分、网格/盒子收敛、守恒、独立方法对比；等值面不充当积分证明。",
+        "分片/BSSE/激发分析各有正确计算来源和物理量标签。"
+      ],
+      "public_reference_plan": [
+        "原始分区文献；公开波函数/体数据及独立结果"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "D01",
+      "title": "生物与药物MD准备",
+      "domains": [
+        8
+      ],
+      "depends_on": [
+        "M03"
+      ],
+      "feature_ids": [
+        "MD",
+        "DOCK-IMPORT",
+        "REPAIR",
+        "ORIENTATION",
+        "MEMBRANE",
+        "AMBER"
+      ],
+      "ester_ids": [],
+      "module_boundaries": [
+        "czy_workbench/core.py",
+        "czy_workbench/ui.py",
+        "czy_docking_pipeline_module.py"
+      ],
+      "actions": [
+        "按蛋白/膜/核酸/糖/配体核对修复、质子化、力场组合、参数、拓扑与约束。",
+        "结构选择、参数来源和实际输入可追溯；不修改共享服务源码。"
+      ],
+      "acceptance": [
+        "逐类结构到拓扑/组装/平衡；电荷、名称/次序、连接、参数和盒子身份一致。",
+        "缺参数/不兼容提交前拒绝，不静默更换力场。"
+      ],
+      "public_reference_plan": [
+        "GROMACS及力场官方测试；水、二肽、泛素、脂质膜、普通DNA/糖公开体系"
+      ],
+      "status": "pending",
+      "known_gaps": [
+        {
+          "id": "nuclide_topology_mass_projection",
+          "evidence": "exports/continuous_development_20261105/M01-isotope-MD-boundary.json",
+          "required": "Verify or implement isotope identity -> parameterized atom mass mapping and topology readback at all ligand-admission paths, including manual SDF input. Keep this obligation pending; native labeled-molecule handoff currently refuses unverified projection."
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "title": "MD系综、采样和分析",
+      "domains": [
+        8
+      ],
+      "depends_on": [
+        "D01"
+      ],
+      "feature_ids": [
+        "ANALYSIS",
+        "TRAJECTORY",
+        "MD-DIAGNOSTICS",
+        "STATISTICS"
+      ],
+      "ester_ids": [
+        "S07"
+      ],
+      "module_boundaries": [
+        "czy_workbench/md_diagnostics.py",
+        "czy_workbench/research.py",
+        "czy_analysis_support.py"
+      ],
+      "actions": [
+        "平衡、守恒、独立重复、相关时间、分块误差及结构统计；分开精度/时间步长/截断。",
+        "保留默认混合精度失败；按体系评估采样长度。"
+      ],
+      "acceptance": [
+        "适用重复统计的主张至少三独立重复；有效样本与区间考虑相关性。",
+        "具体物理量预声明平衡、误差和收敛条件；不能用曲线截图结项。"
+      ],
+      "public_reference_plan": [
+        "D01公开体系、可核对参考轨迹/实验量与官方控制算例"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "D03",
+      "title": "增强采样与统计力学",
+      "domains": [
+        9
+      ],
+      "depends_on": [
+        "D02"
+      ],
+      "feature_ids": [
+        "PLUMED-DRIVER",
+        "PLUMED-FES",
+        "WEIGHTED-FES"
+      ],
+      "ester_ids": [
+        "S07"
+      ],
+      "module_boundaries": [
+        "czy_workbench/weighted_fes.py",
+        "czy_workbench/research.py"
+      ],
+      "actions": [
+        "真实CV/偏置、相关性、重加权、标准态和Jacobian。",
+        "由解析势/普通小分子扩展到生物/材料参考；动力学单独验证条件。"
+      ],
+      "acceptance": [
+        "块长、重复、重叠/ESS、可重加权性与FES误差；偏置时间不直接当真实动力学。"
+      ],
+      "public_reference_plan": [
+        "原二维势记录；PLUMED官方例与原始参考"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "D04",
+      "title": "对接姿势、排序和敏感性",
+      "domains": [
+        10
+      ],
+      "depends_on": [
+        "D01"
+      ],
+      "feature_ids": [
+        "VINA",
+        "DOCK-RMSD"
+      ],
+      "ester_ids": [],
+      "module_boundaries": [
+        "czy_workbench/docking_metrics.py",
+        "czy_docking_pipeline_module.py"
+      ],
+      "actions": [
+        "由181L/BNZ扩到预固定多体系；受体坐标、对称性、未知位点/柔性和多种子。",
+        "质子化/水/辅因子敏感性，排序使用独立且条件明确的数据。"
+      ],
+      "acceptance": [
+        "姿势、搜索成功、排序、亲和力分开；所有失败保留。",
+        "不把对接分数或短MD稳定性写成实验亲和力。"
+      ],
+      "public_reference_plan": [
+        "RCSB原始共晶；明确许可的普通配体/终点参考"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "D05",
+      "title": "端点能和药物性质实验终点",
+      "domains": [
+        10
+      ],
+      "depends_on": [
+        "D02",
+        "D04"
+      ],
+      "feature_ids": [
+        "ENDPOINT"
+      ],
+      "ester_ids": [],
+      "module_boundaries": [
+        "czy_endpoint_analysis.py",
+        "czy_endpoint_runner.py",
+        "czy_endpoint_decomposition.py"
+      ],
+      "actions": [
+        "深化端点/分解的采样、参数、熵和不确定度；性质模型先核定适用域。",
+        "Kd/Ki/IC50、溶解度、渗透性等原始终点分别准入和评价。"
+      ],
+      "acceptance": [
+        "身份/单位/测量条件/独立划分/适用域完整；无真实模型或数据保持未实现/未验证。"
+      ],
+      "public_reference_plan": [
+        "许可和条件明确的公开理化/药物性质原始资料，不新增效力设计目标"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "D06",
+      "title": "真实体系QM/MM",
+      "domains": [
+        11
+      ],
+      "depends_on": [
+        "D01",
+        "Q03"
+      ],
+      "feature_ids": [
+        "QMMM"
+      ],
+      "ester_ids": [
+        "Q09"
+      ],
+      "module_boundaries": [
+        "czy_workbench/core.py",
+        "czy_workbench/execution.py",
+        "czy_workbench/ui.py"
+      ],
+      "actions": [
+        "区域、共价边界、连接原子、嵌入、截断、电荷、自旋和MM参数。",
+        "普通公开体系核对区域大小/边界位置/模型/采样；保持无virial路线压力/FEP拒绝。"
+      ],
+      "acceptance": [
+        "力差分和区域收敛；输入、方法、自由度、边界可复核。",
+        "合成八原子不替代真实体系结论。"
+      ],
+      "public_reference_plan": [
+        "CP2K/GROMACS官方QM/MM与普通公开溶剂/小分子/蛋白参考"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "P01",
+      "title": "周期建模、缺陷和界面",
+      "domains": [
+        12
+      ],
+      "depends_on": [
+        "M03"
+      ],
+      "feature_ids": [
+        "CRYSTAL-DOCUMENT"
+      ],
+      "ester_ids": [
+        "I04",
+        "P01",
+        "P03",
+        "R12"
+      ],
+      "module_boundaries": [
+        "czy_workbench/materials.py",
+        "czy_workbench/materials_ui.py"
+      ],
+      "actions": [
+        "晶胞、周期连接、对称、无序/磁性；超胞、缺陷、表面/吸附/界面。",
+        "带电缺陷明确电荷、参考势及有限尺寸处理。"
+      ],
+      "acceptance": [
+        "周期/超胞身份、组分、质量、格式往返；显示复制与实际结构分开。",
+        "缺陷/表面性质有尺寸/边界收敛。"
+      ],
+      "public_reference_plan": [
+        "COD等可追溯结构；原始缺陷/界面方法文献"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "P02",
+      "title": "固体电子结构与周期模型",
+      "domains": [
+        13
+      ],
+      "depends_on": [
+        "P01",
+        "Q01"
+      ],
+      "feature_ids": [
+        "PERIODIC-DFT",
+        "PERIODIC-CONVERGENCE"
+      ],
+      "ester_ids": [
+        "P02",
+        "S02"
+      ],
+      "module_boundaries": [
+        "czy_workbench/periodic_backend.py",
+        "czy_workbench/periodic_convergence.py",
+        "czy_workbench/periodic_analysis.py"
+      ],
+      "actions": [
+        "k/网格/基组/赝势/尺寸、自旋、金属占据和SOC逐路线。",
+        "DOS/投影/能带及输运/光学核对物理模型；周期xTB单独标记。"
+      ],
+      "acceptance": [
+        "扩到预固定普通绝缘体/半导体/金属/磁性参考，逐性质收敛。",
+        "Kohn–Sham、准粒子、光学能隙不混称。"
+      ],
+      "public_reference_plan": [
+        "官方标准算例和公开原始固体资料，不用收费数据库"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "P03",
+      "title": "力学、声子与热物性",
+      "domains": [
+        14
+      ],
+      "depends_on": [
+        "P02"
+      ],
+      "feature_ids": [
+        "METAL-POTENTIAL"
+      ],
+      "ester_ids": [],
+      "module_boundaries": [
+        "czy_workbench/materials.py",
+        "czy_workbench/periodic_backend.py"
+      ],
+      "actions": [
+        "变胞/EOS、弹性、声子、热膨胀/输运及有限温度相稳定性按依赖实现。",
+        "具名势和第一性原理参考分开，核对势可迁移性。"
+      ],
+      "acceptance": [
+        "力/应力/弹性独立差分，声学和规则、对称、超胞/位移收敛。",
+        "单个Cu EMT校验不能推出实验精度。"
+      ],
+      "public_reference_plan": [
+        "ASE/后端官方例和公开原始弹性/声子/热物性参考"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "W01",
+      "title": "原工作流、统计与交付一致性",
+      "domains": [
+        1,
+        15
+      ],
+      "depends_on": [
+        "F01"
+      ],
+      "feature_ids": [
+        "CHEMISTRY",
+        "UNITS",
+        "REPORTS",
+        "HISTORY",
+        "RECOVERY",
+        "PORTABILITY",
+        "CONFIG",
+        "EXECUTION",
+        "RESOURCE",
+        "PROTECTION",
+        "QUANTUM-SOURCES",
+        "CONFORMER-QUALITY"
+      ],
+      "ester_ids": [
+        "Q08",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "W03",
+        "W05",
+        "W06",
+        "W07",
+        "C01"
+      ],
+      "module_boundaries": [
+        "czy_workbench/desktop.py",
+        "czy_workbench/execution.py",
+        "czy_workbench/records.py",
+        "czy_workbench/recovery.py"
+      ],
+      "actions": [
+        "随各计算链检查原30工作流：守恒/单位、构象、统计、任务、日志、来源、报告和真实检查点。",
+        "快捷键、布局及普通名称；大文件分块/取消/重开/源变更维护文档与作业身份。",
+        "复用维护入口，按实际方法导出文献；不堆空报告和版本脚本。"
+      ],
+      "acceptance": [
+        "真实取消/失败/重试/恢复/重开、双文档/双态错配及原文件不可覆盖反例。",
+        "便携包跨路径重读；原精度、缺字段、计算失败、科学未通过分开。"
+      ],
+      "public_reference_plan": [
+        "原30工作流实际操作与产物；真实所用方法/软件/数据文献"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "W02",
+      "title": "平台、安装与执行环境",
+      "domains": [
+        15
+      ],
+      "depends_on": [
+        "W01"
+      ],
+      "feature_ids": [
+        "GPU",
+        "INTERFACES",
+        "PORTABILITY"
+      ],
+      "ester_ids": [
+        "W04"
+      ],
+      "module_boundaries": [
+        "czy_workbench/standalone.py",
+        "czy_workbench/integration.py",
+        "packaging"
+      ],
+      "actions": [
+        "Linux安装/迁移/恢复和大文件性能；Windows/WSL/SSH/Slurm按真实可用环境验证。",
+        "本地计算单所有权；GPU/远端只在明确授权及环境具备后执行。"
+      ],
+      "acceptance": [
+        "目标平台真实启动、迁移/回滚及科学小案例；输入模板不能当执行证据。",
+        "缺平台/访问保持未验收。"
+      ],
+      "public_reference_plan": [
+        "实际平台；官方安装与最小科研算例"
+      ],
+      "status": "pending",
+      "known_gaps": [
+        {
+          "id": "native_regression_outer_signal_origin",
+          "evidence": "exports/continuous_development_20261105/fragment-native-orchestrator-observation.json",
+          "scope": "Original serial test wrapper returned143 after all child results0. Signal origin unestablished; fresh native probe and final direct manual/unit processes exit0. Retain W02 lifecycle/resource/cancellation audit without claiming wrapper success or numerical failure.",
+          "latest_observation": "exports/continuous_development_20261105/fragment-library-catalog-process-observation.json",
+          "latest_isolated_replay_passed": true,
+          "signal_origin": "unestablished; original143 evidence retained",
+          "additional_observations": [
+            "exports/continuous_development_20261105/fragment-library-headline-orphan-observation.json",
+            "exports/continuous_development_20261105/fragment-library-catalog-process-observation.json"
+          ]
+        },
+        {
+          "id": "native_wayland_popup_input_validation",
+          "status": "open",
+          "evidence": "exports/continuous_development_20261105/fragment-library-packet-native-observation.json",
+          "scope": "Full popup-native validation under Wayland is not established. A minimal standalone Qt control reproduces missing-parent-input diagnostics with these synthetic events; initial graft suite aborted255 after29 checks and two explicit popup-wait probes each stopped after1. Actual existing desktop X11/xcb is a separately recorded validation environment, not a Wayland pass. No product popup policy or scientific threshold changed."
+        },
+        {
+          "id": "gpu_library_runtime_symlink_prefix",
+          "status": "open",
+          "evidence": "exports/continuous_development_20261105/M02-M11-coordinate-transforms/graph-order-crop/native-reorder/EXACT-DEPENDENCY-REVIEW.json",
+          "scope": "core.environment resolves the program then compares with lexical ROOT/runtime prefixes. A whole-runtime symlink can miss GPU library selection. The M11 isolated fixture now has valid GPU prefixes with hardlinked unchanged actual executables and read-only dependency links; corrected11 contracts/full621 tests pass. User-symlinked or external GPU engine paths remain a W02 compatibility obligation, not closed by the fixture correction. No environment kernel or GPU production changed in this chain."
+        }
+      ]
+    },
+    {
+      "id": "V01",
+      "title": "公共基准与独立验收",
+      "domains": [
+        16
+      ],
+      "depends_on": [
+        "F01",
+        "F02",
+        "M01",
+        "M02",
+        "M03",
+        "Q01",
+        "Q02",
+        "Q05",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "P01",
+        "P02",
+        "P03",
+        "W01",
+        "W02"
+      ],
+      "feature_ids": [
+        "PUBLIC-REFERENCES"
+      ],
+      "ester_ids": [],
+      "module_boundaries": [
+        "docs/workbench",
+        "docs/development"
+      ],
+      "actions": [
+        "维护16域原要求、56功能、65对比、30工作流的逐条证据。",
+        "具体计算前固定数据/参考/许可/身份/开发与验证划分/误差/资源/反例。",
+        "集成原生验收、独立科学审核和适用真实实验；不可自己代签。"
+      ],
+      "acceptance": [
+        "工程、数值、模型、完整研究流程、独立审核与适用实验分别通过。",
+        "未实现/失败/不确定/缺环境/缺审阅不得删除或改名后结项。"
+      ],
+      "public_reference_plan": [
+        "公开原始数据与独立参考；外部审阅时提出具体文件和结论请求"
+      ],
+      "status": "pending"
+    }
+  ],
+  "domain_clauses": [
+    {
+      "domain": 1,
+      "name": "分子建模与交互",
+      "requirements": [
+        {
+          "id": "D01-01",
+          "text": "显式连接/氢/电荷/核素/立体编辑",
+          "status": "pending",
+          "engineering_evidence": "exports/continuous_development_20261105/M01-engineering-acceptance.json"
+        },
+        {
+          "id": "D01-02",
+          "text": "片段端口与个人库",
+          "status": "pending"
+        },
+        {
+          "id": "D01-03",
+          "text": "选区变换、多文档与复杂环/配位几何",
+          "status": "pending"
+        }
+      ],
+      "independent_scientific_review": "pending",
+      "experimental_validation": "pending"
+    },
+    {
+      "domain": 2,
+      "name": "电子结构与模型选择",
+      "requirements": [
+        {
+          "id": "D02-01",
+          "text": "SCF 稳定性、网格/基组/ECP 与相对论覆盖",
+          "status": "pending"
+        },
+        {
+          "id": "D02-02",
+          "text": "色散、长程/多参考/强关联方法",
+          "status": "pending"
+        },
+        {
+          "id": "D02-03",
+          "text": "数值误差与实验性质分开评价",
+          "status": "pending"
+        }
+      ],
+      "independent_scientific_review": "pending",
+      "experimental_validation": "pending"
+    },
+    {
+      "domain": 3,
+      "name": "溶剂与自由能",
+      "requirements": [
+        {
+          "id": "D03-01",
+          "text": "非静电溶剂化项、标准态循环",
+          "status": "pending"
+        },
+        {
+          "id": "D03-02",
+          "text": "显式溶剂构型/采样",
+          "status": "pending"
+        },
+        {
+          "id": "D03-03",
+          "text": "pKa/氧化还原/反应自由能与误差",
+          "status": "pending"
+        }
+      ],
+      "independent_scientific_review": "pending",
+      "experimental_validation": "pending"
+    },
+    {
+      "domain": 4,
+      "name": "反应路径与动力学",
+      "requirements": [
+        {
+          "id": "D04-01",
+          "text": "TS 优化、端点极小值与 Hessian",
+          "status": "pending"
+        },
+        {
+          "id": "D04-02",
+          "text": "多路径/分叉、步长/图像收敛",
+          "status": "pending"
+        },
+        {
+          "id": "D04-03",
+          "text": "速率/变分/隧穿/自由能与机理实验",
+          "status": "pending"
+        }
+      ],
+      "independent_scientific_review": "pending",
+      "experimental_validation": "pending"
+    },
+    {
+      "domain": 5,
+      "name": "激发态与光谱",
+      "requirements": [
+        {
+          "id": "D05-01",
+          "text": "状态跟踪、激发态优化/Hessian",
+          "status": "pending"
+        },
+        {
+          "id": "D05-02",
+          "text": "NTO/电子空穴、振动耦合",
+          "status": "pending"
+        },
+        {
+          "id": "D05-03",
+          "text": "非绝热/发光/周期光学模型",
+          "status": "pending"
+        }
+      ],
+      "independent_scientific_review": "pending",
+      "experimental_validation": "pending"
+    },
+    {
+      "domain": 6,
+      "name": "振动、热化学与磁共振",
+      "requirements": [
+        {
+          "id": "D06-01",
+          "text": "真实 IR/Raman 强度、非谐性",
+          "status": "pending"
+        },
+        {
+          "id": "D06-02",
+          "text": "RRHO/低频转子、标准态与温压",
+          "status": "pending"
+        },
+        {
+          "id": "D06-03",
+          "text": "NMR 屏蔽/耦合及参考约定",
+          "status": "pending"
+        }
+      ],
+      "independent_scientific_review": "pending",
+      "experimental_validation": "pending"
+    },
+    {
+      "domain": 7,
+      "name": "波函数与密度分析",
+      "requirements": [
+        {
+          "id": "D07-01",
+          "text": "电荷/自旋/键级与组成",
+          "status": "pending"
+        },
+        {
+          "id": "D07-02",
+          "text": "BSSE/分片/相互作用能",
+          "status": "pending"
+        },
+        {
+          "id": "D07-03",
+          "text": "RDG/IGM/ALIE/Bader/Hirshfeld 适用性",
+          "status": "pending"
+        }
+      ],
+      "independent_scientific_review": "pending",
+      "experimental_validation": "pending"
+    },
+    {
+      "domain": 8,
+      "name": "经典 MD 与准备",
+      "requirements": [
+        {
+          "id": "D08-01",
+          "text": "参数/拓扑/约束与体系身份",
+          "status": "pending"
+        },
+        {
+          "id": "D08-02",
+          "text": "蛋白/膜/糖/核酸/复合物平衡",
+          "status": "pending"
+        },
+        {
+          "id": "D08-03",
+          "text": "长采样/独立重复/系综和步长收敛",
+          "status": "pending"
+        }
+      ],
+      "independent_scientific_review": "pending",
+      "experimental_validation": "pending"
+    },
+    {
+      "domain": 9,
+      "name": "增强采样和统计力学",
+      "requirements": [
+        {
+          "id": "D09-01",
+          "text": "CV 与偏置定义、可重加权性",
+          "status": "pending"
+        },
+        {
+          "id": "D09-02",
+          "text": "FES 收敛/误差/重复",
+          "status": "pending"
+        },
+        {
+          "id": "D09-03",
+          "text": "反应坐标和动力学适用性",
+          "status": "pending"
+        }
+      ],
+      "independent_scientific_review": "pending",
+      "experimental_validation": "pending"
+    },
+    {
+      "domain": 10,
+      "name": "对接与药物计算",
+      "requirements": [
+        {
+          "id": "D10-01",
+          "text": "多体系/未知位点/受体柔性",
+          "status": "pending"
+        },
+        {
+          "id": "D10-02",
+          "text": "质子化/水/辅因子/参数敏感性",
+          "status": "pending"
+        },
+        {
+          "id": "D10-03",
+          "text": "排序/亲和力/ADME 等与实验终点区分",
+          "status": "pending"
+        }
+      ],
+      "independent_scientific_review": "pending",
+      "experimental_validation": "pending"
+    },
+    {
+      "domain": 11,
+      "name": "QM/MM 和多尺度",
+      "requirements": [
+        {
+          "id": "D11-01",
+          "text": "区域/边界/连接原子/嵌入",
+          "status": "pending"
+        },
+        {
+          "id": "D11-02",
+          "text": "区域大小与电荷/自旋/参数收敛",
+          "status": "pending"
+        },
+        {
+          "id": "D11-03",
+          "text": "反应与生物材料体系独立方法审核",
+          "status": "pending"
+        }
+      ],
+      "independent_scientific_review": "pending",
+      "experimental_validation": "pending"
+    },
+    {
+      "domain": 12,
+      "name": "周期结构与缺陷",
+      "requirements": [
+        {
+          "id": "D12-01",
+          "text": "标准化/磁性/无序与周期连接",
+          "status": "pending"
+        },
+        {
+          "id": "D12-02",
+          "text": "缺陷电荷/有限尺寸修正",
+          "status": "pending"
+        },
+        {
+          "id": "D12-03",
+          "text": "表面吸附/界面/复杂材料建模",
+          "status": "pending"
+        }
+      ],
+      "independent_scientific_review": "pending",
+      "experimental_validation": "pending"
+    },
+    {
+      "domain": 13,
+      "name": "固体电子结构",
+      "requirements": [
+        {
+          "id": "D13-01",
+          "text": "更多元素/自旋/SOC/金属占据",
+          "status": "pending"
+        },
+        {
+          "id": "D13-02",
+          "text": "网格/k/基组/赝势/尺寸收敛",
+          "status": "pending"
+        },
+        {
+          "id": "D13-03",
+          "text": "DOS/投影/能带与输运光学性质",
+          "status": "pending"
+        }
+      ],
+      "independent_scientific_review": "pending",
+      "experimental_validation": "pending"
+    },
+    {
+      "domain": 14,
+      "name": "材料力学与热物性",
+      "requirements": [
+        {
+          "id": "D14-01",
+          "text": "一般变胞/EOS/弹性张量",
+          "status": "pending"
+        },
+        {
+          "id": "D14-02",
+          "text": "声子/虚频/热膨胀/热输运",
+          "status": "pending"
+        },
+        {
+          "id": "D14-03",
+          "text": "势可迁移性、相图与有限温度稳定性",
+          "status": "pending"
+        }
+      ],
+      "independent_scientific_review": "pending",
+      "experimental_validation": "pending"
+    },
+    {
+      "domain": 15,
+      "name": "可重复工作区与平台",
+      "requirements": [
+        {
+          "id": "D15-01",
+          "text": "多文档资产与多 job 配对",
+          "status": "pending"
+        },
+        {
+          "id": "D15-02",
+          "text": "Windows/WSL/SSH/Slurm/恢复与所有权",
+          "status": "pending"
+        },
+        {
+          "id": "D15-03",
+          "text": "包安装/迁移/性能/大文件/取消矩阵",
+          "status": "pending"
+        }
+      ],
+      "independent_scientific_review": "pending",
+      "experimental_validation": "pending"
+    },
+    {
+      "domain": 16,
+      "name": "公共基准与独立科研验收",
+      "requirements": [
+        {
+          "id": "D16-01",
+          "text": "公开数据许可、版本、原始证据、物理量分型",
+          "status": "pending"
+        },
+        {
+          "id": "D16-02",
+          "text": "跨体系预先声明误差与统计",
+          "status": "pending"
+        },
+        {
+          "id": "D16-03",
+          "text": "独立科学审核和真实实验验证",
+          "status": "pending"
+        }
+      ],
+      "independent_scientific_review": "pending",
+      "experimental_validation": "pending"
+    }
+  ],
+  "quality_rules": [
+    "同一聊天单写者、只保留一条正在修改的功能链；未经明确要求不创建代理。",
+    "修改前核对已有模块/调用者；输入文档、计算内核、执行、结果解析、界面职责分离。",
+    "先记录可证伪问题和最小修复；不整体重写、不另造框架、不按轮复制维护脚本。",
+    "新科学代码使用可读名称、显式单位与源/态身份，避免压缩多操作单行。",
+    "先完成数值和失败处理，再接原生界面；入口/模板/模拟返回不能结项。",
+    "先做有意义的数值及反例和聚焦原生流程；仅接口受影响、失败或集成时扩大回归。",
+    "采用有明确版本/许可及原始文献的开源计算内核，不冒称Gaussian全算法自研替代。",
+    "保留原数据和失败证据，不放宽既定标准、不把模型失败改名为通过。",
+    "每项状态绑定实际原始输入和结果；测试/控制计数不能替代科学结论。",
+    "独立人工科学审核和真实实验是独立门，不能自动代签。"
+  ],
+  "resource_policy": {
+    "scientific_execution": "本地CPU、单科学进程、2线程；不调用Gaussian、收费API或远端/GPU生产",
+    "memory": "新进程测RSS；日常科学工作计划保留至少8GiB可用主机内存，不把库内软设置当OS硬限制。",
+    "storage": "运行前检查预期输出和可用空间，保留至少10GiB磁盘余量；不自动删除研究数据。",
+    "long_sampling": "每例先固定种子/步数/观测量/收敛与存储预算，采样不足保持未通过。"
+  },
+  "protected_paths": [
+    "同步项目sources/",
+    "czy_science源码及冻结AIDD桥/控制器",
+    "/media/Project/Ubuntu/CZY_AIDD",
+    "原科学数据、历史导出/失败证据、备份"
+  ],
+  "communication": {
+    "initial_plan_required": true,
+    "stage_or_version_reports": false,
+    "notify_on": [
+      "范围变更",
+      "实质失败/阻塞需处理",
+      "需要用户选择/环境/科学审阅",
+      "最终完成"
+    ],
+    "routine": "不做例行分钟级检查与汇报；仅异常、需用户决定或完整验收完成时集中说明。",
+    "scientific_job_observation": "长计算以完成、报错或需处理事件为主；常规约15–30分钟观察一次，不逐分钟轮询进程、日志、来源指纹或资源。短测试等待实际结束句柄，修改完成后按受影响功能做有针对性的验证。等待期间只推进同一功能链的有效独立工作，不改变运行中的固定源码，不重复已通过且未受影响的测试或作填充式修改。"
+  },
+  "completion": {
+    "all_domains_accepted": false,
+    "rule": "所有锁定义务须分别有真实实现、数值/模型证据、完整原生流程、独立科学审核及适用实验比较。不得隐藏未实现、失败、不确定或缺环境/审核。",
+    "external_gates": "其余可做任务继续推进；仅剩外部条件时给出具体缺项，不宣称完成或无限空转。"
+  },
+  "execution_mode_updated_utc": "2026-11-05T01:17:18.988831+00:00",
+  "execution_mode_instruction": "用户明确要求图示“进行中的目标”模式；已删除误设定时任务，不再用定时唤醒。范围、依赖、48条科研要求和完成门保持。"
+}

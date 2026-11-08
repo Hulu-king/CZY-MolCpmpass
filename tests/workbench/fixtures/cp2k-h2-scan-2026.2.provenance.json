@@ -1,0 +1,5 @@
+{
+  "source": "exports/continuous_development_20261105/cp2k-scan-kernel-first/result.json",
+  "source_sha256": "98f9fab524163f723f609761eeaa4309905010d97c53801a13fb5d48c7ae6046",
+  "scope": "Exact actually executed two-point CP2K scan; fixed-cell/numerical ingestion fixture, not full method/domain acceptance"
+}

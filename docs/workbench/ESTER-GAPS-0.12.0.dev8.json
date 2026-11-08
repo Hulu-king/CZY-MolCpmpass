@@ -1,0 +1,2365 @@
+{
+  "version": "0.12.0.dev8",
+  "previous_audit": {
+    "path": "docs/workbench/ESTER-GAPS-0.12.0.dev7.json",
+    "sha256": "d31fc04aa0adad96c9ee616fd0c5eca7e7b93ddd35ffe3b1aa8c7fe88f942340",
+    "scope": "Named bounded evidence. Historical evidence is not represented as rerun."
+  },
+  "target_version": "v2.0.1",
+  "target_source_archive": {
+    "version": "v2.0.1",
+    "sha256": "6d55414ed25cb2d65ae2bd8a22531b91e1d54885de9308a02ad45c24b5878a83",
+    "bytes": 816571026,
+    "members": 3302,
+    "text_files": 1536,
+    "executed": false,
+    "third_party_code_integrated": false
+  },
+  "target_windows_runtime_executed": false,
+  "target_source_integrated": false,
+  "comparison_points": 65,
+  "scope": "Source-confirmed target comparison with explicitly bounded current local additions; no parity percentage or all-feature scientific completion claim.",
+  "rows": [
+    {
+      "id": "M01",
+      "group": "建模",
+      "title": "鼠标从空白画布构建分子",
+      "status": "已有",
+      "priority": "P0",
+      "ester_scope": "二维编辑后生成三维；也有三维接枝。",
+      "molcpmpass_scope": "dev2 已有真实二维/三维点击建模、连键、支链、闭环、删除、撤销。",
+      "remaining_gap": "不能继续把“只能输入 SMILES”列作当前缺口。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/web/modeling/TwoDInteractionLayer.tsx",
+          "relative_path": "src/web/modeling/TwoDInteractionLayer.tsx",
+          "line": 155,
+          "anchor": "export default",
+          "sha256": "7e9a24f1a0b4f8e7cb386d1fe4ecf959131faf5835f116752af5d60b8e2c2bdc"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_ui.py",
+          "relative_path": "czy_workbench/molecular_ui.py",
+          "line": 256,
+          "anchor": "def canvas_gesture",
+          "sha256": "b5fbb7723fa28e974cfe63099f13d139ba8dad9c37a721fb4a73e64ac47f094e"
+        }
+      ],
+      "previous_status": "已有",
+      "current_status": "已有",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "已有",
+      "dev5_status": "已有",
+      "dev6_status": "已有",
+      "dev7_status": "已有"
+    },
+    {
+      "id": "M02",
+      "group": "建模",
+      "title": "原子替换、形式电荷、单/双/三键",
+      "status": "已有",
+      "priority": "P0",
+      "ester_scope": "原子电荷与成断键工具。",
+      "molcpmpass_scope": "画布及原子/键编辑表已有；高级表支持显式芳香键级。",
+      "remaining_gap": "这些基础操作不重复开发；配位体系是另一范围。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/desktop/workbench-actions.json",
+          "relative_path": "desktop/workbench-actions.json",
+          "line": 109,
+          "anchor": "atom.setCharge",
+          "sha256": "b71b64a51be1ca65e42e2a4af9d94f95f0bf0a2306e1fc0ac4ad5e303812252c"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_backend.py",
+          "relative_path": "czy_workbench/molecular_backend.py",
+          "line": 193,
+          "anchor": "action in {'element','charge'}",
+          "sha256": "b7b9e0cf9de685c7431b83fa63fdf077cf3b53dee71156fa923174a5ff666648"
+        }
+      ],
+      "previous_status": "已有",
+      "current_status": "已有",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "已有",
+      "dev5_status": "已有",
+      "dev6_status": "已有",
+      "dev7_status": "已有"
+    },
+    {
+      "id": "M03",
+      "group": "建模",
+      "title": "元素几何与配位预设",
+      "status": "部分",
+      "priority": "P0",
+      "ester_scope": "sp/sp2/sp3、平面/锥形、Fe 等多种配位几何及端口。",
+      "molcpmpass_scope": "常用元素下拉与自动初始方向；原子表可填写其他元素，但量化向导元素覆盖有限。",
+      "remaining_gap": "缺几何预设选择、配位方向/端口；不能把 RDKit 接受元素视作完整金属建模支持。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/core/modeling/element-presets.ts",
+          "relative_path": "src/core/modeling/element-presets.ts",
+          "line": 66,
+          "anchor": "fe('fe-square-planar'",
+          "sha256": "2d7d4d044b89f919f28f388c3a4b95521e928d0242def0c34f135b4e973c4db0"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_ui.py",
+          "relative_path": "czy_workbench/molecular_ui.py",
+          "line": 111,
+          "anchor": "self.element=QComboBox",
+          "sha256": "b5fbb7723fa28e974cfe63099f13d139ba8dad9c37a721fb4a73e64ac47f094e"
+        }
+      ],
+      "previous_status": "部分",
+      "current_status": "部分",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "M04",
+      "group": "建模",
+      "title": "实楔/虚楔与可视化立体化学",
+      "status": "缺少",
+      "priority": "P0",
+      "ester_scope": "二维实楔/虚楔；三维 E/Z 编辑及立体信息更新。",
+      "molcpmpass_scope": "能保留、显示 CIP 并校验部分优化前后手性，没有对应画笔。",
+      "remaining_gap": "增加立体键工具及双键构型编辑；不能把 CIP 读取当作立体构建。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/web/modeling/TwoDInteractionLayer.tsx",
+          "relative_path": "src/web/modeling/TwoDInteractionLayer.tsx",
+          "line": 78,
+          "anchor": "实楔",
+          "sha256": "7e9a24f1a0b4f8e7cb386d1fe4ecf959131faf5835f116752af5d60b8e2c2bdc"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_backend.py",
+          "relative_path": "czy_workbench/molecular_backend.py",
+          "line": 141,
+          "anchor": "stereocenters",
+          "sha256": "b7b9e0cf9de685c7431b83fa63fdf077cf3b53dee71156fa923174a5ff666648"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "缺少",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "缺少",
+      "dev5_status": "缺少",
+      "dev6_status": "缺少",
+      "dev7_status": "缺少"
+    },
+    {
+      "id": "M05",
+      "group": "建模",
+      "title": "共点/共边并环与复杂环模板",
+      "status": "部分",
+      "priority": "P0",
+      "ester_scope": "环可放在空白、原子或共用键上，编辑时检查冲突。",
+      "molcpmpass_scope": "苯环、环己烷、环戊烷放置/接枝和手动闭环。",
+      "remaining_gap": "缺专用共点/共边并环和更丰富杂环/多环操作。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/modeling/two-d/editing.ts",
+          "relative_path": "src/modeling/two-d/editing.ts",
+          "line": 259,
+          "anchor": "export function placeRing",
+          "sha256": "424f605ed468c55cd1c259ab2c00a75b7e120d8ffa180c263527b559f08998d4"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_ui.py",
+          "relative_path": "czy_workbench/molecular_ui.py",
+          "line": 118,
+          "anchor": "self.ring_template=QComboBox",
+          "sha256": "b5fbb7723fa28e974cfe63099f13d139ba8dad9c37a721fb4a73e64ac47f094e"
+        }
+      ],
+      "previous_status": "部分",
+      "current_status": "部分",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "M06",
+      "group": "建模",
+      "title": "框选、成组移动/旋转/缩放、选区提取",
+      "status": "部分",
+      "priority": "P0",
+      "ester_scope": "二维选择变换；三维框选/键选、复制/粘贴/提取。",
+      "molcpmpass_scope": "Ctrl 点选、多行选择、单原子拖动；可移动二维单个布局点。",
+      "remaining_gap": "缺画布框选、整组刚体变换、选区复制提取与跨分子粘贴。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/desktop/workbench-actions.json",
+          "relative_path": "desktop/workbench-actions.json",
+          "line": 145,
+          "anchor": "model.extract",
+          "sha256": "b71b64a51be1ca65e42e2a4af9d94f95f0bf0a2306e1fc0ac4ad5e303812252c"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_canvas.py",
+          "relative_path": "czy_workbench/molecular_canvas.py",
+          "line": 123,
+          "anchor": "def mousePressEvent",
+          "sha256": "3f850af0fabd167ee472dbfaa3530f3631581108d28b9f91354670f623547ca0"
+        }
+      ],
+      "previous_status": "部分",
+      "current_status": "部分",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "M07",
+      "group": "建模",
+      "title": "个人片段库与连接端口",
+      "status": "缺少",
+      "priority": "P0",
+      "ester_scope": "选区捕获为命名/分类片段，端口与主动连接原子，导入导出个人库。",
+      "molcpmpass_scope": "12 个固定官能团/片段，主要在末端氢处接枝。",
+      "remaining_gap": "缺用户自建库、多连接位置和任意复制片段接枝。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/modeling/personal-fragments.ts",
+          "relative_path": "src/modeling/personal-fragments.ts",
+          "line": 36,
+          "anchor": "export function createPersonalFragment",
+          "sha256": "fd2a8322cd897e5016b95c09c9b5ab7879b77ab5d10d7cadd2bd012b9f4c8d14"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_ui.py",
+          "relative_path": "czy_workbench/molecular_ui.py",
+          "line": 126,
+          "anchor": "self.fragment=QComboBox",
+          "sha256": "b5fbb7723fa28e974cfe63099f13d139ba8dad9c37a721fb4a73e64ac47f094e"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "缺少",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "缺少",
+      "dev5_status": "缺少",
+      "dev6_status": "缺少",
+      "dev7_status": "缺少"
+    },
+    {
+      "id": "M08",
+      "group": "建模",
+      "title": "直接输入键长/键角/二面角并改变结构",
+      "status": "所列范围实现",
+      "priority": "P0",
+      "ester_scope": "按 B/A/D 指定目标值，选择移动侧并维护原子映射。",
+      "molcpmpass_scope": "已有距离、角度、二面角测量、笛卡尔坐标编辑和原子拖动。",
+      "remaining_gap": "更复杂约束/配位模型与跨体系审查",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/core/builder-geometry.ts",
+          "relative_path": "src/core/builder-geometry.ts",
+          "line": 307,
+          "anchor": "export function editBuilderGeometryBalanced",
+          "sha256": "5a8a2c7279469075615ee3c2a42975214186908d8b96807a82ef50f9be8e834a"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/desktop.py",
+          "relative_path": "czy_workbench/desktop.py",
+          "line": 24,
+          "anchor": "def dihedral_degrees",
+          "sha256": "b9d5e7f03fa2710af4b9dfc00da1f8149d43c23244978b6d1ca9d6c5f95a9992"
+        }
+      ],
+      "previous_status": "部分",
+      "current_status": "所列范围实现",
+      "current_scope": "B/A/D 分支编辑、环内等式约束优化与撤销已实改",
+      "dev4_status": "所列范围实现",
+      "dev5_status": "所列范围实现",
+      "dev6_status": "所列范围实现",
+      "dev7_status": "所列范围实现"
+    },
+    {
+      "id": "M09",
+      "group": "建模",
+      "title": "共享内坐标约束与扫描定义",
+      "status": "部分",
+      "priority": "P0",
+      "ester_scope": "共享冻结原子、B/A/D 坐标定义，分别映射到优化/输入引擎。",
+      "molcpmpass_scope": "已有稳定原子 ID 的冻结；力场优化可固定原子。",
+      "remaining_gap": "更广量化后端和多维扫描",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/modeling/constraints.ts",
+          "relative_path": "src/modeling/constraints.ts",
+          "line": 86,
+          "anchor": "export function effectiveModelConstraints",
+          "sha256": "ff745a9785e72de248f1e52da6e997a093697285511a89ecca1eb2680511ad0a"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_ui.py",
+          "relative_path": "czy_workbench/molecular_ui.py",
+          "line": 389,
+          "anchor": "def freeze",
+          "sha256": "b5fbb7723fa28e974cfe63099f13d139ba8dad9c37a721fb4a73e64ac47f094e"
+        }
+      ],
+      "previous_status": "部分",
+      "current_status": "部分",
+      "current_scope": "稳定 ID 的内坐标约束跨建模/优化/PySCF 扫描；实际曲线与点采用",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "M10",
+      "group": "建模",
+      "title": "选区整理、局部几何整理",
+      "status": "部分",
+      "priority": "P1",
+      "ester_scope": "全分子、选区整理和机械几何整理分开。",
+      "molcpmpass_scope": "已有全分子 MMFF/UFF 优化、冻结其他原子的手动组合。",
+      "remaining_gap": "缺独立的轻量整理与选区整理入口及清楚的算法区别。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/desktop/workbench-actions.json",
+          "relative_path": "desktop/workbench-actions.json",
+          "line": 113,
+          "anchor": "model.cleanSelection",
+          "sha256": "b71b64a51be1ca65e42e2a4af9d94f95f0bf0a2306e1fc0ac4ad5e303812252c"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_backend.py",
+          "relative_path": "czy_workbench/molecular_backend.py",
+          "line": 290,
+          "anchor": "def optimize",
+          "sha256": "b7b9e0cf9de685c7431b83fa63fdf077cf3b53dee71156fa923174a5ff666648"
+        }
+      ],
+      "previous_status": "部分",
+      "current_status": "部分",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "M11",
+      "group": "建模",
+      "title": "结构变换与坐标体系操作",
+      "status": "部分",
+      "priority": "P1",
+      "ester_scope": "质心/几何中心、主轴、镜像、反演、旋转矩阵、裁切、原子重排。",
+      "molcpmpass_scope": "查看相机旋转/平移、手动坐标编辑；膜准备另有朝向功能。",
+      "remaining_gap": "缺围绕当前分子的成套科学坐标变换。相机转动不改变分子坐标。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/core/modeling/structure-transform.ts",
+          "relative_path": "src/core/modeling/structure-transform.ts",
+          "line": 18,
+          "anchor": "type: 'principal-axes'",
+          "sha256": "7adeaf578a4b2c30d7c80f595bdec04607aab8a523e8f61a69ad5c60e6a28ffd"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_science/services/molecular_workbench.py",
+          "relative_path": "czy_science/services/molecular_workbench.py",
+          "line": 182,
+          "anchor": "def orient",
+          "sha256": "2dbeba963d75e10c9f86bb04e2305d8a4ac67be247299b39a31505da54fdab87"
+        }
+      ],
+      "previous_status": "部分",
+      "current_status": "部分",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "I01",
+      "group": "读取",
+      "title": "多文件拖入与自动配套归组",
+      "status": "部分",
+      "priority": "P0",
+      "ester_scope": "以来源/任务角色接入主输出、XYZ、HESS 等配套。",
+      "molcpmpass_scope": "已有文件拖入和单条轨迹+拓扑配对；多个独立文件仍选择一个打开。",
+      "remaining_gap": "缺多文档同时接入及量化配套文件归组。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/results/trajectory-companions.ts",
+          "relative_path": "src/results/trajectory-companions.ts",
+          "line": 140,
+          "anchor": "export async function bindTrajectoryCompanions",
+          "sha256": "9faa17b468f15dcf789086d3f7a87b3df53cad1276e3e537352c919cb36d2beb"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/desktop.py",
+          "relative_path": "czy_workbench/desktop.py",
+          "line": 328,
+          "anchor": "def open_paths",
+          "sha256": "b9d5e7f03fa2710af4b9dfc00da1f8149d43c23244978b6d1ca9d6c5f95a9992"
+        }
+      ],
+      "previous_status": "部分",
+      "current_status": "部分",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "I02",
+      "group": "读取",
+      "title": "ChemDraw CDX/CDXML/KET 导入",
+      "status": "缺少",
+      "priority": "P1",
+      "ester_scope": "Indigo 转 KET、组分选择、问题校改和正式来源记录。",
+      "molcpmpass_scope": "标准 MOL/SDF/MOL2 等，无 CDX/CDXML/KET 入口。",
+      "remaining_gap": "支持二维结构文件转可编辑候选，不只是提取预览图。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/web/modeling/two-d-editor-service.ts",
+          "relative_path": "src/web/modeling/two-d-editor-service.ts",
+          "line": 37,
+          "anchor": "options.inputFormat === 'cdx'",
+          "sha256": "f4ca0dbed5abbaa202a84c82c57df92b132517b9d62d474f5ba6821c33279503"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/desktop.py",
+          "relative_path": "czy_workbench/desktop.py",
+          "line": 20,
+          "anchor": "STRUCTURES =",
+          "sha256": "b9d5e7f03fa2710af4b9dfc00da1f8149d43c23244978b6d1ca9d6c5f95a9992"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "缺少",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "缺少",
+      "dev5_status": "缺少",
+      "dev6_status": "缺少",
+      "dev7_status": "缺少"
+    },
+    {
+      "id": "I03",
+      "group": "读取",
+      "title": "离线结构图片识别、裁切与人工校改",
+      "status": "缺少",
+      "priority": "P2",
+      "ester_scope": "MolVec 本地执行，图片框选后进入二维候选；MolScribe 尚未接入。",
+      "molcpmpass_scope": "无结构图识别/原图对照修订流程。",
+      "remaining_gap": "增加离线识别与逐项检查；候选不能直接视为确定化学结构。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/desktop/ocr-host.cjs",
+          "relative_path": "desktop/ocr-host.cjs",
+          "line": 44,
+          "anchor": "request.engine === 'molvec'",
+          "sha256": "aa828d3b8d26e0dd14881fb9eb97ae71e7a5a2a642f232925779c1701ad69e03"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/desktop.py",
+          "relative_path": "czy_workbench/desktop.py",
+          "line": 41,
+          "anchor": "def file_kind",
+          "sha256": "b9d5e7f03fa2710af4b9dfc00da1f8149d43c23244978b6d1ca9d6c5f95a9992"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "缺少",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "缺少",
+      "dev5_status": "缺少",
+      "dev6_status": "缺少",
+      "dev7_status": "缺少"
+    },
+    {
+      "id": "I04",
+      "group": "读取",
+      "title": "材料周期格式与完整晶胞语义",
+      "status": "所列范围实现",
+      "priority": "P2",
+      "ester_scope": "CIF、POSCAR/CONTCAR、扩展 XYZ、CP2K cell/coord；结构导出保留真实晶胞。",
+      "molcpmpass_scope": "准备页可读蛋白 mmCIF；分子画布主要读 PDB/GRO/XYZ/SDF/MOL/MOL2。",
+      "remaining_gap": "磁性/无序/周期连接与更多交换格式",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/core/periodic-parsers.ts",
+          "relative_path": "src/core/periodic-parsers.ts",
+          "line": 339,
+          "anchor": "export function parsePeriodicStructures",
+          "sha256": "2bb203220b8f0673a496815a8996eba1602a74bf81af1130dfeeb1f22b84ca32"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_science/ui/molecular_workbench.py",
+          "relative_path": "czy_science/ui/molecular_workbench.py",
+          "line": 105,
+          "anchor": "输入 PDB / mmCIF",
+          "sha256": "3f4c01b8b8efbd804c963e37d918a35dde8f97ee163be53fbec7082de46ae734"
+        }
+      ],
+      "previous_status": "部分",
+      "current_status": "所列范围实现",
+      "current_scope": "独立周期文档；CIF/POSCAR/extxyz、晶胞/周期轴、位点与受校验导出收据",
+      "dev4_status": "所列范围实现",
+      "dev5_status": "所列范围实现",
+      "dev6_status": "所列范围实现",
+      "dev7_status": "所列范围实现"
+    },
+    {
+      "id": "I05",
+      "group": "读取",
+      "title": "经验判键、已有可靠键与显示键分离",
+      "status": "部分",
+      "priority": "P1",
+      "ester_scope": "补缺/重判独立，可靠来源连接与经验显示关系分开。",
+      "molcpmpass_scope": "RDKit 化学图读写与 NGL 结构显示已有；无同等级的统一判键参数面板。",
+      "remaining_gap": "坐标来源的未知连接、键级、金属配位需保留不确定性。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/desktop/workbench-actions.json",
+          "relative_path": "desktop/workbench-actions.json",
+          "line": 106,
+          "anchor": "model.perceive",
+          "sha256": "b71b64a51be1ca65e42e2a4af9d94f95f0bf0a2306e1fc0ac4ad5e303812252c"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/chemistry.py",
+          "relative_path": "czy_workbench/chemistry.py",
+          "line": 6,
+          "anchor": "def ",
+          "sha256": "7c521f2fe4adbb1f106bfc26cd6e13e7ac6255e1a25d6eea654e901a4f1b2958"
+        }
+      ],
+      "previous_status": "部分",
+      "current_status": "部分",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "Q01",
+      "group": "量化",
+      "title": "单点/优化/频率输入基本任务",
+      "status": "部分",
+      "priority": "P0",
+      "ester_scope": "Gaussian/ORCA 有任务化输入与参数校验。",
+      "molcpmpass_scope": "G/O 向导可导出 SP/Opt/Freq/OptFreq；CP2K 向导实际支持 SP/Opt。",
+      "remaining_gap": "更广方法与元素、后端一致性及生产模型验证",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/core/tasks.ts",
+          "relative_path": "src/core/tasks.ts",
+          "line": 8,
+          "anchor": "id:'optfreq'",
+          "sha256": "23d47c19674abb111e3a31fc24b87d9e0ce7843f950a3246e485f1eb2f03b9b0"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_quantum.py",
+          "relative_path": "czy_workbench/molecular_quantum.py",
+          "line": 29,
+          "anchor": "def build_input",
+          "sha256": "38430881bbe80b753766baeec3f938e63bde92a044ae84690f86e5f0b1a9fc9c"
+        }
+      ],
+      "previous_status": "部分",
+      "current_status": "部分",
+      "current_scope": "开源 PySCF 单点/优化/频率与真模式实跑，商业引擎非必需；独立原生MP2/CCSD/CCSD(T)固定几何关联能量与来源一致的电子能差，不借用HF性质标签。",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "Q02",
+      "group": "量化",
+      "title": "方法、溶剂、色散、SCF/积分网格",
+      "status": "部分",
+      "priority": "P1",
+      "ester_scope": "分引擎方法目录、IEFPCM/CPCM/SMD、色散、SCF 与网格参数。",
+      "molcpmpass_scope": "方法和基组名称可填；常用设置固定，CP2K 向导限 PBE/DZVP。",
+      "remaining_gap": "色散、可编辑通用 SCF 参数、更多方法/态/元素和溶剂自由能适用性。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/core/solvents/policy.ts",
+          "relative_path": "src/core/solvents/policy.ts",
+          "line": 7,
+          "anchor": "export function pcmSolventModel",
+          "sha256": "57a099e43f8f64b0b6fc07e331922589a5d88cd845dfbe8941f07e24eeff5a4b"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_quantum.py",
+          "relative_path": "czy_workbench/molecular_quantum.py",
+          "line": 43,
+          "anchor": "method=settings.get",
+          "sha256": "38430881bbe80b753766baeec3f938e63bde92a044ae84690f86e5f0b1a9fc9c"
+        }
+      ],
+      "previous_status": "部分",
+      "current_status": "部分",
+      "current_scope": "实际 HF/PBE/B3LYP/PBE0、IEF-PCM/C-PCM、LibXC 组成及显式 PySCF DFT 积分等级；默认 3 与加密 5 有具名核验。 新增气相闭壳层规范关联能量、显式冻结核/能量和振幅阈值；NH3基组和模型门槛分别记录。 新增长程分离CAM-B3LYP/WB97X的气相闭壳层SP/垂直响应，记录实际LibXC和短/长程HF交换。",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "Q03",
+      "group": "量化",
+      "title": "混合基组、Gen/GenECP、原子分区基组",
+      "status": "缺少",
+      "priority": "P1",
+      "ester_scope": "逐原子/分区基组与 ECP 尾段，覆盖检查。",
+      "molcpmpass_scope": "仅单个全局基组名称，没有分区与完整尾段生成。",
+      "remaining_gap": "需增加基组/ECP 分配、元素覆盖与依赖校验。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/core/mixed-basis.ts",
+          "relative_path": "src/core/mixed-basis.ts",
+          "line": 53,
+          "anchor": "export function mixedBasisPlan",
+          "sha256": "7900ef06150f245451493dcc139316839d7f8ca892f63cf8c054ac10fec541f2"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_quantum.py",
+          "relative_path": "czy_workbench/molecular_quantum.py",
+          "line": 44,
+          "anchor": "basis=settings.get",
+          "sha256": "38430881bbe80b753766baeec3f938e63bde92a044ae84690f86e5f0b1a9fc9c"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "缺少",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "缺少",
+      "dev5_status": "缺少",
+      "dev6_status": "缺少",
+      "dev7_status": "缺少"
+    },
+    {
+      "id": "Q04",
+      "group": "量化",
+      "title": "约束优化、势能面扫描、TS 与 IRC",
+      "status": "部分",
+      "priority": "P1",
+      "ester_scope": "B/A/D 柔性扫描、TS、双向 IRC 与兼容 Hessian。",
+      "molcpmpass_scope": "分子向导只接受四种基础任务；PLUMED 路线不等于这些量化任务。",
+      "remaining_gap": "通用自动 TS 搜索、多重势能面/分叉、较大及不同机理体系、动力学/活化自由能；具名 NH3 势垒模型误差仍未通过。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/core/tasks.ts",
+          "relative_path": "src/core/tasks.ts",
+          "line": 9,
+          "anchor": "id:'scan'",
+          "sha256": "23d47c19674abb111e3a31fc24b87d9e0ce7843f950a3246e485f1eb2f03b9b0"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_quantum.py",
+          "relative_path": "czy_workbench/molecular_quantum.py",
+          "line": 36,
+          "anchor": "if task not in {'sp','opt','freq','optfreq'}",
+          "sha256": "38430881bbe80b753766baeec3f938e63bde92a044ae84690f86e5f0b1a9fc9c"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "部分",
+      "current_scope": "现有约束优化/扫描/NEB/IRC，加上局部解析 Hessian P-RFO 鞍点；三个不对称 NH3 初猜、端点 Hessian、双分辨率与旋转/网格检查。 同几何关联单点补充势垒误差研究；不宣称相关TS优化或IRC。",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "Q05",
+      "group": "量化",
+      "title": "ORCA CI-NEB/NEB-TS",
+      "status": "开源替代路线实现",
+      "priority": "P1",
+      "ester_scope": "两端结构映射、插值、NEB/NEB-TS 任务。",
+      "molcpmpass_scope": "没有 ORCA NEB 输入、执行或结果解析。",
+      "remaining_gap": "ORCA 专属 NEB-TS 后端未接入；自有路线也未实现通用 TS 优化",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/core/orca/neb.ts",
+          "relative_path": "src/core/orca/neb.ts",
+          "line": 8,
+          "anchor": "export function",
+          "sha256": "854cdec1800a70ab49227ea503094027f4fcd08117343538cd219f6b93820fb9"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_quantum.py",
+          "relative_path": "czy_workbench/molecular_quantum.py",
+          "line": 36,
+          "anchor": "if task not in {'sp','opt','freq','optfreq'}",
+          "sha256": "38430881bbe80b753766baeec3f938e63bde92a044ae84690f86e5f0b1a9fc9c"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "开源替代路线实现",
+      "current_scope": "自有改进切线/攀爬图像 NEB+FIRE，PySCF 真梯度和结果接回",
+      "dev4_status": "开源替代路线实现",
+      "dev5_status": "开源替代路线实现",
+      "dev6_status": "开源替代路线实现",
+      "dev7_status": "开源替代路线实现"
+    },
+    {
+      "id": "Q06",
+      "group": "量化",
+      "title": "TD/TDA、激发态优化/频率",
+      "status": "部分",
+      "priority": "P1",
+      "ester_scope": "激发态态数/目标 root、自旋、S/T 优化/频率。",
+      "molcpmpass_scope": "无对应输入和电子态结果管理。",
+      "remaining_gap": "公开模型比较只有水/氨/甲醛三个体系的最低垂直单重态，不是实验吸收、全态对应/态跟踪或跨体系泛化。更多参考、激发态结构/Hessian、完整TD/溶剂NTO、非绝热/发光和光化学仍未完成。旧迭代不收敛和模型误差失败保留。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/core/tasks.ts",
+          "relative_path": "src/core/tasks.ts",
+          "line": 13,
+          "anchor": "id:'tdopt'",
+          "sha256": "23d47c19674abb111e3a31fc24b87d9e0ce7843f950a3246e485f1eb2f03b9b0"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_quantum.py",
+          "relative_path": "czy_workbench/molecular_quantum.py",
+          "line": 36,
+          "anchor": "if task not in {'sp','opt','freq','optfreq'}",
+          "sha256": "38430881bbe80b753766baeec3f938e63bde92a044ae84690f86e5f0b1a9fc9c"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "部分",
+      "current_scope": "真实气相单重TDA/完整TD直接响应（<=1200占据–虚变量）、本征残差与X/Y归一化；保留PCM/三重激发/较大空间的迭代路线。3个公开QUEST精确基态几何、6种方法×TDA/TD，最低单重激发对同基组TBE的误差分别报告。 真实气相TDA：归一化X的配对SVD，全部权重/累计权重、AO度量/CO/CV/X与选定配对系数；水/氨HF和甲醛PBE0的两对NTO，独立本征分解及PySCF API、实际CUBE归一化、双网格；原生15项查看/导出/拖入/源篡改拒绝。",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "Q07",
+      "group": "量化",
+      "title": "NMR、波函数稳定性、BSSE",
+      "status": "部分",
+      "priority": "P1",
+      "ester_scope": "GIAO/J 耦合、Stable、片段电子态 Counterpoise。",
+      "molcpmpass_scope": "无相应专用生成或结果表。",
+      "remaining_gap": "NMR 屏蔽/耦合、开壳层/PCM 稳定性、自动参考态修复、多参考及更多分片态。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/core/tasks.ts",
+          "relative_path": "src/core/tasks.ts",
+          "line": 16,
+          "anchor": "id:'bsse'",
+          "sha256": "23d47c19674abb111e3a31fc24b87d9e0ce7843f950a3246e485f1eb2f03b9b0"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_quantum.py",
+          "relative_path": "czy_workbench/molecular_quantum.py",
+          "line": 36,
+          "anchor": "if task not in {'sp','opt','freq','optfreq'}",
+          "sha256": "38430881bbe80b753766baeec3f938e63bde92a044ae84690f86e5f0b1a9fc9c"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "部分",
+      "current_scope": "显式分片电荷/多重度的真 Counterpoise 与闭壳层 MP2，相互作用及原始点读回/拖入/完整导出；三个 S22 二聚体两基组实算。 新增显式气相 RHF/RKS 内部与外部 SCF 稳定性，保留未检查状态并拒绝失败参考态激发/IRC/热化学。 修复片段DFT结果写入，五方法真实CP点/日志保存通过；保留参考态稳定性拒绝。",
+      "dev4_status": "缺少",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "Q08",
+      "group": "量化",
+      "title": "CHK/GBW/Hessian 与续算依赖",
+      "status": "缺少",
+      "priority": "P0",
+      "ester_scope": "Gaussian oldchk/ReadFC 与 ORCA Hessian/GBW 等受管资产和使用校验。",
+      "molcpmpass_scope": "G 输入固定写 molecule.chk；CP2K 有引用文件检查，GROMACS 有严格检查点续算。",
+      "remaining_gap": "缺 G/O 波函数和 Hessian 的身份匹配、打包、复用及任务依赖。MD 检查点不能替代。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/core/orca/assets.ts",
+          "relative_path": "src/core/orca/assets.ts",
+          "line": 6,
+          "anchor": "export function referencedOrcaAssets",
+          "sha256": "aceca6246f8ca8d99cf10f6f2f1bf74b2990f422c0fd6548ce40608cf267c4b7"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_quantum.py",
+          "relative_path": "czy_workbench/molecular_quantum.py",
+          "line": 53,
+          "anchor": "%chk=molecule.chk",
+          "sha256": "38430881bbe80b753766baeec3f938e63bde92a044ae84690f86e5f0b1a9fc9c"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "缺少",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "缺少",
+      "dev5_status": "缺少",
+      "dev6_status": "缺少",
+      "dev7_status": "缺少"
+    },
+    {
+      "id": "Q09",
+      "group": "量化",
+      "title": "Gaussian ONIOM / ORCA QM-MM、QM-xTB",
+      "status": "部分",
+      "priority": "P1",
+      "ester_scope": "不同引擎的分区与边界/link 原子输入生成。",
+      "molcpmpass_scope": "已具 GROMACS-CP2K QM/MM 与 QM 原子选区。",
+      "remaining_gap": "不是“没有 QM/MM”；缺 Gaussian/ORCA 对应模型和语法、边界/电荷策略。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/core/orca/multiscale.ts",
+          "relative_path": "src/core/orca/multiscale.ts",
+          "line": 12,
+          "anchor": "export function renderOrcaMultiscale",
+          "sha256": "50056a3f2d1d629df6861305f8858f757fbbe0a9a83b79cd6bfe14eb5afa718d"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/core.py",
+          "relative_path": "czy_workbench/core.py",
+          "line": 292,
+          "anchor": "def qm_mdp",
+          "sha256": "f6c590fb7ed733a871349389abb7f71b5b1a30b5fbe242e4fee8a4295daff2f9"
+        }
+      ],
+      "previous_status": "部分",
+      "current_status": "部分",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "Q10",
+      "group": "量化",
+      "title": "Gaussian 实际提交/停止/结果接回",
+      "status": "缺少",
+      "priority": "P0",
+      "ester_scope": "任务中心具有 Gaussian 引擎适配与进程/调度身份。",
+      "molcpmpass_scope": "当前 Gaussian 明确为导出输入；无化学 Gaussian 的真实运行验收。",
+      "remaining_gap": "输入→本地/远端执行→原始结果→当前来源完整闭环。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/desktop/task-system/engines/adapters.cjs",
+          "relative_path": "desktop/task-system/engines/adapters.cjs",
+          "line": 52,
+          "anchor": "gaussian-stdin-v1",
+          "sha256": "7a100d7b441fd9e346a4a32686f6db118383a74d38069fb5910ba60a5fc06a3e"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_ui.py",
+          "relative_path": "czy_workbench/molecular_ui.py",
+          "line": 162,
+          "anchor": "Gaussian（导出输入）",
+          "sha256": "b5fbb7723fa28e974cfe63099f13d139ba8dad9c37a721fb4a73e64ac47f094e"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "缺少",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "缺少",
+      "dev5_status": "缺少",
+      "dev6_status": "缺少",
+      "dev7_status": "缺少"
+    },
+    {
+      "id": "Q11",
+      "group": "量化",
+      "title": "量化 ORCA 实际提交/停止/结果接回",
+      "status": "缺少",
+      "priority": "P0",
+      "ester_scope": "任务中心识别 ORCA 版本与参数模式后提交。",
+      "molcpmpass_scope": "当前 ORCA 为导出输入；本机同名桌面读屏程序不能当量化引擎。",
+      "remaining_gap": "配置并核验真实量化 ORCA；不将“命令同名存在”算作可计算。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/desktop/task-system/engines/adapters.cjs",
+          "relative_path": "desktop/task-system/engines/adapters.cjs",
+          "line": 49,
+          "anchor": "orca-argv-v1",
+          "sha256": "7a100d7b441fd9e346a4a32686f6db118383a74d38069fb5910ba60a5fc06a3e"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_ui.py",
+          "relative_path": "czy_workbench/molecular_ui.py",
+          "line": 162,
+          "anchor": "ORCA（导出输入）",
+          "sha256": "b5fbb7723fa28e974cfe63099f13d139ba8dad9c37a721fb4a73e64ac47f094e"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "缺少",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "缺少",
+      "dev5_status": "缺少",
+      "dev6_status": "缺少",
+      "dev7_status": "缺少"
+    },
+    {
+      "id": "Q12",
+      "group": "量化",
+      "title": "G/O 输入手改稿与最终提交预览",
+      "status": "部分",
+      "priority": "P0",
+      "ester_scope": "ORCA 编辑稿用于复制/下载/提交；提交前核对依赖、脚本与目录。",
+      "molcpmpass_scope": "分子输入预览只读；CP2K 独立进阶页可编辑，但并非 G/O 编辑稿保存流程。",
+      "remaining_gap": "增加编辑稿所有权、保存/重开、提交最终文本与依赖预览。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/desktop/task-system/preview.cjs",
+          "relative_path": "desktop/task-system/preview.cjs",
+          "line": 4,
+          "anchor": "function ",
+          "sha256": "fe3a5651d7eef3c7b0483d5a86c7db829d64a3a83b86ac1755240365ac79b086"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_ui.py",
+          "relative_path": "czy_workbench/molecular_ui.py",
+          "line": 178,
+          "anchor": "self.quantum_preview.setReadOnly(True)",
+          "sha256": "b5fbb7723fa28e974cfe63099f13d139ba8dad9c37a721fb4a73e64ac47f094e"
+        }
+      ],
+      "previous_status": "部分",
+      "current_status": "部分",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "S01",
+      "group": "优化与构象",
+      "title": "经典分子力场优化",
+      "status": "已有",
+      "priority": "P0",
+      "ester_scope": "MMFF94/MMFF94s/UFF 与收敛/能量记录。",
+      "molcpmpass_scope": "真实 RDKit 优化、kcal/mol、收敛检查、固定原子与构象能量比较。",
+      "remaining_gap": "保留已完成部分；这不是 xTB 或 DFT 优化。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/desktop/chemistry/engine.py",
+          "relative_path": "desktop/chemistry/engine.py",
+          "line": 474,
+          "anchor": "MMFF94",
+          "sha256": "af51b9b7c0c5b74fe5d025e5385f5cd1b6eef829372951f3025407304761153f"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_backend.py",
+          "relative_path": "czy_workbench/molecular_backend.py",
+          "line": 290,
+          "anchor": "def optimize",
+          "sha256": "b7b9e0cf9de685c7431b83fa63fdf077cf3b53dee71156fa923174a5ff666648"
+        }
+      ],
+      "previous_status": "已有",
+      "current_status": "已有",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "已有",
+      "dev5_status": "已有",
+      "dev6_status": "已有",
+      "dev7_status": "已有"
+    },
+    {
+      "id": "S02",
+      "group": "优化与构象",
+      "title": "GFN0/1/2-xTB 与 GFN-FF",
+      "status": "缺少",
+      "priority": "P1",
+      "ester_scope": "实际 xTB 优化/单点，电子态、溶剂/约束与原生产物。",
+      "molcpmpass_scope": "当前分子优化只走 RDKit；CP2K 另有真实 DFT 路线。",
+      "remaining_gap": "需独立运行适配、单位与收敛判定；不是改力场名称。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/desktop/xtb-host.cjs",
+          "relative_path": "desktop/xtb-host.cjs",
+          "line": 14,
+          "anchor": "function ",
+          "sha256": "0a358fc7f90810347182a5e5198e778d429b7aac738ceb21a15df96c0efeb1f1"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_backend.py",
+          "relative_path": "czy_workbench/molecular_backend.py",
+          "line": 271,
+          "anchor": "def _forcefield",
+          "sha256": "b7b9e0cf9de685c7431b83fa63fdf077cf3b53dee71156fa923174a5ff666648"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "缺少",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "缺少",
+      "dev5_status": "缺少",
+      "dev6_status": "缺少",
+      "dev7_status": "缺少"
+    },
+    {
+      "id": "S03",
+      "group": "优化与构象",
+      "title": "可转动键选择、扭转网格/范围采样",
+      "status": "部分",
+      "priority": "P1",
+      "ester_scope": "指定转动键、角度范围/步长与碰撞过滤。",
+      "molcpmpass_scope": "ETKDGv3 随机生成，100 次上限和 RMS 去重。",
+      "remaining_gap": "缺用户指定扭转维度、分段范围、网格候选与预览。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/modeling/conformers/sampling.ts",
+          "relative_path": "src/modeling/conformers/sampling.ts",
+          "line": 170,
+          "anchor": "export function generateConformerGuesses",
+          "sha256": "e7a2759ff3584383645da6042c2aace2cd8319674d1637640ded28a37cb7580d"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_backend.py",
+          "relative_path": "czy_workbench/molecular_backend.py",
+          "line": 334,
+          "anchor": "def conformers",
+          "sha256": "b7b9e0cf9de685c7431b83fa63fdf077cf3b53dee71156fa923174a5ff666648"
+        }
+      ],
+      "previous_status": "部分",
+      "current_status": "部分",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "S04",
+      "group": "优化与构象",
+      "title": "保护核心、柔性区域与空间约束",
+      "status": "缺少",
+      "priority": "P1",
+      "ester_scope": "按原子距离软保护核心、部分路线硬冻结、球形采样；能力逐路线区分。",
+      "molcpmpass_scope": "单构象可冻结；当前构象生成遇冻结会拒绝。",
+      "remaining_gap": "缺保护核心构象搜索；软保护不等于固定所有坐标。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/modeling/advanced/sampling-contracts.ts",
+          "relative_path": "src/modeling/advanced/sampling-contracts.ts",
+          "line": 26,
+          "anchor": "coreProtection?",
+          "sha256": "3a52d0fce693e8af0499c215d7847d639f0108077992ecabdae8e4a9d9a0f92f"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_backend.py",
+          "relative_path": "czy_workbench/molecular_backend.py",
+          "line": 339,
+          "anchor": "当前构象生成入口不接受冻结原子",
+          "sha256": "b7b9e0cf9de685c7431b83fa63fdf077cf3b53dee71156fa923174a5ff666648"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "缺少",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "缺少",
+      "dev5_status": "缺少",
+      "dev6_status": "缺少",
+      "dev7_status": "缺少"
+    },
+    {
+      "id": "S05",
+      "group": "优化与构象",
+      "title": "逐级优化、完整聚类和条件布居",
+      "status": "部分",
+      "priority": "P1",
+      "ester_scope": "不同级别候选分池、完整归簇、簇代表提升与有条件 Boltzmann 估计。",
+      "molcpmpass_scope": "同一分子力场优化、排序、相对能量和优化后 RMS 去重。",
+      "remaining_gap": "缺多级工作流、簇浏览与代表选择；不应把单级去重称为完整聚类系统。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/modeling/conformers/clustering.ts",
+          "relative_path": "src/modeling/conformers/clustering.ts",
+          "line": 249,
+          "anchor": "export function estimateConformerPopulations",
+          "sha256": "aef18133389cfa919c613017c87cc1e935d06cb60af41cb09c3c1069309664f9"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_backend.py",
+          "relative_path": "czy_workbench/molecular_backend.py",
+          "line": 375,
+          "anchor": "post_optimization_heavy_atom_rms_threshold_angstrom",
+          "sha256": "b7b9e0cf9de685c7431b83fa63fdf077cf3b53dee71156fa923174a5ff666648"
+        }
+      ],
+      "previous_status": "部分",
+      "current_status": "部分",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "S06",
+      "group": "优化与构象",
+      "title": "构象批次追加、停止后保留、恢复缺项",
+      "status": "缺少",
+      "priority": "P1",
+      "ester_scope": "持久批次记录成功/丢弃/待处理；追加与中断后增量处理。",
+      "molcpmpass_scope": "一次 worker 返回一批构象；取消没有同等级候选库恢复机制。",
+      "remaining_gap": "需要候选级保存与恢复，不能重做全部再覆盖。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/desktop/conformer-optimization-batch.cjs",
+          "relative_path": "desktop/conformer-optimization-batch.cjs",
+          "line": 82,
+          "anchor": "resumable",
+          "sha256": "5990db88ed654705756cec54f3dcee853b91f7f2c47dec6bb48fd1ba613ee98d"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_ui.py",
+          "relative_path": "czy_workbench/molecular_ui.py",
+          "line": 502,
+          "anchor": "def start_model_job",
+          "sha256": "b5fbb7723fa28e974cfe63099f13d139ba8dad9c37a721fb4a73e64ac47f094e"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "缺少",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "缺少",
+      "dev5_status": "缺少",
+      "dev6_status": "缺少",
+      "dev7_status": "缺少"
+    },
+    {
+      "id": "S07",
+      "group": "优化与构象",
+      "title": "当前分子交互 MD/退火/元动力学",
+      "status": "部分",
+      "priority": "P1",
+      "ester_scope": "原生 xTB MD/元动力学与 ASE 退火/球形路线，实际帧与快照。",
+      "molcpmpass_scope": "已有 GROMACS、PLUMED 科研工作流；当前分子可转交 MD 配体。",
+      "remaining_gap": "缺画布直接交互建模 MD。既有生产 MD 不算缺失，也不等于这一操作链。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/modeling/advanced/sampling-contracts.ts",
+          "relative_path": "src/modeling/advanced/sampling-contracts.ts",
+          "line": 5,
+          "anchor": "ConformerSamplingOperation =",
+          "sha256": "3a52d0fce693e8af0499c215d7847d639f0108077992ecabdae8e4a9d9a0f92f"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_ui.py",
+          "relative_path": "czy_workbench/molecular_ui.py",
+          "line": 672,
+          "anchor": "def send_to_md",
+          "sha256": "b5fbb7723fa28e974cfe63099f13d139ba8dad9c37a721fb4a73e64ac47f094e"
+        }
+      ],
+      "previous_status": "部分",
+      "current_status": "部分",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "R01",
+      "group": "结果分析",
+      "title": "正常模式向量、虚频动画与模式导出",
+      "status": "所列范围实现",
+      "priority": "P0",
+      "ester_scope": "读正常模式位移、模式归属与振动播放/GIF。",
+      "molcpmpass_scope": "能读 Gaussian/ORCA 频率数字并保留负号。",
+      "remaining_gap": "箭头/更多格式和模式导出、强度/非谐性",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/results/scientific-contracts.ts",
+          "relative_path": "src/results/scientific-contracts.ts",
+          "line": 152,
+          "anchor": "displacements?",
+          "sha256": "e7e1b5a7019e50b091af9f7c1748cc1543aa9a17ac416beecacdfa8e60210456"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_quantum.py",
+          "relative_path": "czy_workbench/molecular_quantum.py",
+          "line": 167,
+          "anchor": "def read_quantum_output",
+          "sha256": "38430881bbe80b753766baeec3f938e63bde92a044ae84690f86e5f0b1a9fc9c"
+        }
+      ],
+      "previous_status": "部分",
+      "current_status": "所列范围实现",
+      "current_scope": "真实正常模式位移与隔离动画，当前文档不改变；核素质量已贯通",
+      "dev4_status": "所列范围实现",
+      "dev5_status": "所列范围实现",
+      "dev6_status": "所列范围实现",
+      "dev7_status": "所列范围实现"
+    },
+    {
+      "id": "R02",
+      "group": "结果分析",
+      "title": "IR/Raman 谱与展宽/缩放",
+      "status": "缺少",
+      "priority": "P1",
+      "ester_scope": "频率、IR 强度、Raman 活性及光谱投影。",
+      "molcpmpass_scope": "无强度/活性解析和专用光谱页。",
+      "remaining_gap": "需要真实强度/活性来源、尺度/线宽与导出，而非只画频率峰位。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/results/scientific-contracts.ts",
+          "relative_path": "src/results/scientific-contracts.ts",
+          "line": 145,
+          "anchor": "irIntensity?",
+          "sha256": "e7e1b5a7019e50b091af9f7c1748cc1543aa9a17ac416beecacdfa8e60210456"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_quantum.py",
+          "relative_path": "czy_workbench/molecular_quantum.py",
+          "line": 170,
+          "anchor": "frequencies=",
+          "sha256": "38430881bbe80b753766baeec3f938e63bde92a044ae84690f86e5f0b1a9fc9c"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "缺少",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "缺少",
+      "dev5_status": "缺少",
+      "dev6_status": "缺少",
+      "dev7_status": "缺少"
+    },
+    {
+      "id": "R03",
+      "group": "结果分析",
+      "title": "UV/Vis、TD 跃迁与 NMR 数据表",
+      "status": "部分",
+      "priority": "P1",
+      "ester_scope": "激发能/振子强度/贡献；NMR 屏蔽和耦合表。",
+      "molcpmpass_scope": "无相应解析和绘图。",
+      "remaining_gap": "NMR 与状态/原子更广绑定",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/results/scientific-contracts.ts",
+          "relative_path": "src/results/scientific-contracts.ts",
+          "line": 221,
+          "anchor": "nmrCouplings?",
+          "sha256": "e7e1b5a7019e50b091af9f7c1748cc1543aa9a17ac416beecacdfa8e60210456"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_quantum.py",
+          "relative_path": "czy_workbench/molecular_quantum.py",
+          "line": 167,
+          "anchor": "def read_quantum_output",
+          "sha256": "38430881bbe80b753766baeec3f938e63bde92a044ae84690f86e5f0b1a9fc9c"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "部分",
+      "current_scope": "真实跃迁表、振子强度、UV/Vis 展宽与能量/波长转换导出",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "R04",
+      "group": "结果分析",
+      "title": "热化学、SCF 循环、优化诊断",
+      "status": "部分",
+      "priority": "P1",
+      "ester_scope": "热化学、偶极、SCF 循环、优化/收敛字段按来源展示。",
+      "molcpmpass_scope": "可读能量/结束/优化标志；CP2K 和 MD 各有质量摘要。",
+      "remaining_gap": "低频受阻转子、非谐、构象与溶液循环、更多格式和更广体系误差验证。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/results/scientific-contracts.ts",
+          "relative_path": "src/results/scientific-contracts.ts",
+          "line": 225,
+          "anchor": "thermochemistry:",
+          "sha256": "e7e1b5a7019e50b091af9f7c1748cc1543aa9a17ac416beecacdfa8e60210456"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_quantum.py",
+          "relative_path": "czy_workbench/molecular_quantum.py",
+          "line": 167,
+          "anchor": "def read_quantum_output",
+          "sha256": "38430881bbe80b753766baeec3f938e63bde92a044ae84690f86e5f0b1a9fc9c"
+        }
+      ],
+      "previous_status": "部分",
+      "current_status": "部分",
+      "current_scope": "已有 SCF/优化诊断；新增完整气相 RRHO ZPE/H/S/G/Cp、显式温压/对称数/质量与来源导出；三个公开体系验证。",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "R05",
+      "group": "结果分析",
+      "title": "分子轨道、Cube 等值面与自旋通道",
+      "status": "部分",
+      "priority": "P1",
+      "ester_scope": "FCHK/Molden 经 Multiwfn 生成轨道网格，区分 alpha/beta、占据与相位。",
+      "molcpmpass_scope": "当前是原子/键 NGL 显示，未接入量化轨道或 Cube 数据链。",
+      "remaining_gap": "更广 CHK/GBW/Molden 导入、表面资产导出",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/desktop/chemistry/orbitals.py",
+          "relative_path": "desktop/chemistry/orbitals.py",
+          "line": 26,
+          "anchor": "def ",
+          "sha256": "47cdea2b077f0c86f96167b3f8a71117589fad4d60b52855bf8dfd7cf90482ef"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_ui.py",
+          "relative_path": "czy_workbench/molecular_ui.py",
+          "line": 185,
+          "anchor": "def build_results_page",
+          "sha256": "b5fbb7723fa28e974cfe63099f13d139ba8dad9c37a721fb4a73e64ac47f094e"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "部分",
+      "current_scope": "实际密度/轨道 CUBE、自旋通道、正负等值面与不可变来源",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "R06",
+      "group": "结果分析",
+      "title": "电子密度表面、ESP/ALIE、极值统计",
+      "status": "部分",
+      "priority": "P1",
+      "ester_scope": "实际 Multiwfn 场/映射、表面极值和分布。",
+      "molcpmpass_scope": "无电子密度/静电势/ALIE 分析。",
+      "remaining_gap": "ALIE、表面映射与极值统计",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/desktop/chemistry/surface_analysis.py",
+          "relative_path": "desktop/chemistry/surface_analysis.py",
+          "line": 46,
+          "anchor": "def ",
+          "sha256": "b82528cdd6704fcb23fe728ac58be4a6476b96b94a9618d49c06faddeeab2009"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_ui.py",
+          "relative_path": "czy_workbench/molecular_ui.py",
+          "line": 185,
+          "anchor": "def build_results_page",
+          "sha256": "b5fbb7723fa28e974cfe63099f13d139ba8dad9c37a721fb4a73e64ac47f094e"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "部分",
+      "current_scope": "真实密度/ESP 网格、单位/积分和三维查看",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "R07",
+      "group": "结果分析",
+      "title": "IRI/RDG/IGM/IGMH/MIGM 相互作用",
+      "status": "缺少",
+      "priority": "P1",
+      "ester_scope": "实际 Multiwfn 非共价相互作用场、散点、分片贡献/部分积分。",
+      "molcpmpass_scope": "已有对接/端点结合能等，但无这些电子密度分析。",
+      "remaining_gap": "不能以氢键距离线、Vina 分数或 MM/PBSA 替代。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/desktop/chemistry/interaction_analysis.py",
+          "relative_path": "desktop/chemistry/interaction_analysis.py",
+          "line": 24,
+          "anchor": "METHODS =",
+          "sha256": "7b73592de602493c21e87d733892d1f169eba4fe67d7cbbee39f9361e6569326"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_ui.py",
+          "relative_path": "czy_workbench/molecular_ui.py",
+          "line": 185,
+          "anchor": "def build_results_page",
+          "sha256": "b5fbb7723fa28e974cfe63099f13d139ba8dad9c37a721fb4a73e64ac47f094e"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "缺少",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "缺少",
+      "dev5_status": "缺少",
+      "dev6_status": "缺少",
+      "dev7_status": "缺少"
+    },
+    {
+      "id": "R08",
+      "group": "结果分析",
+      "title": "量化原子电荷/自旋布居方法",
+      "status": "部分",
+      "priority": "P1",
+      "ester_scope": "Mulliken/Lowdin/ADCH/Hirshfeld/CM5/RESP/SCPA 等实际分析。",
+      "molcpmpass_scope": "已有形式电荷与配体力场参数化中的电荷；无统一波函数电荷面板。",
+      "remaining_gap": "Hirshfeld/IAO/NBO 等各方法适用性和参考数据",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/results/wavefunction-analysis.ts",
+          "relative_path": "src/results/wavefunction-analysis.ts",
+          "line": 2,
+          "anchor": "AtomicChargeMethod",
+          "sha256": "602332d13c3882d96e6430b0cb12d228514501c96236ecf12d83b70bb166db41"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_backend.py",
+          "relative_path": "czy_workbench/molecular_backend.py",
+          "line": 136,
+          "anchor": "formal_charges",
+          "sha256": "b7b9e0cf9de685c7431b83fa63fdf077cf3b53dee71156fa923174a5ff666648"
+        }
+      ],
+      "previous_status": "部分",
+      "current_status": "部分",
+      "current_scope": "真实 Mulliken 电荷闭合、自旋平方与永久偶极诊断",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "R09",
+      "group": "结果分析",
+      "title": "键级与轨道组成分析",
+      "status": "缺少",
+      "priority": "P1",
+      "ester_scope": "Mayer、Wiberg-Lowdin 等电子键级及 Mulliken/SCPA 轨道组成。",
+      "molcpmpass_scope": "仅化学图指定的 1/2/3/芳香键级。",
+      "remaining_gap": "图的键型不是波函数电子键级；需真正的量化来源。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/results/wavefunction-analysis.ts",
+          "relative_path": "src/results/wavefunction-analysis.ts",
+          "line": 3,
+          "anchor": "BondOrderMethod",
+          "sha256": "602332d13c3882d96e6430b0cb12d228514501c96236ecf12d83b70bb166db41"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_backend.py",
+          "relative_path": "czy_workbench/molecular_backend.py",
+          "line": 118,
+          "anchor": "def describe",
+          "sha256": "b7b9e0cf9de685c7431b83fa63fdf077cf3b53dee71156fa923174a5ff666648"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "缺少",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "缺少",
+      "dev5_status": "缺少",
+      "dev6_status": "缺少",
+      "dev7_status": "缺少"
+    },
+    {
+      "id": "R10",
+      "group": "结果分析",
+      "title": "NTO、空穴/电子与激发态分析",
+      "status": "缺少",
+      "priority": "P1",
+      "ester_scope": "Multiwfn 激发分析，读取 ORCA 激发幅与相应来源。",
+      "molcpmpass_scope": "无 NTO、空穴/电子或激发态密度。",
+      "remaining_gap": "需 TD/TDA 与兼容波函数/基组配套，不能从激发能数字伪造。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/desktop/chemistry/excitation_analysis.py",
+          "relative_path": "desktop/chemistry/excitation_analysis.py",
+          "line": 33,
+          "anchor": "def ",
+          "sha256": "70200ec07e566ca7f274650a1b4753c15a29f1b34385eac0529810ce537bb199"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_quantum.py",
+          "relative_path": "czy_workbench/molecular_quantum.py",
+          "line": 167,
+          "anchor": "def read_quantum_output",
+          "sha256": "38430881bbe80b753766baeec3f938e63bde92a044ae84690f86e5f0b1a9fc9c"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "缺少",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "缺少",
+      "dev5_status": "缺少",
+      "dev6_status": "缺少",
+      "dev7_status": "缺少"
+    },
+    {
+      "id": "R11",
+      "group": "结果分析",
+      "title": "前线轨道反应性与局部指标",
+      "status": "缺少",
+      "priority": "P1",
+      "ester_scope": "闭壳层 canonical FMO 近似下的硬度/软度/亲电性等；并有局部投影。",
+      "molcpmpass_scope": "无对应量化反应性面板。",
+      "remaining_gap": "新增时必须明示 FMO/Koopmans 类近似及参考级别，不能称为严格 IP/EA 实测值。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/desktop/chemistry/reactivity_analysis.py",
+          "relative_path": "desktop/chemistry/reactivity_analysis.py",
+          "line": 118,
+          "anchor": "def global_metrics",
+          "sha256": "94e8d7a50537344c0096d4d4a1d3fd733ad3f2a4cc8711ee7c41ced23e9de21a"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_ui.py",
+          "relative_path": "czy_workbench/molecular_ui.py",
+          "line": 185,
+          "anchor": "def build_results_page",
+          "sha256": "b5fbb7723fa28e974cfe63099f13d139ba8dad9c37a721fb4a73e64ac47f094e"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "缺少",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "缺少",
+      "dev5_status": "缺少",
+      "dev6_status": "缺少",
+      "dev7_status": "缺少"
+    },
+    {
+      "id": "R12",
+      "group": "结果分析",
+      "title": "晶体 Hirshfeld 表面与接触指纹",
+      "status": "缺少",
+      "priority": "P2",
+      "ester_scope": "分子晶体 Hirshfeld surface、dnorm、指纹与接触贡献。",
+      "molcpmpass_scope": "无这一晶体分析流程。",
+      "remaining_gap": "这是分子晶体接触分析，和 Hirshfeld 原子电荷是不同功能。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/desktop/chemistry/hirshfeld_analysis.py",
+          "relative_path": "desktop/chemistry/hirshfeld_analysis.py",
+          "line": 23,
+          "anchor": "def ",
+          "sha256": "dddfc11dac44b031b0ce7ea00e65a952f51434bcf5f0c3565a856c7d6d0ee878"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_ui.py",
+          "relative_path": "czy_workbench/molecular_ui.py",
+          "line": 185,
+          "anchor": "def build_results_page",
+          "sha256": "b5fbb7723fa28e974cfe63099f13d139ba8dad9c37a721fb4a73e64ac47f094e"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "缺少",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "缺少",
+      "dev5_status": "缺少",
+      "dev6_status": "缺少",
+      "dev7_status": "缺少"
+    },
+    {
+      "id": "R13",
+      "group": "结果分析",
+      "title": "Bader/AIM 原子盆积分",
+      "status": "缺少",
+      "priority": "P2",
+      "ester_scope": "仅已核定的非周期全电子 Gaussian FCHK 路线。",
+      "molcpmpass_scope": "无 Bader/AIM 盆积分。",
+      "remaining_gap": "记录真实适用范围；目标也不是所有 Cube/Molden/周期体系都支持。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/desktop/chemistry/bader_analysis.py",
+          "relative_path": "desktop/chemistry/bader_analysis.py",
+          "line": 3,
+          "anchor": "finite, all-electron Gaussian FCHK",
+          "sha256": "d85c936ab1f63017bc58a3db8af3b231425330be2e67d1dd4af215d72d884bfc"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_ui.py",
+          "relative_path": "czy_workbench/molecular_ui.py",
+          "line": 185,
+          "anchor": "def build_results_page",
+          "sha256": "b5fbb7723fa28e974cfe63099f13d139ba8dad9c37a721fb4a73e64ac47f094e"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "缺少",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "缺少",
+      "dev5_status": "缺少",
+      "dev6_status": "缺少",
+      "dev7_status": "缺少"
+    },
+    {
+      "id": "R14",
+      "group": "结果分析",
+      "title": "IRC/NEB/HESS/XYZ/JSON 角色关联",
+      "status": "部分",
+      "priority": "P1",
+      "ester_scope": "保留路径分支/能量/几何对应，HESS 等配套按任务绑定。",
+      "molcpmpass_scope": "G/O 文本简读器只取末坐标与数字；没有按角色关联。",
+      "remaining_gap": "G/O 多源通用关联与不完整结果降级",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/results/trajectory-companions.ts",
+          "relative_path": "src/results/trajectory-companions.ts",
+          "line": 140,
+          "anchor": "export async function bindTrajectoryCompanions",
+          "sha256": "9faa17b468f15dcf789086d3f7a87b3df53cad1276e3e537352c919cb36d2beb"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_quantum.py",
+          "relative_path": "czy_workbench/molecular_quantum.py",
+          "line": 167,
+          "anchor": "def read_quantum_output",
+          "sha256": "38430881bbe80b753766baeec3f938e63bde92a044ae84690f86e5f0b1a9fc9c"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "部分",
+      "current_scope": "原生 NEB/IRC、Hessian、源档案与路径帧严格关联",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "R15",
+      "group": "结果分析",
+      "title": "多 job/多电子态波函数严格配对",
+      "status": "部分",
+      "priority": "P0",
+      "ester_scope": "按 job、电子态、原子顺序、几何精度与来源证明配对，冲突分开。",
+      "molcpmpass_scope": "已有当前分子来源戳、过时结果阻止采用；没有波函数资产配对。",
+      "remaining_gap": "已有防旧结果回写基础；仍缺对多作业/电荷/自旋/波函数的完整归属。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/results/postprocess-sources.ts",
+          "relative_path": "src/results/postprocess-sources.ts",
+          "line": 100,
+          "anchor": "Exact output geometry matched",
+          "sha256": "d26529f2fef3990d8635cfb4cdd1c6cafb95eb8ee769c519f867ff0e4ca87bbc"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_ui.py",
+          "relative_path": "czy_workbench/molecular_ui.py",
+          "line": 206,
+          "anchor": "def stamp",
+          "sha256": "b5fbb7723fa28e974cfe63099f13d139ba8dad9c37a721fb4a73e64ac47f094e"
+        }
+      ],
+      "previous_status": "部分",
+      "current_status": "部分",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "R16",
+      "group": "结果分析",
+      "title": "大输出分块读取、取消与源变更检测",
+      "status": "部分",
+      "priority": "P1",
+      "ester_scope": "FCHK/Molden/OUT 分块/延迟读取和读取身份核验。",
+      "molcpmpass_scope": "量化输出预览 32 MiB、分子 XYZ 100 MiB 上限；MD 轨迹另有工具。",
+      "remaining_gap": "缺大规模量化来源流式解析；提高限制数值不能代替分块设计。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/desktop/file-read.cjs",
+          "relative_path": "desktop/file-read.cjs",
+          "line": 23,
+          "anchor": "async function verify",
+          "sha256": "a5f6121767c94e67528a5f1382143d551d161b03fce2d7d1052cfe1d1a713bfc"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_quantum.py",
+          "relative_path": "czy_workbench/molecular_quantum.py",
+          "line": 169,
+          "anchor": "32*1024*1024",
+          "sha256": "38430881bbe80b753766baeec3f938e63bde92a044ae84690f86e5f0b1a9fc9c"
+        }
+      ],
+      "previous_status": "部分",
+      "current_status": "部分",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "R17",
+      "group": "结果分析",
+      "title": "原始数值精度、缺字段/失败分层",
+      "status": "部分",
+      "priority": "P1",
+      "ester_scope": "保留打印 token、单位/来源行；终止、SCF、任务收敛、字段可用性独立。",
+      "molcpmpass_scope": "读成 float、少量正常结束/优化标志；已有 MD/CP2K 质量层。",
+      "remaining_gap": "缺 G/O 全结果精度来源及多 job 独立诊断。正常终止不能覆盖 SCF 或路径失败。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/results/scientific-contracts.ts",
+          "relative_path": "src/results/scientific-contracts.ts",
+          "line": 77,
+          "anchor": "rawValue?",
+          "sha256": "e7e1b5a7019e50b091af9f7c1748cc1543aa9a17ac416beecacdfa8e60210456"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_quantum.py",
+          "relative_path": "czy_workbench/molecular_quantum.py",
+          "line": 173,
+          "anchor": "normal=text.rfind",
+          "sha256": "38430881bbe80b753766baeec3f938e63bde92a044ae84690f86e5f0b1a9fc9c"
+        }
+      ],
+      "previous_status": "部分",
+      "current_status": "部分",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "R18",
+      "group": "结果分析",
+      "title": "公共量化帧播放器、完整叠合与中心帧",
+      "status": "部分",
+      "priority": "P1",
+      "ester_scope": "构象/优化/IRC/NEB/MD 共用播放与叠合，按来源恢复位置。",
+      "molcpmpass_scope": "已有 MD 轨迹播放器和分子构象选择；两者未统一到量化多帧。",
+      "remaining_gap": "多格式通用叠合、中心帧与多电子态",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/web/results/TrajectoryControls.tsx",
+          "relative_path": "src/web/results/TrajectoryControls.tsx",
+          "line": 68,
+          "anchor": "onPlay()",
+          "sha256": "7c064b9901a46d1489d033703a1a1ac375177d1b770a429e6d18d73cb819f653"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_ui.py",
+          "relative_path": "czy_workbench/molecular_ui.py",
+          "line": 634,
+          "anchor": "def adopt_conformer",
+          "sha256": "b5fbb7723fa28e974cfe63099f13d139ba8dad9c37a721fb4a73e64ac47f094e"
+        }
+      ],
+      "previous_status": "部分",
+      "current_status": "部分",
+      "current_scope": "原生扫描图像与 NEB/IRC 独立播放和曲线",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "R19",
+      "group": "结果分析",
+      "title": "量化图谱/表面/振动导出与外观",
+      "status": "部分",
+      "priority": "P1",
+      "ester_scope": "专用光谱、等值面/色标、振动 GIF、科学数据导出。",
+      "molcpmpass_scope": "已有 PNG 截图、MD GIF/视频、PNG/PDF/SVG 通用绘图和科研报告。",
+      "remaining_gap": "缺的是量化对象的导出链和来源，不是通用截图/动画/绘图能力。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/web/results/ScientificResultPanels.tsx",
+          "relative_path": "src/web/results/ScientificResultPanels.tsx",
+          "line": 27,
+          "anchor": "onExportVibrationGif",
+          "sha256": "e8e23572e4eb472175bb84c143f4685433a83b426693cd3198144ee29f829ddd"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_viewer_exports.py",
+          "relative_path": "czy_viewer_exports.py",
+          "line": 21,
+          "anchor": "def export_animation",
+          "sha256": "fca2e76a186e2ce00bde0ef4c004e316e52469f866552486eb34feaca33dd3d3"
+        }
+      ],
+      "previous_status": "部分",
+      "current_status": "部分",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "P01",
+      "group": "周期材料",
+      "title": "晶胞、对称性、超胞、晶面/真空",
+      "status": "所列范围实现",
+      "priority": "P2",
+      "ester_scope": "晶胞编辑、空间群检测、原胞/常规胞/P1、超胞、切面终止与真空。",
+      "molcpmpass_scope": "MD 有周期盒、溶剂化、膜构建；无上述晶体工作台。",
+      "remaining_gap": "标准化/磁性/无序以及复杂周期连接",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/desktop/chemistry/crystal_modeling.py",
+          "relative_path": "desktop/chemistry/crystal_modeling.py",
+          "line": 16,
+          "anchor": "OPERATIONS =",
+          "sha256": "f2c561c81cc74b96bb1701c0fe5567382e83c0390f15fd2575dd68e3ea9053cf"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_science/services/molecular_workbench.py",
+          "relative_path": "czy_science/services/molecular_workbench.py",
+          "line": 250,
+          "anchor": "def membrane",
+          "sha256": "2dbeba963d75e10c9f86bb04e2305d8a4ac67be247299b39a31505da54fdab87"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "所列范围实现",
+      "current_scope": "晶格、空间群分析、稳定身份超胞、表面/真空、空位/替位与约束",
+      "dev4_status": "所列范围实现",
+      "dev5_status": "所列范围实现",
+      "dev6_status": "所列范围实现",
+      "dev7_status": "所列范围实现"
+    },
+    {
+      "id": "P02",
+      "group": "周期材料",
+      "title": "固定晶胞的周期 xTB 外层优化",
+      "status": "缺少",
+      "priority": "P2",
+      "ester_scope": "GFN0/1/2/GFN-FF；仅已核定固定晶胞 Cartesian 优化。",
+      "molcpmpass_scope": "无周期 xTB；CP2K 进阶文本可另行配置周期计算。",
+      "remaining_gap": "目标也不应宣传为可变胞/应力优化；属于不同后端路线。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/desktop/chemistry/xtb_periodic.py",
+          "relative_path": "desktop/chemistry/xtb_periodic.py",
+          "line": 65,
+          "anchor": "Only Cartesian fixed-cell optimization is verified",
+          "sha256": "cebbff909a96c3a674eedc9debb467b516e59c2534b5341e9a48f834e87bfef4"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_quantum.py",
+          "relative_path": "czy_workbench/molecular_quantum.py",
+          "line": 95,
+          "anchor": "PERIODIC NONE",
+          "sha256": "38430881bbe80b753766baeec3f938e63bde92a044ae84690f86e5f0b1a9fc9c"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "缺少",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "缺少",
+      "dev5_status": "缺少",
+      "dev6_status": "缺少",
+      "dev7_status": "缺少"
+    },
+    {
+      "id": "P03",
+      "group": "周期材料",
+      "title": "材料/分子结构图库与来源检索",
+      "status": "部分",
+      "priority": "P2",
+      "ester_scope": "材料、MOF/COF、矿物、聚合物、重复单元等图库与来源。",
+      "molcpmpass_scope": "固定小分子片段、PDB/OPM 下载；无此结构图库。",
+      "remaining_gap": "原生可检索结构库/预览与更多公开数据源",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/modeling/structure-library.ts",
+          "relative_path": "src/modeling/structure-library.ts",
+          "line": 5,
+          "anchor": "STRUCTURE_LIBRARY_CATEGORIES",
+          "sha256": "df754c23488b7e1920046ca527a44ecccccc62388248a842ab47629bcfa8dc10"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_science/ui/molecular_workbench.py",
+          "relative_path": "czy_science/ui/molecular_workbench.py",
+          "line": 99,
+          "anchor": "下载 PDB ID",
+          "sha256": "3f4c01b8b8efbd804c963e37d918a35dde8f97ee163be53fbec7082de46ae734"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "部分",
+      "current_scope": "公开 COD/S22/NIST/RCSB 小规模来源固定和实际结构导入",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "W01",
+      "group": "项目与任务",
+      "title": "多个分子/结果文档与独立窗口",
+      "status": "部分",
+      "priority": "P0",
+      "ester_scope": "工作区注册多个文档/来源，独立窗口和上下文。",
+      "molcpmpass_scope": "单个当前分子，另有 MD 轨迹视角；可保存再打开分子文档。",
+      "remaining_gap": "缺真正多分子标签/独立状态、跨文档片段和并排比较。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/modeling/workspace-registry.ts",
+          "relative_path": "src/modeling/workspace-registry.ts",
+          "line": 18,
+          "anchor": "export ",
+          "sha256": "9b20d4d2b0198793a1e138d9b5ba714717d924fbfb15cc5f15c171b0879466e2"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_ui.py",
+          "relative_path": "czy_workbench/molecular_ui.py",
+          "line": 230,
+          "anchor": "def new_molecule",
+          "sha256": "b5fbb7723fa28e974cfe63099f13d139ba8dad9c37a721fb4a73e64ac47f094e"
+        }
+      ],
+      "previous_status": "部分",
+      "current_status": "部分",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "W02",
+      "group": "项目与任务",
+      "title": "大型项目资产引用与独立结果保存",
+      "status": "部分",
+      "priority": "P1",
+      "ester_scope": "多文档/多帧资产引用与结果固化、版本能力保护。",
+      "molcpmpass_scope": "便携分子 JSON、MD 项目包、依赖清单、模式迁移已有。",
+      "remaining_gap": "缺量化波函数/图谱/大量帧的受管资产和完整工作区恢复，不能说完全无项目保存。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/projects/workspace-snapshot.ts",
+          "relative_path": "src/projects/workspace-snapshot.ts",
+          "line": 98,
+          "anchor": "export async function captureWorkspaceProject",
+          "sha256": "59730af3d18bbe13e51fa858cb86adb5709735cf647509ec8744caf8ed5c6a1b"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/molecular_ui.py",
+          "relative_path": "czy_workbench/molecular_ui.py",
+          "line": 450,
+          "anchor": "def save_document",
+          "sha256": "b5fbb7723fa28e974cfe63099f13d139ba8dad9c37a721fb4a73e64ac47f094e"
+        }
+      ],
+      "previous_status": "部分",
+      "current_status": "部分",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "W03",
+      "group": "项目与任务",
+      "title": "层级分组、多组归属与任务监控",
+      "status": "部分",
+      "priority": "P1",
+      "ester_scope": "任务分层/多组、三栏监控、同卡重提形成新 Run。",
+      "molcpmpass_scope": "统一任务历史、搜索、运行比较和失败重试已有。",
+      "remaining_gap": "缺目标的层级组织、量化任务科学监控和同卡多 Run 体验。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/desktop/task-system/library/organization.cjs",
+          "relative_path": "desktop/task-system/library/organization.cjs",
+          "line": 5,
+          "anchor": "es:task-multigroup-v1",
+          "sha256": "5920b2e67c88a6d28e12edbf7369fc3bcd5e8fa461b530d1d3a0407c4e398bdd"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/records.py",
+          "relative_path": "czy_workbench/records.py",
+          "line": 11,
+          "anchor": "def discover",
+          "sha256": "4e6c8b35f8ccdb07fd3bac412597befc6e6bac3b43e1aa191f8f2e2e1295196a"
+        }
+      ],
+      "previous_status": "部分",
+      "current_status": "部分",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "W04",
+      "group": "项目与任务",
+      "title": "Windows/WSL/SSH/SSH+Slurm 执行环境",
+      "status": "缺少",
+      "priority": "P0",
+      "ester_scope": "外部 Gaussian/ORCA 环境适配，Slurm 提交/查询/取消。",
+      "molcpmpass_scope": "原生 Linux 本地执行；安装说明里的 openssh 不是远端任务适配。",
+      "remaining_gap": "补 SSH/Slurm 配置、输入传输、真实 job 身份和结果取回；平台路径应按本项目需要独立设计。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/desktop/task-system/environments.cjs",
+          "relative_path": "desktop/task-system/environments.cjs",
+          "line": 52,
+          "anchor": "[\"local\", \"wsl\", \"ssh\"]",
+          "sha256": "febb404c01a13841bbb09e5568b864990cbf886f1e6a0723ea7c953ee09bc136"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/execution.py",
+          "relative_path": "czy_workbench/execution.py",
+          "line": 132,
+          "anchor": "does not reserve resources on a remote scheduler",
+          "sha256": "94a3e0bff2a4ad7940035179488d1a1cdffc868b727ce76592c07b70d2aef262"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "缺少",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "缺少",
+      "dev5_status": "缺少",
+      "dev6_status": "缺少",
+      "dev7_status": "缺少"
+    },
+    {
+      "id": "W05",
+      "group": "项目与任务",
+      "title": "退出重开接回、只读实例与显式接管",
+      "status": "部分",
+      "priority": "P1",
+      "ester_scope": "运行身份持久化、跨实例所有权和重新核实接回。",
+      "molcpmpass_scope": "本地进程身份观察、运行互斥、GROMACS 特定检查点续算已有。",
+      "remaining_gap": "缺 G/O/远端作业跨会话继续监控和所有权转换；接回监控与物理续算不同。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/desktop/task-system/execution/durable.cjs",
+          "relative_path": "desktop/task-system/execution/durable.cjs",
+          "line": 36,
+          "anchor": "claimIntent",
+          "sha256": "44ff027095f62bc71c8f2d7d428055d4bc537d95ba2a90aa2b8ca8da9d89cb80"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/recovery.py",
+          "relative_path": "czy_workbench/recovery.py",
+          "line": 32,
+          "anchor": "def reconcile",
+          "sha256": "9816ca8205b0252663ef3a2b7c6e7945298c2cd8a335702709987f59c19e1842"
+        }
+      ],
+      "previous_status": "部分",
+      "current_status": "部分",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "W06",
+      "group": "项目与任务",
+      "title": "归档、远端工作端清理、回收恢复、迁库",
+      "status": "部分",
+      "priority": "P1",
+      "ester_scope": "已核验归档后才计划清理；任务回收/恢复/迁库分开。",
+      "molcpmpass_scope": "项目/运行包导出、导入、哈希与依赖保留已有。",
+      "remaining_gap": "缺远端结果库和工作区的分层生命周期；本轮仅核对，不执行任何清理。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/desktop/task-system/assets/clear-work.cjs",
+          "relative_path": "desktop/task-system/assets/clear-work.cjs",
+          "line": 8,
+          "anchor": "async function planClearWork",
+          "sha256": "6e9aff923a99ec2d1c40d09ea6851b33f50efe30d004a36fc9975562d15efa52"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/records.py",
+          "relative_path": "czy_workbench/records.py",
+          "line": 51,
+          "anchor": "def portable_package",
+          "sha256": "4e6c8b35f8ccdb07fd3bac412597befc6e6bac3b43e1aa191f8f2e2e1295196a"
+        }
+      ],
+      "previous_status": "部分",
+      "current_status": "部分",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    },
+    {
+      "id": "W07",
+      "group": "项目与任务",
+      "title": "快捷键、撤销、布局保存、普通命名",
+      "status": "已有",
+      "priority": "P0",
+      "ester_scope": "常用快捷操作、模型撤销、固定工作台与外观配置。",
+      "molcpmpass_scope": "Ctrl+O/保存/撤销、命令搜索、相机/布局保存已有；“专家模式”已改“进阶模式”。",
+      "remaining_gap": "已有基础，继续改善未覆盖工具即可；目标布局编辑代码不等于运行时任意排布。",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/desktop/workbench-actions.json",
+          "relative_path": "desktop/workbench-actions.json",
+          "line": 135,
+          "anchor": "view.reset",
+          "sha256": "b71b64a51be1ca65e42e2a4af9d94f95f0bf0a2306e1fc0ac4ad5e303812252c"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/desktop.py",
+          "relative_path": "czy_workbench/desktop.py",
+          "line": 459,
+          "anchor": "def show_shortcuts",
+          "sha256": "b9d5e7f03fa2710af4b9dfc00da1f8149d43c23244978b6d1ca9d6c5f95a9992"
+        }
+      ],
+      "previous_status": "已有",
+      "current_status": "已有",
+      "current_scope": "保留前次范围；未因本次示例宣称补全。",
+      "dev4_status": "已有",
+      "dev5_status": "已有",
+      "dev6_status": "已有",
+      "dev7_status": "已有"
+    },
+    {
+      "id": "C01",
+      "group": "引用",
+      "title": "按实际使用导出方法/软件/数据文献",
+      "status": "部分",
+      "priority": "P1",
+      "ester_scope": "使用事实→已核实/候选/排除，CSV/BibTeX/RIS，区分准备输入与真正运行。",
+      "molcpmpass_scope": "科研运行报告已有，但无这种方法/软件引用收集与文献格式导出。",
+      "remaining_gap": "自动组合软件/方法文献与全报告引用导出",
+      "target_evidence": [
+        {
+          "path": "/home/rog/.codex/.chatgpt-projects/g-p-69c5949dd798819190d9f294cae3c2c7/outputs/ester_study_20261104_v201/reference/src/citations/export.ts",
+          "relative_path": "src/citations/export.ts",
+          "line": 74,
+          "anchor": "export function exportCitationsBibtex",
+          "sha256": "69f861127eef06acec67196e67bafb1c1e70ab4c8bdcdd096abe2aa31e6c7821"
+        }
+      ],
+      "evidence_level": "source comparison; Ester Windows runtime not executed",
+      "historical_local_evidence": [
+        {
+          "path": "/home/rog/.local/opt/czy-molcpmpass/czy_workbench/records.py",
+          "relative_path": "czy_workbench/records.py",
+          "line": 87,
+          "anchor": "def report_html",
+          "sha256": "4e6c8b35f8ccdb07fd3bac412597befc6e6bac3b43e1aa191f8f2e2e1295196a"
+        }
+      ],
+      "previous_status": "缺少",
+      "current_status": "部分",
+      "current_scope": "实际执行方法/依赖/基组赝势摘要、公开数据 URL/许可/版本/摘要",
+      "dev4_status": "部分",
+      "dev5_status": "部分",
+      "dev6_status": "部分",
+      "dev7_status": "部分"
+    }
+  ],
+  "local_evidence_index": "exports/research_excited_20261105/validation-summary.json"
+}

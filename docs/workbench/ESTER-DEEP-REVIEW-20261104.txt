@@ -1,0 +1,135 @@
+Ester Studio 1.0.2 深入研究与 MolCpmpass 融合评审
+2026-11-04；补充此前偏重桌面交互的 ANALYSIS.zh-CN.txt。
+
+一、范围修正
+
+用户要求的是从构建分子、几何编辑到结构优化、量化任务和结果分析的连续产品，
+不是仅借鉴几个按钮。确认采用“分子画布为中心，其他操作围绕当前分子展开”。
+MolCpmpass 的 MD / QM/MM / PLUMED 经验应与这条链相接，而不能成为忽略小分子
+量化工作台的理由。此前 0.11.1 交互补丁没有完成这一目标。
+
+Ester 的产品范围接近 GaussView 类前后处理工作台，具有多种量化任务向导。
+源码不能证明它实现了 Gaussian 计算内核的全部算法；Gaussian/ORCA 仍是外部程序。
+评价必须同时区分：界面入口、输入生成、真实计算驱动、输出解析、科学证据。
+
+二、取得的证据与审阅边界
+
+仓库 https://github.com/Ahey1/Ester-Studio
+正式源码附件 https://github.com/Ahey1/Ester-Studio/releases/tag/v1.0.2
+仓库提交 bedad9eaa323614367f37a7a3e87e2ffefa91f6d。
+发布说明标识的产品源码提交 1ea1394b451751b66bf2265938c700b5cf75620d。
+附件 535565153 字节，完整 SHA-256：
+af7790d964d0de44d8527ffc8ab0ab46600a4b6ca54a05f503d6cf29c96b2afa。
+2443 个压缩包成员；900 个文本参考文件展开在 reference/。
+本报告来自有针对性的模块及关键链路阅读，不宣称逐行审阅所有文件；
+未运行 Ester 的 Windows 程序、Python 后端或安装脚本。
+source-evidence.json 保存本次关键文件哈希与定位；原始文件仍可核对。
+
+三、真正值得融合的设计
+
+1. 分子文档是唯一事实来源
+src/core/modeling/contracts.ts 不只存坐标，还定义稳定原子 ID、连接、电子态、
+冻结/内坐标约束、文档修订与任务来源。画布投影不能另存一份可独立修改的真相。
+这比“建模页打开一次、计算页再上传一次”可靠。MolCpmpass 因此继续以现有
+StructurePage 为唯一结构所有者，二维只是投影；优化和输入生成直接取当前坐标。
+当前模型变更后，不允许旧任务回写。原子增删后，冻结与 QM 标记按 ID 保留。
+
+2. 编辑、构象生成、机械整理、力场优化和量化优化有明确含义
+desktop/chemistry/engine.py、geometry_clean.py、hybrid_geometry.py 与
+src/web/modeling/optimization-coordinator.ts 区分这些操作。
+MMFF 的自动回退只应由参数缺失触发，不能把运行失败悄悄变成另一种方法。
+固定点和内坐标约束不等价；源连接表与实际收敛也须检查。
+MolCpmpass 新入口报告真实方法、初末能量、单位和收敛；达到步数上限不自动采用。
+明确选择 MMFF 时缺参数就失败；auto 才可转 UFF。手工编辑后不会冒称已优化。
+
+3. 片段有明确接枝端口，不能只把两组坐标拼起来
+element-placement.ts 和 fragment-placement.ts 明确定位原子、末端氢和端口。
+MolCpmpass 当前独立实现 12 种末端氢取代片段，保留原骨架坐标及身份，
+沿接枝方向定位新键，以共价半径设初始长度，并旋转片段减少近距离重叠。
+接枝产生候选几何，仍需优化和核对，不能宣称已经得到稳定构象。
+
+4. 不把“有二维编辑器”误读为完整二维/三维双向同步
+src/web/modeling/TwoDEditorBridge.tsx 实际为独立空白二维绘图与独立历史，
+导出连接图后构建新的三维模型，并不是现有三维模型的实时往返编辑器。
+MolCpmpass 采用自己的共享文档方案：二维选择、元素/键编辑与三维原子表同步，
+二维布局在副本上计算，不改变三维坐标。当前尚无完整二维键笔、套索或画笔系统。
+
+5. 构象比较必须绑定分子、方法和来源
+src/modeling/conformers/ 包含可转动键/扭转采样、碰撞过滤、聚类、代表构象与
+有前提的布居分析；不能把不同分子或不同方法的任意数字混排。
+MolCpmpass 当前实现 ETKDGv3、可重复随机种子、同力场优化、重原子 RMS 去重和
+相对能量表；不显示未经证明的实验布居。未收敛构象保留但不直接采用。
+尚不等同于 Ester 的完整扭转网格、受保护核心或动力学采样系统。
+
+6. xTB 和动力学入口需要独立的真实驱动
+src/modeling/xtb/contracts.ts、desktop/xtb-host.cjs、
+src/modeling/advanced/sampling-contracts.ts 与 desktop/chemistry/conformer_sampling.py
+对 GFN 方法、总电荷/未配对电子、溶剂、冻结、时间步长、种子和资源分别建模。
+普通 MD、退火、RMSD metadynamics、球形限制具有不同驱动与约束定义。
+源码甚至明确区分精确 XYZ 冻结与相对距离保护。
+MolCpmpass 本轮没有安装 xTB/ASE，也没有把原有 PLUMED 当成这些入口的等价实现。
+
+7. 量化任务是一个任务模型，不是一段万能关键词
+src/core/tasks.ts、gaussian.ts、src/core/orca/tasks.ts 分别处理 SP、Opt、Freq、
+OptFreq、扫描、TS、IRC、TD/TDA、激发态优化、NMR、波函数稳定性、BSSE，
+并有 QST2/QST3、ORCA 路径任务等更具体的数据需求。
+这些任务需要正确的电子态、原子映射、反应物/产物、片段定义或续算资源。
+MolCpmpass 当前新向导支持 Gaussian/ORCA 的 SP/Opt/Freq/OptFreq 输入，
+以及真实 CP2K SP/GEO_OPT；复杂任务不挂空按钮，不用默认反应机理填补缺失证据。
+其他 CP2K 设置仍可进入原有专家输入页。
+
+8. 量化后处理远不止画一条能量曲线
+src/results/spectroscopy.ts 与 vibrations.ts 保留频率正负、强度、目标态、
+完整正常模式向量；振动动画是派生几何，不继承原驻点或可续算承诺。
+desktop/chemistry/orbitals.py、excitation_analysis.py、surface_analysis.py、
+wavefunction_analysis.py、hirshfeld_analysis.py、bader_analysis.py 使用实际 Multiwfn，
+校验波函数、网格、基组、电子数、线程和源一致性。
+Bader 当前明确只接受已核验的全电子非周期 FCHK，不能概括成所有格式均支持。
+MolCpmpass 新增的是 Gaussian/ORCA/CP2K 的有限输出读取与能量/频率图。
+尚未实现正常模式动画、真实轨道/ESP/NTO/电子空穴/电荷分区等专用链路。
+
+9. 周期模型需要晶胞与镜像身份
+src/core/periodic.ts、periodic-modeling.ts、desktop/chemistry/crystal_modeling.py
+区分完整/部分晶胞、确认的周期轴、晶胞镜像和经验连接。
+仅按距离画出的线不能自动升级为已知键级。MolCpmpass 现有 CP2K 专家接口
+并不意味着已经有同等的交互晶体工作台；本轮未新增该能力。
+
+10. 快捷键与拖入属于共同操作模型
+desktop/workbench-actions.json、工作区键盘与导入模块按当前文档、文本输入焦点、
+模态窗口和结果来源决定行为。旧布局编辑接口存在，不代表运行时支持任意拖排。
+MolCpmpass 因此复用统一命令搜索，画布和原子表能撤销，文字保留自身撤销；
+结构/计算输入/量化输出/轨迹有不同内容识别，拖入不自动开跑计算。
+
+四、本轮已经落地的贯通链
+
+开发版本 0.12.0.dev1，实际安装 /home/rog/.local/opt/czy-molcpmpass。
+一个分子所有者 → 二维与三维选择/编辑 → 片段接枝与补氢 → 冻结约束 →
+真实 MMFF/UFF 优化或构象搜索 → 直接生成当前分子的量化输入 →
+CP2K 实算及逆平移回读 → 量化输出读取 → 原有 MD 配体入口。
+另有分子工作档案，保存逐原子身份/坐标/连接/QM/冻结及输入设置。
+结果和日志独立归档；导出的 SDF 不冒充已完成 MD 参数化或体系构建。
+
+实现继续使用 Qt/NGL/RDKit 与既有统一执行器，没有嵌入 Ester 的源码、脚本或资源。
+此前与本轮的失败记录、修改前备份和科研原件均保留。
+
+五、达到完整融合仍需补齐的产品模块与验收条件
+
+A. 建模：二维键笔/套索/片段端口拖接、键长/键角/扭转的可视调整与内坐标约束。
+   验收需覆盖环系、手性、带电/自由基、金属配位、原子增删后的身份与撤销。
+B. 量化：xTB 的本机驱动与电子态；Gaussian/ORCA 外部执行与续算；TS/IRC/扫描/
+   激发态/BSSE/NMR 等各自向导。需用对应真引擎和逐任务参考结果验证。
+C. 分析：完整振动向量、IR/Raman/UV 数据、轨道/ESP/NTO/电子空穴与电荷分析。
+   需实际波函数及正确基组、单位、网格和来源，不能用模型外观生成科学数值。
+D. 周期：CIF/晶胞/镜像、周期键与周期优化；需保留来源周期条件并验证非正交晶胞。
+E. 项目：多分子文档与比较、结果帧/任务依赖的持久重开、跨模块统一选择与出图。
+   当前单分子档案和独立运行目录仍不是完整多文档研究项目系统。
+
+上述是明确差距，不是已完成列表。当前交付为已验证的核心贯通开发版，
+不能标注为“完美融合”“Gaussian 全功能替代”或科研适用性已全部通过。
+
+六、来源与独立实现边界
+
+Ester 附件是带自定义条件的源码公开许可，不能默认按 MIT 解释。
+原文保存在 reference/LICENSE.txt，官方版本链接见上。本报告仅说明其条款存在；
+本次程序采用独立实现，没有把该项目受保护的代码和资产并入 MolCpmpass。
+RDKit API 与计算引擎语法另依官方资料核对，具体 URL 见 source-evidence.json。

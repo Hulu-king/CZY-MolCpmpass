@@ -1,0 +1,67 @@
+{
+  "atoms": [
+    {
+      "element": "H",
+      "x": 0.35326113360492617,
+      "y": 0.0,
+      "z": 0.0,
+      "atom_id": "edf1d2e464e141e3b86e5dfed91c2175",
+      "isotope": 0
+    },
+    {
+      "element": "H",
+      "x": -0.35326113360492617,
+      "y": 0.0,
+      "z": 0.0,
+      "atom_id": "d9d51491735e46c78225bce7a8c069ef",
+      "isotope": 0
+    }
+  ],
+  "settings": {
+    "engine": "pyscf",
+    "task": "scan",
+    "charge": 0,
+    "multiplicity": 1,
+    "method": "HF",
+    "basis": "sto-3g",
+    "threads": 2,
+    "max_steps": 500,
+    "solvent": {
+      "model": "none",
+      "epsilon": 78.3553,
+      "optical_epsilon": 1.78
+    },
+    "stability": {
+      "mode": "none",
+      "tolerance": 1e-07,
+      "nroots": 3
+    },
+    "ts": {
+      "max_steps": 80,
+      "trust_bohr": 0.1,
+      "max_trust_bohr": 0.3,
+      "gradient_tolerance": 1e-05
+    },
+    "dft_grid_level": null,
+    "fields": {
+      "kinds": [],
+      "orbital_indices": [],
+      "spin": "alpha",
+      "grid": 32,
+      "margin_bohr": 5.0
+    },
+    "scan": {
+      "kind": "B",
+      "atom_indices": [
+        0,
+        1
+      ],
+      "start": 0.65,
+      "stop": 0.85,
+      "points": 3,
+      "path": "linear"
+    },
+    "internal_constraints": []
+  },
+  "frozen_indices": []
+}

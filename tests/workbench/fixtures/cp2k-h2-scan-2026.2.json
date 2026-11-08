@@ -1,0 +1,549 @@
+{
+  "kind": "molcpmpass_electronic_result",
+  "schema_version": 1,
+  "engine": "CP2K",
+  "cp2k_version": "CP2K version 2026.2",
+  "engine_identity": {
+    "version": "CP2K version 2026.2",
+    "library_path": "/home/rog/.local/opt/czy-molcpmpass/runtime/workbench-env/lib/libcp2k.so",
+    "library_sha256": "98127707e4d07b981319cf7b745ea0c2442f112511e07af0a928c30ffa07b23a",
+    "program_path": "/home/rog/.local/opt/czy-molcpmpass/runtime/workbench-env/bin/cp2k.psmp",
+    "program_sha256": "82775b2ba0212038df18c96ea262bacdfd9a90a59a1a929de727adcff8ec2498",
+    "api": "libcp2k C",
+    "bohr_angstrom": 0.52917720859,
+    "constants": "CP2K CODATA 2006",
+    "adapter_source_sha256": "830ff4854d4a9624cfee740bdae71ede1742aea57c9fb6b2ff63edbaed678109",
+    "documentation": "https://github.com/cp2k/cp2k/blob/67b5da876dd6a76b8b021d5a04d1c81ba79a4c50/src/start/libcp2k.h"
+  },
+  "normal": true,
+  "scf_converged": true,
+  "optimized": false,
+  "stationary_geometry": false,
+  "atoms": [
+    {
+      "element": "H",
+      "atom_id": "hA",
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    {
+      "element": "H",
+      "atom_id": "hB",
+      "x": 0.8500000000002276,
+      "y": 1.353282349396711e-11,
+      "z": 1.3527914899391646e-11
+    }
+  ],
+  "atom_ids": [
+    "hA",
+    "hB"
+  ],
+  "source_atoms": [
+    {
+      "element": "H",
+      "atom_id": "hA",
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    {
+      "element": "H",
+      "atom_id": "hB",
+      "x": 0.9,
+      "y": 0.0,
+      "z": 0.0
+    }
+  ],
+  "frozen_indices_zero_based": [
+    0
+  ],
+  "frame_atoms": [
+    {
+      "element": "H",
+      "atom_id": "hA",
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    {
+      "element": "H",
+      "atom_id": "hB",
+      "x": 0.9,
+      "y": 0.0,
+      "z": 0.0
+    }
+  ],
+  "validated_references": [
+    {
+      "reference": "BASIS_MOLOPT",
+      "source": "/home/rog/.local/opt/czy-molcpmpass/runtime/workbench-env/share/cp2k/data/BASIS_MOLOPT",
+      "sha256": "686dd72e7601ee41d4a173e4c7c3946f1e750f03095090f44d3821c180a81a61"
+    },
+    {
+      "reference": "GTH_POTENTIALS",
+      "source": "/home/rog/.local/opt/czy-molcpmpass/runtime/workbench-env/share/cp2k/data/GTH_POTENTIALS",
+      "sha256": "5a9bfbc3b37a55917ade4fb704b80546d210d843759b94e3915e74acfc3fafb2"
+    }
+  ],
+  "energy_hartree": -1.1507477068429144,
+  "energies": [
+    -1.1573140199083123,
+    -1.1507477068429144
+  ],
+  "gradient_hartree_per_bohr": [
+    [
+      -0.08075904046463311,
+      -5.023318880466058e-12,
+      -5.0222367834701424e-12
+    ],
+    [
+      0.08070573675414922,
+      -2.4627812571018828e-12,
+      -2.4620977476586157e-12
+    ]
+  ],
+  "energy_unit": "hartree",
+  "coordinate_unit": "angstrom",
+  "frequency_unit": "cm^-1",
+  "bohr_angstrom": 0.52917720859,
+  "frequencies": [],
+  "normal_modes": [],
+  "method": "PBE",
+  "basis": "DZVP-MOLOPT-SR-GTH",
+  "charge": 0,
+  "multiplicity": 1,
+  "calculation": {
+    "engine": "cp2k",
+    "task": "scan",
+    "method": "PBE",
+    "basis": "DZVP-MOLOPT-SR-GTH",
+    "charge": 0,
+    "multiplicity": 1,
+    "threads": 2,
+    "max_steps": 30,
+    "scan": {
+      "kind": "B",
+      "atom_indices": [
+        0,
+        1
+      ],
+      "start": 0.8,
+      "stop": 0.85,
+      "points": 2
+    }
+  },
+  "optimization": null,
+  "projection": {
+    "engine": "cp2k",
+    "task": "sp",
+    "charge": 0,
+    "multiplicity": 1,
+    "method": "PBE",
+    "basis": "DZVP-MOLOPT-SR-GTH",
+    "atom_order": [
+      "H",
+      "H"
+    ],
+    "coordinate_unit": "angstrom",
+    "frozen_indices_zero_based": [],
+    "internal_constraints_zero_based": [],
+    "coordinate_translation_angstrom": [
+      6.45,
+      6.9,
+      6.9
+    ],
+    "cell_angstrom": [
+      13.8,
+      13.8,
+      13.8
+    ],
+    "run_type": "ENERGY_FORCE"
+  },
+  "evaluations": 4,
+  "input_coordinate_error_angstrom": 5.893951993130031e-12,
+  "source_coordinates_sha256": "7b84196491bf56d9cdf3999c31955d57b6dc4d8a1a625eaeb3ca7ccd5590a9b6",
+  "scientific_scope": "Relaxed coordinate grid on the chosen electronic surface; not a minimum-energy path, transition-state proof, IRC, global-minimum search or activation free energy.",
+  "scan": {
+    "definition": {
+      "axes": [
+        {
+          "kind": "B",
+          "atom_indices": [
+            0,
+            1
+          ],
+          "start": 0.8,
+          "stop": 0.85,
+          "points": 2,
+          "unit": "angstrom",
+          "atom_ids": [
+            "hA",
+            "hB"
+          ]
+        }
+      ],
+      "dimensions": 1,
+      "shape": [
+        2
+      ],
+      "traversal": "serpentine",
+      "warm_start": true,
+      "warm_start_scope": "geometry_only",
+      "interpretation": "Relaxed coordinate grid on the chosen electronic surface; not a minimum-energy path, transition-state proof, IRC, global-minimum search or activation free energy.",
+      "kind": "B",
+      "atom_indices": [
+        0,
+        1
+      ],
+      "unit": "angstrom",
+      "start": 0.8,
+      "stop": 0.85
+    },
+    "points": [
+      {
+        "point": 1,
+        "target": 0.8,
+        "grid_indices": [
+          0
+        ],
+        "axis_values": [
+          0.8
+        ],
+        "targets": [
+          0.8
+        ],
+        "directory": "point_001",
+        "converged": true,
+        "starting_geometry_point": null,
+        "relative_energy_kj_mol": 0.0,
+        "energy_hartree": -1.1573140199083123,
+        "atoms": [
+          {
+            "element": "H",
+            "atom_id": "hA",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          {
+            "element": "H",
+            "atom_id": "hB",
+            "x": 0.799999999999545,
+            "y": 5.892976098784233e-12,
+            "z": 5.892161758502823e-12
+          }
+        ],
+        "atom_ids": [
+          "hA",
+          "hB"
+        ],
+        "constraint_observations": [
+          {
+            "kind": "B",
+            "atom_ids": [
+              "hA",
+              "hB"
+            ],
+            "target": 0.8,
+            "value": 0.799999999999545,
+            "residual": -4.550804177938517e-13,
+            "unit": "angstrom",
+            "tolerance": 1e-05,
+            "satisfied": true
+          }
+        ],
+        "optimization": {
+          "solver": "SciPy SLSQP",
+          "scipy_version": "1.16.3",
+          "solver_success": true,
+          "solver_status": 0,
+          "solver_message": "Optimization terminated successfully",
+          "iterations": 2,
+          "constraint_observations": [
+            {
+              "kind": "B",
+              "atom_ids": [
+                "hA",
+                "hB"
+              ],
+              "target": 0.8,
+              "value": 0.799999999999545,
+              "residual": -4.550804177938517e-13,
+              "unit": "angstrom",
+              "tolerance": 1e-05,
+              "satisfied": true
+            }
+          ],
+          "constraints_satisfied": true,
+          "converged": true,
+          "max_projected_gradient": 7.08423933656392e-12,
+          "projected_gradient_tolerance": 0.0008503767597985394,
+          "gradient_unit": "hartree/angstrom",
+          "energy_value": -1.1573140199083123,
+          "energy_unit": "hartree",
+          "penalty_energy_used": false,
+          "energy_before": -1.1422659579854975,
+          "gradient_tolerance_hartree_per_bohr": 0.00045,
+          "projected_gradient_hartree_per_bohr": 3.748817997106368e-12
+        },
+        "scf_converged": true,
+        "projection": {
+          "engine": "cp2k",
+          "task": "sp",
+          "charge": 0,
+          "multiplicity": 1,
+          "method": "PBE",
+          "basis": "DZVP-MOLOPT-SR-GTH",
+          "atom_order": [
+            "H",
+            "H"
+          ],
+          "coordinate_unit": "angstrom",
+          "frozen_indices_zero_based": [],
+          "internal_constraints_zero_based": [],
+          "coordinate_translation_angstrom": [
+            6.45,
+            6.9,
+            6.9
+          ],
+          "cell_angstrom": [
+            13.8,
+            13.8,
+            13.8
+          ],
+          "run_type": "ENERGY_FORCE"
+        },
+        "validated_references": [
+          {
+            "reference": "BASIS_MOLOPT",
+            "source": "/home/rog/.local/opt/czy-molcpmpass/runtime/workbench-env/share/cp2k/data/BASIS_MOLOPT",
+            "sha256": "686dd72e7601ee41d4a173e4c7c3946f1e750f03095090f44d3821c180a81a61"
+          },
+          {
+            "reference": "GTH_POTENTIALS",
+            "source": "/home/rog/.local/opt/czy-molcpmpass/runtime/workbench-env/share/cp2k/data/GTH_POTENTIALS",
+            "sha256": "5a9bfbc3b37a55917ade4fb704b80546d210d843759b94e3915e74acfc3fafb2"
+          }
+        ],
+        "evaluations": 2,
+        "gradient_hartree_per_bohr": [
+          [
+            -0.05699558571160673,
+            -3.820932321838657e-12,
+            -3.820144997924594e-12
+          ],
+          [
+            0.056992151134925007,
+            -3.116078012974384e-12,
+            -3.1143922907714562e-12
+          ]
+        ]
+      },
+      {
+        "point": 2,
+        "target": 0.85,
+        "grid_indices": [
+          1
+        ],
+        "axis_values": [
+          0.85
+        ],
+        "targets": [
+          0.85
+        ],
+        "directory": "point_002",
+        "converged": true,
+        "starting_geometry_point": 1,
+        "relative_energy_kj_mol": 17.239852585914342,
+        "energy_hartree": -1.1507477068429144,
+        "atoms": [
+          {
+            "element": "H",
+            "atom_id": "hA",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          {
+            "element": "H",
+            "atom_id": "hB",
+            "x": 0.8500000000002276,
+            "y": 1.353282349396711e-11,
+            "z": 1.3527914899391646e-11
+          }
+        ],
+        "atom_ids": [
+          "hA",
+          "hB"
+        ],
+        "constraint_observations": [
+          {
+            "kind": "B",
+            "atom_ids": [
+              "hA",
+              "hB"
+            ],
+            "target": 0.85,
+            "value": 0.8500000000002276,
+            "residual": 2.275957200481571e-13,
+            "unit": "angstrom",
+            "tolerance": 1e-05,
+            "satisfied": true
+          }
+        ],
+        "optimization": {
+          "solver": "SciPy SLSQP",
+          "scipy_version": "1.16.3",
+          "solver_success": true,
+          "solver_status": 0,
+          "solver_message": "Optimization terminated successfully",
+          "iterations": 2,
+          "constraint_observations": [
+            {
+              "kind": "B",
+              "atom_ids": [
+                "hA",
+                "hB"
+              ],
+              "target": 0.85,
+              "value": 0.8500000000002276,
+              "residual": 2.275957200481571e-13,
+              "unit": "angstrom",
+              "tolerance": 1e-05,
+              "satisfied": true
+            }
+          ],
+          "constraints_satisfied": true,
+          "converged": true,
+          "max_projected_gradient": 7.193812777213467e-12,
+          "projected_gradient_tolerance": 0.0008503767597985394,
+          "gradient_unit": "hartree/angstrom",
+          "energy_value": -1.1507477068429144,
+          "energy_unit": "hartree",
+          "penalty_energy_used": false,
+          "energy_before": -1.1573140199083114,
+          "gradient_tolerance_hartree_per_bohr": 0.00045,
+          "projected_gradient_hartree_per_bohr": 3.806801764564897e-12
+        },
+        "scf_converged": true,
+        "projection": {
+          "engine": "cp2k",
+          "task": "sp",
+          "charge": 0,
+          "multiplicity": 1,
+          "method": "PBE",
+          "basis": "DZVP-MOLOPT-SR-GTH",
+          "atom_order": [
+            "H",
+            "H"
+          ],
+          "coordinate_unit": "angstrom",
+          "frozen_indices_zero_based": [],
+          "internal_constraints_zero_based": [],
+          "coordinate_translation_angstrom": [
+            6.45,
+            6.9,
+            6.9
+          ],
+          "cell_angstrom": [
+            13.8,
+            13.8,
+            13.8
+          ],
+          "run_type": "ENERGY_FORCE"
+        },
+        "validated_references": [
+          {
+            "reference": "BASIS_MOLOPT",
+            "source": "/home/rog/.local/opt/czy-molcpmpass/runtime/workbench-env/share/cp2k/data/BASIS_MOLOPT",
+            "sha256": "686dd72e7601ee41d4a173e4c7c3946f1e750f03095090f44d3821c180a81a61"
+          },
+          {
+            "reference": "GTH_POTENTIALS",
+            "source": "/home/rog/.local/opt/czy-molcpmpass/runtime/workbench-env/share/cp2k/data/GTH_POTENTIALS",
+            "sha256": "5a9bfbc3b37a55917ade4fb704b80546d210d843759b94e3915e74acfc3fafb2"
+          }
+        ],
+        "evaluations": 2,
+        "gradient_hartree_per_bohr": [
+          [
+            -0.08075904046463311,
+            -5.023318880466058e-12,
+            -5.0222367834701424e-12
+          ],
+          [
+            0.08070573675414922,
+            -2.4627812571018828e-12,
+            -2.4620977476586157e-12
+          ]
+        ]
+      }
+    ],
+    "complete": true,
+    "atom_ids": [
+      "hA",
+      "hB"
+    ],
+    "source_atoms": [
+      {
+        "element": "H",
+        "atom_id": "hA",
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      {
+        "element": "H",
+        "atom_id": "hB",
+        "x": 0.9,
+        "y": 0.0,
+        "z": 0.0
+      }
+    ],
+    "frozen_indices_zero_based": [
+      0
+    ],
+    "fixed_constraints": [],
+    "engine": "CP2K",
+    "coordinate_frame": {
+      "engine": "cp2k",
+      "task": "sp",
+      "charge": 0,
+      "multiplicity": 1,
+      "method": "PBE",
+      "basis": "DZVP-MOLOPT-SR-GTH",
+      "atom_order": [
+        "H",
+        "H"
+      ],
+      "coordinate_unit": "angstrom",
+      "frozen_indices_zero_based": [],
+      "internal_constraints_zero_based": [],
+      "coordinate_translation_angstrom": [
+        6.45,
+        6.9,
+        6.9
+      ],
+      "cell_angstrom": [
+        13.8,
+        13.8,
+        13.8
+      ],
+      "run_type": "ENERGY_FORCE"
+    },
+    "basis_potential_references": [
+      {
+        "reference": "BASIS_MOLOPT",
+        "source": "/home/rog/.local/opt/czy-molcpmpass/runtime/workbench-env/share/cp2k/data/BASIS_MOLOPT",
+        "sha256": "686dd72e7601ee41d4a173e4c7c3946f1e750f03095090f44d3821c180a81a61"
+      },
+      {
+        "reference": "GTH_POTENTIALS",
+        "source": "/home/rog/.local/opt/czy-molcpmpass/runtime/workbench-env/share/cp2k/data/GTH_POTENTIALS",
+        "sha256": "5a9bfbc3b37a55917ade4fb704b80546d210d843759b94e3915e74acfc3fafb2"
+      }
+    ],
+    "bohr_angstrom": 0.52917720859
+  }
+}

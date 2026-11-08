@@ -1,0 +1,44 @@
+CZY MolCpmpass 0.11.1.dev1 — Desktop interaction patch
+2026-11-04; based on the installed 0.11.0. Development patch, with no new scientific-validation claim.
+
+Open or drop PDB/GRO/XYZ/SDF/MOL/MOL2 onto the main window, or press Ctrl+O.
+A single XTC/TRR/DCD and its unique PDB/GRO companion fill the existing trajectory page.
+Check the inputs and use the existing load button. Independent files require an explicit choice.
+CP2K and supported PLUMED inputs are identified from content; an ORCA .inp is not treated as CP2K.
+Opening a project_config.json or its directory never starts a job. The recent menu retains 12 local paths.
+
+Ctrl+K searches commands. Use arrows, Enter and Escape.
+Alt+1 overview; Alt+2 structure; Alt+3 QM/MM; Alt+4 PLUMED; Alt+5 tasks. F9 toggles navigation.
+On the structure page: Ctrl+0 fits the model, Ctrl+F filters atoms,
+Ctrl+Shift+S saves a new structure, Ctrl+Shift+Space toggles the atom panel.
+In the atom table: Ctrl+Z undoes and Ctrl+Shift+Z redoes. Text fields keep their own undo.
+
+The 3D viewport receives more space. Resize splitters or hide the atom table.
+The header shows a compact project summary; Show project inputs expands the full form.
+Narrow toolbars expose remaining actions through their extension button.
+Refresh, display-style changes, QM marks and coordinate edits retain the camera.
+New files fit automatically. Left drag rotates; wheel zooms; right drag pans.
+Click an atom to select its table row; Ctrl+click toggles additional atoms.
+Orange highlights follow selection. Distances, angles and signed torsions use selection order, in Å / degrees.
+Atoms added in one batch use row order; Ctrl+click each atom for a specific torsion order.
+Degenerate geometry displays an explanation instead of a fabricated number.
+Coordinates, QM marks and chemical edits have in-memory undo/redo, up to 50 states and normally 32 MiB.
+Opening a new file resets history. Source files are never overwritten.
+Unsaved geometry can be retained by cancelling a file replacement or window close.
+QM marks can be undone but do not alone trigger the unsaved-geometry prompt.
+Asynchronous results are checked against the current document and edits before publication.
+
+Window geometry, panels, splitter sizes and recent files use a separate preferences.desktop.json.
+Scientific project settings and language preferences remain separate. Use Reset layout to recover panels.
+
+The interaction principles were studied in Ester Studio 1.0.2's verified release source archive.
+Implementation uses MolCpmpass's existing Qt/NGL stack. No Ester code or assets were integrated.
+Direct atom dragging, fragment assembly, a 2D drawing canvas, crystal modeling and quantum orbital/surface
+modules remain future work. UI checks do not establish backend, numerical or research validation.
+
+Original sources: backups/20261104_ester_interaction/manifest.json.
+Patch manifest, diff and validation: exports/desktop_interaction_20261104/.
+Historical 0.11.0 release evidence is retained; this version is explicitly a development patch.
+Preview rollback with venv/bin/python packaging/maintenance/rollback_desktop_0111.py.
+To apply, first finish jobs and close windows, then add --apply. It verifies source hashes,
+preserves current files before restoring originals, retains added files and never deletes research data.

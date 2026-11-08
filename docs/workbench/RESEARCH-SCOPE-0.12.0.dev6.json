@@ -1,0 +1,182 @@
+{
+  "version": "0.12.0.dev6",
+  "updated_utc": "2026-11-04T22:43:26.380426+00:00",
+  "objective": "围绕结构文档完善化学、生物、药物与材料计算；每个方法完成输入、运行、结果、数值与项目科学验收。",
+  "scope_policy": "开放扩展的有限工作目录，不把所有可能的科学功能视为可穷尽；本版不宣称完成全领域科研验证。",
+  "stages": [
+    {
+      "name": "分子建模与交互",
+      "current_scope": "新增坐标文件显式手动连接表、保存/重读与原文件保护的实际 TS 工作流。",
+      "required_exits": [
+        "显式连接/氢/电荷/核素/立体编辑",
+        "片段端口与个人库",
+        "选区变换、多文档与复杂环/配位几何"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review",
+      "current_remaining": "复杂配位/环/立体、多文档和更多连接格式。"
+    },
+    {
+      "name": "电子结构与模型选择",
+      "current_scope": "RHF/RKS 显式稳定性、PBE0 非零梯度/Hessian 与网格；四种方法的 NH3 势垒模型门槛均失败并保留。",
+      "required_exits": [
+        "SCF 稳定性、网格/基组/ECP 与相对论覆盖",
+        "色散、长程/多参考/强关联方法",
+        "数值误差与实验性质分开评价"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review",
+      "current_remaining": "开壳层/PCM 稳定性、自动修复、强关联/多参考/ECP/相对论与方法误差。"
+    },
+    {
+      "name": "溶剂与自由能",
+      "current_scope": "静电 PCM 已实跑",
+      "required_exits": [
+        "非静电溶剂化项、标准态循环",
+        "显式溶剂构型/采样",
+        "pKa/氧化还原/反应自由能与误差"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review"
+    },
+    {
+      "name": "反应路径与动力学",
+      "current_scope": "NH3 三个不对称初猜的局部 P-RFO 鞍点、稳定参考态、Hessian、双向 IRC 和端点极小值；加密积分网格通过旋转检查。",
+      "required_exits": [
+        "TS 优化、端点极小值与 Hessian",
+        "多路径/分叉、步长/图像收敛",
+        "速率/变分/隧穿/自由能与机理实验"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review",
+      "current_remaining": "自动全局 TS、其他机理/分叉、真实动力学、活化自由能；B3LYP/PBE0 等定量势垒门槛未通过。"
+    },
+    {
+      "name": "激发态与光谱",
+      "current_scope": "垂直响应/吸收谱已实跑",
+      "required_exits": [
+        "状态跟踪、激发态优化/Hessian",
+        "NTO/电子空穴、振动耦合",
+        "非绝热/发光/周期光学模型"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review"
+    },
+    {
+      "name": "振动、热化学与磁共振",
+      "current_scope": "完整气相 RRHO 与三个 NIST 分子熵/Cp 已核对；NMR/转子/非谐未完成",
+      "required_exits": [
+        "真实 IR/Raman 强度、非谐性",
+        "RRHO/低频转子、标准态与温压",
+        "NMR 屏蔽/耦合及参考约定"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review"
+    },
+    {
+      "name": "波函数与密度分析",
+      "current_scope": "密度/轨道/ESP、片段电子相互作用与 BSSE 已实算",
+      "required_exits": [
+        "电荷/自旋/键级与组成",
+        "BSSE/分片/相互作用能",
+        "RDG/IGM/ALIE/Bader/Hirshfeld 适用性"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review"
+    },
+    {
+      "name": "经典 MD 与准备",
+      "current_scope": "原有输入保留修复；三种初速度水重复与成对 NVE 检查",
+      "required_exits": [
+        "参数/拓扑/约束与体系身份",
+        "蛋白/膜/糖/核酸/复合物平衡",
+        "长采样/独立重复/系综和步长收敛"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review"
+    },
+    {
+      "name": "增强采样和统计力学",
+      "current_scope": "三个独立 seed 各 100 万步的 PLUMED WT-METAD，以及原生重加权，对同一解析二维势的边缘自由能通过预设误差；来源/曲线/分块导出已实测。",
+      "required_exits": [
+        "CV 与偏置定义、可重加权性",
+        "FES 收敛/误差/重复",
+        "反应坐标和动力学适用性"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review",
+      "current_remaining": "生物/药物/材料真实体系的 CV、时间相关性、采样独立性、收敛、Jacobian/标准态与实验适用性。"
+    },
+    {
+      "name": "对接与药物计算",
+      "current_scope": "公开共晶重对接已核对",
+      "required_exits": [
+        "多体系/未知位点/受体柔性",
+        "质子化/水/辅因子/参数敏感性",
+        "排序/亲和力/ADME 等与实验终点区分"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review"
+    },
+    {
+      "name": "QM/MM 和多尺度",
+      "current_scope": "双水力差分已核对",
+      "required_exits": [
+        "区域/边界/连接原子/嵌入",
+        "区域大小与电荷/自旋/参数收敛",
+        "反应与生物材料体系独立方法审核"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review"
+    },
+    {
+      "name": "周期结构与缺陷",
+      "current_scope": "晶胞/超胞/表面/空位/替位已实做",
+      "required_exits": [
+        "标准化/磁性/无序与周期连接",
+        "缺陷电荷/有限尺寸修正",
+        "表面吸附/界面/复杂材料建模"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review"
+    },
+    {
+      "name": "固体电子结构",
+      "current_scope": "有限 PBC 路线与网格研究",
+      "required_exits": [
+        "更多元素/自旋/SOC/金属占据",
+        "网格/k/基组/赝势/尺寸收敛",
+        "DOS/投影/能带与输运光学性质"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review"
+    },
+    {
+      "name": "材料力学与热物性",
+      "current_scope": "具名 EMT 力/应力/体积例通过",
+      "required_exits": [
+        "一般变胞/EOS/弹性张量",
+        "声子/虚频/热膨胀/热输运",
+        "势可迁移性、相图与有限温度稳定性"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review"
+    },
+    {
+      "name": "可重复工作区与平台",
+      "current_scope": "本机可撤销文档/任务与结果已加强",
+      "required_exits": [
+        "多文档资产与多 job 配对",
+        "Windows/WSL/SSH/Slurm/恢复与所有权",
+        "包安装/迁移/性能/大文件/取消矩阵"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review"
+    },
+    {
+      "name": "公共基准与独立科研验收",
+      "current_scope": "NIST 气相性质和 S22 相互作用有预设误差门槛；独立科研审查未完成",
+      "required_exits": [
+        "公开数据许可、版本、原始证据、物理量分型",
+        "跨体系预先声明误差与统计",
+        "独立科学审核和真实实验验证"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review"
+    }
+  ],
+  "original_workstreams": {
+    "count": 30,
+    "source": "docs/workbench/SCIENTIFIC-ROADMAP.json",
+    "status": "原有范围保留，不能由本次示例一并验收"
+  },
+  "ester_comparison_points": {
+    "count": 65,
+    "source": "docs/workbench/ESTER-GAPS-0.12.0.dev6.json",
+    "status": "逐项保留目标源码证据与尚缺内容，不当作产品全部功能数"
+  }
+}

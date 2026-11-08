@@ -1,0 +1,19 @@
+{
+  "package": "czy-gromacs-view-extensions",
+  "version": "0.2-local-real-bridge",
+  "tools": {
+    "gmx_MMPBSA": false,
+    "AmberTools": false,
+    "APBS": false,
+    "PDB2PQR": false,
+    "PLIP": false,
+    "PyMOL_open_source": false
+  },
+  "features": [
+    "mmpbsa",
+    "per_residue_decomp",
+    "electrostatics",
+    "plip_2d_interactions",
+    "pymol_structural_rendering"
+  ]
+}

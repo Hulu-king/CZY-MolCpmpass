@@ -1,0 +1,835 @@
+{
+  "schema_version": 1,
+  "scope": "Ideal construction directions only. No oxidation state, hybridized wavefunction, spin, ligand-field energy or experimental bond-length claim.",
+  "geometries": {
+    "single": {
+      "label": "单连接",
+      "directions": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "reference": {
+        "repository": "materialsproject/pymatgen",
+        "commit": "aa6fda20ee6e81b631f07febf4ffbb662e337572",
+        "file": "S#1.json",
+        "blob_sha": "25a981d74e8e9178e6a66947cfd1d289111f1474",
+        "url": "https://github.com/materialsproject/pymatgen/blob/aa6fda20ee6e81b631f07febf4ffbb662e337572/src/pymatgen/analysis/chemenv/coordination_environments/coordination_geometries_files/S%231.json",
+        "normalization": "Each radial vector normalized separately; attachment distances are user-specified, not crystallographic lengths."
+      }
+    },
+    "linear": {
+      "label": "线性（sp 初始几何）",
+      "directions": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "reference": {
+        "repository": "materialsproject/pymatgen",
+        "commit": "aa6fda20ee6e81b631f07febf4ffbb662e337572",
+        "file": "L#2.json",
+        "blob_sha": "c083331dacc5807e79d2a4eeebc09f897165344a",
+        "url": "https://github.com/materialsproject/pymatgen/blob/aa6fda20ee6e81b631f07febf4ffbb662e337572/src/pymatgen/analysis/chemenv/coordination_environments/coordination_geometries_files/L%232.json",
+        "normalization": "Each radial vector normalized separately; attachment distances are user-specified, not crystallographic lengths."
+      }
+    },
+    "bent": {
+      "label": "弯曲（120°）",
+      "directions": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          -0.5,
+          0.8660254037844386,
+          0
+        ]
+      ],
+      "reference": {
+        "repository": "materialsproject/pymatgen",
+        "commit": "aa6fda20ee6e81b631f07febf4ffbb662e337572",
+        "file": "A#2.json",
+        "blob_sha": "88f9c76198593564494cf416b7f0aab2e52db22c",
+        "url": "https://github.com/materialsproject/pymatgen/blob/aa6fda20ee6e81b631f07febf4ffbb662e337572/src/pymatgen/analysis/chemenv/coordination_environments/coordination_geometries_files/A%232.json",
+        "normalization": "Each radial vector normalized separately; attachment distances are user-specified, not crystallographic lengths."
+      }
+    },
+    "trigonal_planar": {
+      "label": "平面三角（sp² 初始几何）",
+      "directions": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0.8660254037844386,
+          -0.5,
+          0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5,
+          0
+        ]
+      ],
+      "reference": {
+        "repository": "materialsproject/pymatgen",
+        "commit": "aa6fda20ee6e81b631f07febf4ffbb662e337572",
+        "file": "TL#3.json",
+        "blob_sha": "325e3d25304badcf6c1d175afeb9855ed11ddde0",
+        "url": "https://github.com/materialsproject/pymatgen/blob/aa6fda20ee6e81b631f07febf4ffbb662e337572/src/pymatgen/analysis/chemenv/coordination_environments/coordination_geometries_files/TL%233.json",
+        "normalization": "Each radial vector normalized separately; attachment distances are user-specified, not crystallographic lengths."
+      }
+    },
+    "trigonal_pyramidal": {
+      "label": "三角锥（109.47°）",
+      "directions": [
+        [
+          0.5773502691896258,
+          -0.5773502691896258,
+          -0.5773502691896258
+        ],
+        [
+          -0.5773502691896258,
+          0.5773502691896258,
+          -0.5773502691896258
+        ],
+        [
+          -0.5773502691896258,
+          -0.5773502691896258,
+          0.5773502691896258
+        ]
+      ],
+      "reference": {
+        "repository": "materialsproject/pymatgen",
+        "commit": "aa6fda20ee6e81b631f07febf4ffbb662e337572",
+        "file": "TY#3.json",
+        "blob_sha": "86ed7c0a2075188e5b972cb14dbea34d4b43b3c4",
+        "url": "https://github.com/materialsproject/pymatgen/blob/aa6fda20ee6e81b631f07febf4ffbb662e337572/src/pymatgen/analysis/chemenv/coordination_environments/coordination_geometries_files/TY%233.json",
+        "normalization": "Each radial vector normalized separately; attachment distances are user-specified, not crystallographic lengths."
+      }
+    },
+    "t_shaped": {
+      "label": "T 形",
+      "directions": [
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "reference": {
+        "repository": "materialsproject/pymatgen",
+        "commit": "aa6fda20ee6e81b631f07febf4ffbb662e337572",
+        "file": "TS#3.json",
+        "blob_sha": "83a149a99e2cf19aca32cbea206b7a7860097306",
+        "url": "https://github.com/materialsproject/pymatgen/blob/aa6fda20ee6e81b631f07febf4ffbb662e337572/src/pymatgen/analysis/chemenv/coordination_environments/coordination_geometries_files/TS%233.json",
+        "normalization": "Each radial vector normalized separately; attachment distances are user-specified, not crystallographic lengths."
+      }
+    },
+    "tetrahedral": {
+      "label": "四面体（sp³ 初始几何）",
+      "directions": [
+        [
+          0.5773502691896258,
+          -0.5773502691896258,
+          -0.5773502691896258
+        ],
+        [
+          -0.5773502691896258,
+          0.5773502691896258,
+          -0.5773502691896258
+        ],
+        [
+          -0.5773502691896258,
+          -0.5773502691896258,
+          0.5773502691896258
+        ],
+        [
+          0.5773502691896258,
+          0.5773502691896258,
+          0.5773502691896258
+        ]
+      ],
+      "reference": {
+        "repository": "materialsproject/pymatgen",
+        "commit": "aa6fda20ee6e81b631f07febf4ffbb662e337572",
+        "file": "T#4.json",
+        "blob_sha": "711022edcb200defbe4bdea0521b7dfeee55865d",
+        "url": "https://github.com/materialsproject/pymatgen/blob/aa6fda20ee6e81b631f07febf4ffbb662e337572/src/pymatgen/analysis/chemenv/coordination_environments/coordination_geometries_files/T%234.json",
+        "normalization": "Each radial vector normalized separately; attachment distances are user-specified, not crystallographic lengths."
+      }
+    },
+    "square_planar": {
+      "label": "平面四方",
+      "directions": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          -1,
+          0
+        ]
+      ],
+      "reference": {
+        "repository": "materialsproject/pymatgen",
+        "commit": "aa6fda20ee6e81b631f07febf4ffbb662e337572",
+        "file": "S#4.json",
+        "blob_sha": "909be20cba8f085d0caebaca5b55bbc82b9a9957",
+        "url": "https://github.com/materialsproject/pymatgen/blob/aa6fda20ee6e81b631f07febf4ffbb662e337572/src/pymatgen/analysis/chemenv/coordination_environments/coordination_geometries_files/S%234.json",
+        "normalization": "Each radial vector normalized separately; attachment distances are user-specified, not crystallographic lengths."
+      }
+    },
+    "seesaw": {
+      "label": "跷跷板",
+      "directions": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0.8660254037844386,
+          0.5
+        ],
+        [
+          0,
+          0,
+          -1
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "reference": {
+        "repository": "materialsproject/pymatgen",
+        "commit": "aa6fda20ee6e81b631f07febf4ffbb662e337572",
+        "file": "SS#4.json",
+        "blob_sha": "8983695386b71f7ac7101f5a9dba4afb5a8f25f9",
+        "url": "https://github.com/materialsproject/pymatgen/blob/aa6fda20ee6e81b631f07febf4ffbb662e337572/src/pymatgen/analysis/chemenv/coordination_environments/coordination_geometries_files/SS%234.json",
+        "normalization": "Each radial vector normalized separately; attachment distances are user-specified, not crystallographic lengths."
+      }
+    },
+    "trigonal_bipyramidal": {
+      "label": "三角双锥",
+      "directions": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0.8660254037844386,
+          -0.5,
+          0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "reference": {
+        "repository": "materialsproject/pymatgen",
+        "commit": "aa6fda20ee6e81b631f07febf4ffbb662e337572",
+        "file": "T#5.json",
+        "blob_sha": "103e52031da3cbcf728929be91ba8d167d918bae",
+        "url": "https://github.com/materialsproject/pymatgen/blob/aa6fda20ee6e81b631f07febf4ffbb662e337572/src/pymatgen/analysis/chemenv/coordination_environments/coordination_geometries_files/T%235.json",
+        "normalization": "Each radial vector normalized separately; attachment distances are user-specified, not crystallographic lengths."
+      }
+    },
+    "square_pyramidal": {
+      "label": "四方锥",
+      "directions": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "reference": {
+        "repository": "materialsproject/pymatgen",
+        "commit": "aa6fda20ee6e81b631f07febf4ffbb662e337572",
+        "file": "S#5.json",
+        "blob_sha": "3b65631bfa7cfbb5ac9e8e38a338a5db12f1cda0",
+        "url": "https://github.com/materialsproject/pymatgen/blob/aa6fda20ee6e81b631f07febf4ffbb662e337572/src/pymatgen/analysis/chemenv/coordination_environments/coordination_geometries_files/S%235.json",
+        "normalization": "Each radial vector normalized separately; attachment distances are user-specified, not crystallographic lengths."
+      }
+    },
+    "octahedral": {
+      "label": "八面体",
+      "directions": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          -1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          -1,
+          0
+        ]
+      ],
+      "reference": {
+        "repository": "materialsproject/pymatgen",
+        "commit": "aa6fda20ee6e81b631f07febf4ffbb662e337572",
+        "file": "O#6.json",
+        "blob_sha": "f1eedca35388843a00250b0c10dc6a41eff4c67e",
+        "url": "https://github.com/materialsproject/pymatgen/blob/aa6fda20ee6e81b631f07febf4ffbb662e337572/src/pymatgen/analysis/chemenv/coordination_environments/coordination_geometries_files/O%236.json",
+        "normalization": "Each radial vector normalized separately; attachment distances are user-specified, not crystallographic lengths."
+      }
+    },
+    "trigonal_prismatic": {
+      "label": "三角棱柱",
+      "directions": [
+        [
+          -0.6546536707079771,
+          -0.37796447300922725,
+          0.6546536707079771
+        ],
+        [
+          0.6546536707079771,
+          -0.37796447300922725,
+          0.6546536707079771
+        ],
+        [
+          0,
+          0.7559289460184545,
+          0.6546536707079771
+        ],
+        [
+          -0.6546536707079771,
+          -0.37796447300922725,
+          -0.6546536707079771
+        ],
+        [
+          0.6546536707079771,
+          -0.37796447300922725,
+          -0.6546536707079771
+        ],
+        [
+          0,
+          0.7559289460184545,
+          -0.6546536707079771
+        ]
+      ],
+      "reference": {
+        "repository": "materialsproject/pymatgen",
+        "commit": "aa6fda20ee6e81b631f07febf4ffbb662e337572",
+        "file": "T#6.json",
+        "blob_sha": "cf155dd7b70b5b3b90ad9f9e0ad8437a37f50f20",
+        "url": "https://github.com/materialsproject/pymatgen/blob/aa6fda20ee6e81b631f07febf4ffbb662e337572/src/pymatgen/analysis/chemenv/coordination_environments/coordination_geometries_files/T%236.json",
+        "normalization": "Each radial vector normalized separately; attachment distances are user-specified, not crystallographic lengths."
+      }
+    },
+    "pentagonal_bipyramidal": {
+      "label": "五角双锥",
+      "directions": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0.3090169943749475,
+          0.9510565162951536,
+          0
+        ],
+        [
+          -0.8090169943749473,
+          0.5877852522924732,
+          0
+        ],
+        [
+          -0.8090169943749476,
+          -0.587785252292473,
+          0
+        ],
+        [
+          0.30901699437494723,
+          -0.9510565162951536,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "reference": {
+        "repository": "materialsproject/pymatgen",
+        "commit": "aa6fda20ee6e81b631f07febf4ffbb662e337572",
+        "file": "PB#7.json",
+        "blob_sha": "87415ac58d5c676a3f88efd537469eb793149e9e",
+        "url": "https://github.com/materialsproject/pymatgen/blob/aa6fda20ee6e81b631f07febf4ffbb662e337572/src/pymatgen/analysis/chemenv/coordination_environments/coordination_geometries_files/PB%237.json",
+        "normalization": "Each radial vector normalized separately; attachment distances are user-specified, not crystallographic lengths."
+      }
+    },
+    "capped_octahedral": {
+      "label": "加帽八面体",
+      "directions": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          -1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          0.5773502691896258,
+          0.5773502691896258,
+          0.5773502691896258
+        ]
+      ],
+      "reference": {
+        "repository": "materialsproject/pymatgen",
+        "commit": "aa6fda20ee6e81b631f07febf4ffbb662e337572",
+        "file": "FO#7.json",
+        "blob_sha": "b5367a9963b563aa8b4372b9ff31bc171f3a4763",
+        "url": "https://github.com/materialsproject/pymatgen/blob/aa6fda20ee6e81b631f07febf4ffbb662e337572/src/pymatgen/analysis/chemenv/coordination_environments/coordination_geometries_files/FO%237.json",
+        "normalization": "Each radial vector normalized separately; attachment distances are user-specified, not crystallographic lengths."
+      }
+    },
+    "square_antiprismatic": {
+      "label": "四方反棱柱",
+      "directions": [
+        [
+          0,
+          0.859532503769496,
+          0.5110810845293938
+        ],
+        [
+          0,
+          -0.859532503769496,
+          0.5110810845293938
+        ],
+        [
+          0.859532503769496,
+          0,
+          0.5110810845293938
+        ],
+        [
+          -0.859532503769496,
+          0,
+          0.5110810845293938
+        ],
+        [
+          0.6077812620656623,
+          0.6077812620656623,
+          -0.5110810845293938
+        ],
+        [
+          0.6077812620656623,
+          -0.6077812620656623,
+          -0.5110810845293938
+        ],
+        [
+          -0.6077812620656623,
+          0.6077812620656623,
+          -0.5110810845293938
+        ],
+        [
+          -0.6077812620656623,
+          -0.6077812620656623,
+          -0.5110810845293938
+        ]
+      ],
+      "reference": {
+        "repository": "materialsproject/pymatgen",
+        "commit": "aa6fda20ee6e81b631f07febf4ffbb662e337572",
+        "file": "SA#8.json",
+        "blob_sha": "897e0a7314488a15ac43278397e31dbea3033ea2",
+        "url": "https://github.com/materialsproject/pymatgen/blob/aa6fda20ee6e81b631f07febf4ffbb662e337572/src/pymatgen/analysis/chemenv/coordination_environments/coordination_geometries_files/SA%238.json",
+        "normalization": "Each radial vector normalized separately; attachment distances are user-specified, not crystallographic lengths."
+      }
+    },
+    "dodecahedral": {
+      "label": "十二面体（D₂d）",
+      "directions": [
+        [
+          -0.5377439413392142,
+          0,
+          -0.8431082098716436
+        ],
+        [
+          0.5377439413392142,
+          0,
+          -0.8431082098716436
+        ],
+        [
+          0,
+          -0.9527263241199482,
+          -0.30382980651820773
+        ],
+        [
+          0,
+          0.9527263241199482,
+          -0.30382980651820773
+        ],
+        [
+          -0.9527263241220874,
+          0,
+          0.3038298065114998
+        ],
+        [
+          0.9527263241220874,
+          0,
+          0.3038298065114998
+        ],
+        [
+          0,
+          -0.5377439413392142,
+          0.8431082098716436
+        ],
+        [
+          0,
+          0.5377439413392142,
+          0.8431082098716436
+        ]
+      ],
+      "reference": {
+        "repository": "materialsproject/pymatgen",
+        "commit": "aa6fda20ee6e81b631f07febf4ffbb662e337572",
+        "file": "DD#8.json",
+        "blob_sha": "27a52537d820cf440a4208ae6e93d27b500417f3",
+        "url": "https://github.com/materialsproject/pymatgen/blob/aa6fda20ee6e81b631f07febf4ffbb662e337572/src/pymatgen/analysis/chemenv/coordination_environments/coordination_geometries_files/DD%238.json",
+        "normalization": "Each radial vector normalized separately; attachment distances are user-specified, not crystallographic lengths."
+      }
+    },
+    "tricapped_trigonal_prismatic": {
+      "label": "三帽三棱柱",
+      "directions": [
+        [
+          -0.6546536707079771,
+          -0.37796447300922725,
+          0.6546536707079771
+        ],
+        [
+          0.6546536707079771,
+          -0.37796447300922725,
+          0.6546536707079771
+        ],
+        [
+          0,
+          0.7559289460184545,
+          0.6546536707079771
+        ],
+        [
+          -0.6546536707079771,
+          -0.37796447300922725,
+          -0.6546536707079771
+        ],
+        [
+          0.6546536707079771,
+          -0.37796447300922725,
+          -0.6546536707079771
+        ],
+        [
+          0,
+          0.7559289460184545,
+          -0.6546536707079771
+        ],
+        [
+          0.8660254037844386,
+          0.5,
+          0
+        ],
+        [
+          -0.8660254037844386,
+          0.5,
+          0
+        ],
+        [
+          0,
+          -1,
+          0
+        ]
+      ],
+      "reference": {
+        "repository": "materialsproject/pymatgen",
+        "commit": "aa6fda20ee6e81b631f07febf4ffbb662e337572",
+        "file": "TT_1#9.json",
+        "blob_sha": "f413ab75a238286720684712677378748ccc6eac",
+        "url": "https://github.com/materialsproject/pymatgen/blob/aa6fda20ee6e81b631f07febf4ffbb662e337572/src/pymatgen/analysis/chemenv/coordination_environments/coordination_geometries_files/TT_1%239.json",
+        "normalization": "Each radial vector normalized separately; attachment distances are user-specified, not crystallographic lengths."
+      }
+    },
+    "capped_square_antiprismatic": {
+      "label": "帽四方反棱柱",
+      "directions": [
+        [
+          0,
+          0.859532503769496,
+          0.5110810845293938
+        ],
+        [
+          0,
+          -0.859532503769496,
+          0.5110810845293938
+        ],
+        [
+          0.859532503769496,
+          0,
+          0.5110810845293938
+        ],
+        [
+          -0.859532503769496,
+          0,
+          0.5110810845293938
+        ],
+        [
+          0.6077812620656623,
+          0.6077812620656623,
+          -0.5110810845293938
+        ],
+        [
+          0.6077812620656623,
+          -0.6077812620656623,
+          -0.5110810845293938
+        ],
+        [
+          -0.6077812620656623,
+          0.6077812620656623,
+          -0.5110810845293938
+        ],
+        [
+          -0.6077812620656623,
+          -0.6077812620656623,
+          -0.5110810845293938
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "reference": {
+        "repository": "materialsproject/pymatgen",
+        "commit": "aa6fda20ee6e81b631f07febf4ffbb662e337572",
+        "file": "SMA#9.json",
+        "blob_sha": "2300a0ceb2ac9a4821ad0c46d7ad8fa0defbcdf5",
+        "url": "https://github.com/materialsproject/pymatgen/blob/aa6fda20ee6e81b631f07febf4ffbb662e337572/src/pymatgen/analysis/chemenv/coordination_environments/coordination_geometries_files/SMA%239.json",
+        "normalization": "Each radial vector normalized separately; attachment distances are user-specified, not crystallographic lengths."
+      }
+    },
+    "pentagonal_prismatic": {
+      "label": "五角棱柱",
+      "directions": [
+        [
+          0.8621037223969755,
+          0,
+          -0.5067318539713864
+        ],
+        [
+          0.2664047011345675,
+          0.8199093629079518,
+          -0.5067318539713865
+        ],
+        [
+          -0.6974565623330551,
+          0.5067318539713865,
+          -0.5067318539713864
+        ],
+        [
+          -0.6974565623330553,
+          -0.5067318539713863,
+          -0.5067318539713864
+        ],
+        [
+          0.2664047011345672,
+          -0.8199093629079517,
+          -0.5067318539713864
+        ],
+        [
+          0.8621037223969755,
+          0,
+          0.5067318539713864
+        ],
+        [
+          0.2664047011345675,
+          0.8199093629079518,
+          0.5067318539713865
+        ],
+        [
+          -0.6974565623330551,
+          0.5067318539713865,
+          0.5067318539713864
+        ],
+        [
+          -0.6974565623330553,
+          -0.5067318539713863,
+          0.5067318539713864
+        ],
+        [
+          0.2664047011345672,
+          -0.8199093629079517,
+          0.5067318539713864
+        ]
+      ],
+      "reference": {
+        "repository": "materialsproject/pymatgen",
+        "commit": "aa6fda20ee6e81b631f07febf4ffbb662e337572",
+        "file": "PP#10.json",
+        "blob_sha": "e3436200ed3151791391b34998922c23609c3a26",
+        "url": "https://github.com/materialsproject/pymatgen/blob/aa6fda20ee6e81b631f07febf4ffbb662e337572/src/pymatgen/analysis/chemenv/coordination_environments/coordination_geometries_files/PP%2310.json",
+        "normalization": "Each radial vector normalized separately; attachment distances are user-specified, not crystallographic lengths."
+      }
+    },
+    "trigonal_antiprismatic": {
+      "label": "三角反棱柱（D₃d 初始几何）",
+      "directions": [
+        [
+          0.8574929257125443,
+          0,
+          0.5144957554275266
+        ],
+        [
+          -0.4287464628562719,
+          0.7426106572325057,
+          0.5144957554275265
+        ],
+        [
+          -0.42874646285627244,
+          -0.7426106572325054,
+          0.5144957554275265
+        ],
+        [
+          0.4287464628562722,
+          0.7426106572325057,
+          -0.5144957554275266
+        ],
+        [
+          -0.8574929257125443,
+          1.0501259667653665e-16,
+          -0.5144957554275266
+        ],
+        [
+          0.42874646285627155,
+          -0.7426106572325062,
+          -0.5144957554275266
+        ]
+      ],
+      "reference": {
+        "kind": "analytic",
+        "parameters": "Unit equatorial radius; axial coordinate +/-0.6, stagger pi/3, then unit radial normalization. D3d family seed, not a unique experimental geometry."
+      }
+    }
+  }
+}

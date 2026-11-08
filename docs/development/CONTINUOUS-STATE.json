@@ -1,0 +1,765 @@
+{
+  "schema_version": 1,
+  "updated_utc": "2026-11-07T14:31:16.803954+00:00",
+  "active_work_item": "M02",
+  "current_action": "M02/M11: continue original Cartesian crop in existing MolecularWorkspace/StructureHistory/GeometryDialog owners from committed API03acea4 and cartesian-crop/REVIEW.json. Before GUI exposure preserve explicit reviewed new-cap QM marks, capture full pre/post-crop quantum drafts for exact undo/redo and portable custody, invalidate removed-system charge/spin and positional scan/NEB drafts, and keep old calculation sources immutable. Reuse archive restoration through a bounded common helper rather than a new controller or blanket schema change. Then add inclusive Cartesian bounds, typed per-cut/open-state controls, actual candidate/cap rendering and full lost-definition review, source/control-stamped readonly preview and explicitly approved signed Apply; reject late/stale source or settings. Validate real native undo/redo/reopen/changed-source/compact500atom flows and affected original geometry/reorder/canvas regressions with a clean source snapshot excluding the four preserved pending files. Keep quota refusal explicit and assess full-source provenance growth before native exposure. Whole M11/M02/scientific/independent/experimental/platform gates remain open; no new domains, framework, retired optimizer sweep or minute polling.",
+  "completed_work_items": [
+    "F01",
+    "F02"
+  ],
+  "all_domains_accepted": false,
+  "baseline_commit": "f26175532999e6c7361bd85dc2634bf592810ee1",
+  "coverage": "exports/continuous_development_20261105/plan-coverage.json",
+  "last_cleanup": "exports/cleanup_20261105T005450Z/CLEANUP-RESULT.txt",
+  "automation": null,
+  "last_evidence": "exports/continuous_development_20261105/M02-M11-coordinate-transforms/graph-order-crop/cartesian-crop/REVIEW.json",
+  "external_gates": [
+    "独立科学审核者",
+    "相关任务就绪时的真实Windows/WSL和明确授权远端环境"
+  ],
+  "rules": "先读CONTINUOUS-PLAN.json；本文件只是当前工作状态，不是科学验收结论。",
+  "active_scientific_jobs": [],
+  "retired_automation": {
+    "id": "molcpmpass",
+    "status": "deleted",
+    "reason": "用户澄清要进行中的目标模式，不要定时任务",
+    "deleted_utc": "2026-11-05T01:17:18.988831+00:00"
+  },
+  "goal": {
+    "mode": "native_goal",
+    "status": "active",
+    "thread_id": "01a1a5fb-903f-7e72-b29e-66f1bafb0bfa",
+    "scope_plan": "docs/development/CONTINUOUS-PLAN.json",
+    "completion": "全部锁定科研要求真实通过，独立科学/实验门不代签"
+  },
+  "engineering_accepted_work_items": [
+    "M01"
+  ],
+  "last_scientific_observation": {
+    "session_id": 28435,
+    "status": "terminal_diagnostic_complete",
+    "observed_utc": "2026-11-06T19:34:28.813049+00:00",
+    "evidence": "exports/continuous_development_20261105/cp2k-feasible-energy-curvature-reviewed/completion-review.json"
+  },
+  "previous_goal_turn": {
+    "recorded_utc": "2026-11-07T14:31:16.803954+00:00",
+    "classification_of_previous_turn": "progress",
+    "classification_this_turn": "progress",
+    "product_commit": "03acea4efb7ee3fb16f3453e41b16dafd7e65a6d",
+    "product_candidate_uncommitted": false,
+    "evidence": "exports/continuous_development_20261105/M02-M11-coordinate-transforms/graph-order-crop/cartesian-crop/REVIEW.json",
+    "all_domains_accepted": false,
+    "next_action": "M02/M11: continue original Cartesian crop in existing MolecularWorkspace/StructureHistory/GeometryDialog owners from committed API03acea4 and cartesian-crop/REVIEW.json. Before GUI exposure preserve explicit reviewed new-cap QM marks, capture full pre/post-crop quantum drafts for exact undo/redo and portable custody, invalidate removed-system charge/spin and positional scan/NEB drafts, and keep old calculation sources immutable. Reuse archive restoration through a bounded common helper rather than a new controller or blanket schema change. Then add inclusive Cartesian bounds, typed per-cut/open-state controls, actual candidate/cap rendering and full lost-definition review, source/control-stamped readonly preview and explicitly approved signed Apply; reject late/stale source or settings. Validate real native undo/redo/reopen/changed-source/compact500atom flows and affected original geometry/reorder/canvas regressions with a clean source snapshot excluding the four preserved pending files. Keep quota refusal explicit and assess full-source provenance growth before native exposure. Whole M11/M02/scientific/independent/experimental/platform gates remain open; no new domains, framework, retired optimizer sweep or minute polling."
+  },
+  "last_product_commit": "03acea4efb7ee3fb16f3453e41b16dafd7e65a6d",
+  "current_kernel_commit": "9b73d3f035077ef9973e8e79e81b2d1f7b1e0c72",
+  "isolated_validation_worktree": {
+    "path": "/tmp/czy-molcpmpass-m09-validation-1sm80g_r",
+    "purpose": "Original production SLSQP/full-grid SCF precision sensitivity only. Failed experimental trust-region code archived and removed from staged runtime.",
+    "mutable_package_files": [
+      "cp2k_backend.py",
+      "electronic_paths.py",
+      "electronic_results.py",
+      "molecular_constraints.py",
+      "translations_en.tsv"
+    ],
+    "product_unchanged": false,
+    "patch_sha256": "ef54da28c7a20323a1bce37e8138ebc952893c705558ffdb636c34a56d1a7ca8",
+    "unit_evidence": "exports/continuous_development_20261105/cp2k-isolated-result-consistency-unit.json",
+    "readback_evidence": "exports/continuous_development_20261105/cp2k-isolated-result-consistency-review.json",
+    "validation_patch_not_applied": false,
+    "next": "Observe session89036 to actual terminal; all17 paths held. Full original four-grid and four independent references must pass before any adoption.",
+    "pre_cleanup_patch_snapshot": "exports/continuous_development_20261105/cp2k-result-consistency-final.patch",
+    "patch": "exports/continuous_development_20261105/cp2k-result-consistency-and-candidate-cleanup.patch",
+    "patch_needs_regeneration_after_candidate_cleanup": false,
+    "candidate_cleanup": "The isolated CP2K adapter now matches committed HEAD direct optimization; the rejected production preconditioning helper is removed. A test-local quadratic reference validates archived preparation records. The staged benchmark checks source physical energy for all nodes and optional archived preparation without requiring the rejected algorithm. Original four/eight-node/dihedral/failure/numerical thresholds stay unchanged.",
+    "package_and_test_files": [
+      "czy_workbench/cp2k_backend.py",
+      "czy_workbench/molecular_constraints.py",
+      "czy_workbench/electronic_results.py",
+      "czy_workbench/electronic_paths.py",
+      "czy_workbench/translations_en.tsv",
+      "tests/workbench/test_cp2k_adapter.py",
+      "tests/workbench/benchmark_open_quantum.py"
+    ],
+    "applied_utc": "2026-11-05T23:48:18.778568+00:00",
+    "reader_commit": "9b73d3f035077ef9973e8e79e81b2d1f7b1e0c72",
+    "applied_receipt": "exports/continuous_development_20261105/cp2k-reader-commit-checks.json",
+    "current_evidence": "exports/continuous_development_20261105/cp2k-original-slsqp-tight-scf-complete-grid-reviewed"
+  },
+  "last_source_commit": "03acea4efb7ee3fb16f3453e41b16dafd7e65a6d",
+  "grid_progress_observation": {
+    "observed_utc": "2026-11-06T17:58:40.163751+00:00",
+    "session_id": 76751,
+    "live_processes": [
+      {
+        "pid": 3463021,
+        "parent_pid": 644308,
+        "command": "python -B exports/continuous_development_20261105/cp2k-slsqp-bohr-precision-complete-grid-reviewed/run.py "
+      },
+      {
+        "pid": 3463112,
+        "parent_pid": 3463021,
+        "command": "/home/rog/.local/opt/czy-molcpmpass/runtime/workbench-env/bin/python -B /tmp/czy-molcpmpass-slsqp-bohr-precision-z7yr2axq/tests/workbench/benchmark_open_quantum.py --cp2k --scan-only --scan-case free-grid --scan-wall-seconds 14400 --output /home/rog/.local/opt/czy-molcpmpass/exports/continuous_development_20261105/cp2k-slsqp-bohr-precision-complete-grid-reviewed/benchmark "
+      },
+      {
+        "pid": 3463119,
+        "parent_pid": 3463112,
+        "command": "/home/rog/.local/opt/czy-molcpmpass/runtime/workbench-env/bin/python -B /tmp/czy-molcpmpass-slsqp-bohr-precision-z7yr2axq/czy_workbench/electronic_worker.py request.json result.json "
+      }
+    ],
+    "points": [
+      {
+        "point": "point_001",
+        "evaluations": 28,
+        "result_exists": true,
+        "optimized": true,
+        "native_iterations": 21,
+        "native_status": 0
+      },
+      {
+        "point": "point_002",
+        "evaluations": 80,
+        "result_exists": true,
+        "optimized": true,
+        "native_iterations": 55,
+        "native_status": 0
+      },
+      {
+        "point": "point_003",
+        "evaluations": 244,
+        "result_exists": false
+      }
+    ],
+    "completed_independent_scalar_references": 0,
+    "source_count": 20,
+    "source_set_unchanged": true,
+    "available_host_memory_bytes": 16631492608,
+    "available_storage_bytes": 45606137856,
+    "full_grid_accepted": false
+  },
+  "pending_exact_source_holds": [],
+  "last_completed_scientific_jobs": [
+    {
+      "session_id": 28435,
+      "work_item": "M02",
+      "kind": "feasible_energy_curvature",
+      "evidence": "exports/continuous_development_20261105/cp2k-feasible-energy-curvature-reviewed",
+      "timeout_seconds": 1200,
+      "threads": 2,
+      "parent_pid": 3854967,
+      "processes": [
+        {
+          "pid": 3855079,
+          "program": "/home/rog/.local/opt/czy-molcpmpass/exports/continuous_development_20261105/cp2k-feasible-energy-curvature-reviewed/worker.py"
+        }
+      ],
+      "tracked_sources_and_inputs": 21,
+      "expected_actual_evaluations": 20,
+      "status": "terminal_return0_actual20_call_feasible_curvature_diagnostic",
+      "returncode": 0,
+      "completed_evaluations": 20,
+      "wall_seconds": 356.2607167318929,
+      "source_unchanged": true,
+      "processes_absent_verified": true,
+      "completion_review": "exports/continuous_development_20261105/cp2k-feasible-energy-curvature-reviewed/completion-review.json"
+    }
+  ],
+  "current_input_preflight_commit": {
+    "commit": "456da92666fe5d28add65815ebe2701601255344",
+    "evidence": "exports/continuous_development_20261105/cp2k-gth-state-preflight-reviewed/commit.json",
+    "scope": "Registered GTH electron-state admission only; no new SCF/model or whole-domain acceptance. Current fixed scan sources unchanged;211 accepted bundles match preflight baseline."
+  },
+  "next_numerical_gate_order": [
+    {
+      "case": "free-grid",
+      "status": "unresolved_no_accepted_optimizer_Sella_family_retired",
+      "required": "All4 original nodes plus all4 independent scalar minima; partial node force checks are provisional only.",
+      "postrun_force_audit": {
+        "scope": "Every original converged water-grid node, not only the completed prefix.",
+        "method": "Read archived raw atomic gradients and coordinates; derive analytic Cartesian B/A Jacobian independently of molecular_constraints._coordinate_jacobian, remove the original frozen O components, project onto the constraint tangent, and compare its maximum component with the unchanged4.5e-4 Eh/Bohr gate.",
+        "existing_method_evidence": "exports/continuous_development_20261105/cp2k-original-slsqp-complete-grid-reviewed/completed-prefix-independent-force-audit.json",
+        "no_new_electronic_evaluations_required": true,
+        "reusable_oracle": "tests/workbench/constraint_reference.py",
+        "oracle_verification": "exports/continuous_development_20261105/cp2k-independent-water-force-reference-reviewed/verification.json",
+        "future_isolated_benchmark_dependency": "Copy and fingerprint tests/workbench/constraint_reference.py with benchmark_open_quantum.py; never modify active stage sources."
+      },
+      "evidence": "exports/continuous_development_20261105/cp2k-slsqp-bohr-precision-complete-grid-reviewed/failure-review.json",
+      "postrun_resource_gate": {
+        "first_two_nodes_evaluations_must_be_less_than": 96,
+        "first_two_nodes_wall_seconds_must_not_exceed": 1461.483,
+        "wall_measurement": "Conservative span from point001/request.json write to point002/electronic_result.json write. Retain parsed CP2K timestamps too when available; use the larger reliable span. No wall-time/resource claim from evaluation counts alone.",
+        "prior_prepared_candidate_evaluations": 90,
+        "prior_prepared_wall_seconds": 1565.618,
+        "prior_resource_failure_retained": true
+      },
+      "latest_mathematical_diagnosis": "exports/continuous_development_20261105/cp2k-sella-kernel-review/complete-internal-worker-controls/rejection-and-family-retirement.json"
+    },
+    {
+      "case": "h2",
+      "status": "pending",
+      "required": "Original2-node grid and2 independent executable energies."
+    },
+    {
+      "case": "cube",
+      "status": "pending",
+      "required": "Original8-node cube; independent executable energy at every node, plus original tamper refusals."
+    },
+    {
+      "case": "torsion",
+      "status": "pending",
+      "required": "Original3-point peroxide crossing+/-180, fixed centers and exact B/A/D; independent executable energy at each point."
+    },
+    {
+      "case": "failures",
+      "status": "pending",
+      "required": "Real later iteration-limit and fixed-cell-bound failures preserve completed prefix/attempt without false adoption."
+    },
+    {
+      "case": "native",
+      "status": "pending_numeric_first",
+      "required": "Original actual Qt constraint/scan/history/archive/cancel/deadline/retry/identity chain. Keep main CP2K molecular constraint/scan producer closed until numeric gates pass."
+    }
+  ],
+  "current_result_reader_commit": "d26b161594914075c1487a5f4409869f75d497dd",
+  "current_kernel_commit_scope": "CP2K energy/force adapter and equality/projection mathematics; input/result preflights are hardened separately.",
+  "current_goal_turn_activity": {
+    "recorded_utc": "2026-11-07T11:53:45.572252+00:00",
+    "classification": "progress",
+    "summary": "Verified and promoted explicit O3 mirror/inversion with21catalog/84math cases,20retained actual molecule and2partial-scope diagnostics; actual API22molecular+42catalog and5negative controls. Preserved r/r pseudo labels while local volume reverses; partial E/Z may change but retained D conflicts refuse. Added encoded/actual3D declaration guard, source flags, typed slot parity and distinct provenance.41focused and611full maintained tests pass, including real open/partial frozen-QM virtual ports and2D/3D input handling. API committed; GUI not exposed and all scientific/domain gates open.",
+    "product_commit": "03aa287b03d5309599ba301218c8ce6cb975d1ad",
+    "evidence": "exports/continuous_development_20261105/M02-M11-coordinate-transforms/improper-geometry/API-REVIEW.json",
+    "all_domains_accepted": false
+  },
+  "completed_scientific_job_history": [
+    {
+      "session_id": 94835,
+      "work_item": "M02",
+      "kind": "original_product_SLSQP_complete_four_node_free_OH_grid_and_four_independent_scalar_references",
+      "evidence": "exports/continuous_development_20261105/cp2k-original-slsqp-complete-grid-reviewed",
+      "timeout_seconds": 9300,
+      "scan_worker_wall_seconds": 7200,
+      "threads": 2,
+      "parent_pid": 1974061,
+      "processes": [
+        {
+          "pid": 1974155,
+          "program": "/tmp/czy-molcpmpass-m09-validation-1sm80g_r/tests/workbench/benchmark_open_quantum.py"
+        },
+        {
+          "pid": 1974162,
+          "program": "/tmp/czy-molcpmpass-m09-validation-1sm80g_r/czy_workbench/electronic_worker.py"
+        }
+      ],
+      "tracked_sources_and_inputs": 17,
+      "status": "terminal_actual100_step_failure_at_third_node",
+      "returncode": 1,
+      "source_unchanged": true,
+      "processes_absent_verified": true,
+      "terminal_evidence": "exports/continuous_development_20261105/cp2k-original-slsqp-complete-grid-reviewed/terminal-observation.json"
+    },
+    {
+      "session_id": 32082,
+      "work_item": "M02",
+      "kind": "actual_failed_second_pose_full9_cartesian_force_and_SCF_precision_comparison",
+      "evidence": "exports/continuous_development_20261105/cp2k-hdlc-stalled-force-precision-reviewed",
+      "timeout_seconds": 1800,
+      "threads": 2,
+      "pids": {
+        "parent": 1912065,
+        "worker": 1912066
+      },
+      "tracked_sources_and_inputs": 22,
+      "status": "terminal_return0_diagnostic_only",
+      "returncode": 0,
+      "completed_evaluations": 80,
+      "source_unchanged": true,
+      "processes_absent_verified": true
+    },
+    {
+      "session_id": 89036,
+      "work_item": "M02",
+      "kind": "original_SLSQP_complete_four_grid_tighter_SCF_precision_sensitivity",
+      "evidence": "exports/continuous_development_20261105/cp2k-original-slsqp-tight-scf-complete-grid-reviewed",
+      "timeout_seconds": 17100,
+      "scan_worker_wall_seconds": 14400,
+      "threads": 2,
+      "parent_pid": 2185365,
+      "processes": [
+        {
+          "pid": 2185456,
+          "program": "/tmp/czy-molcpmpass-m09-validation-1sm80g_r/tests/workbench/benchmark_open_quantum.py"
+        },
+        {
+          "pid": 2185463,
+          "program": "/tmp/czy-molcpmpass-m09-validation-1sm80g_r/czy_workbench/electronic_worker.py"
+        }
+      ],
+      "tracked_sources_and_inputs": 17,
+      "status": "terminal_return1_native_iteration_limit_rejected",
+      "returncode": 1,
+      "completed_evaluations": 374,
+      "wall_seconds": 8837.0348422979,
+      "source_unchanged": true,
+      "processes_absent_verified": true,
+      "failure_review": "exports/continuous_development_20261105/cp2k-original-slsqp-tight-scf-complete-grid-reviewed/failure-review.json"
+    },
+    {
+      "session_id": 38453,
+      "work_item": "M02",
+      "kind": "original_full_four_grid_SLSQP_ASE_analytic_constraint_Jacobian",
+      "evidence": "exports/continuous_development_20261105/cp2k-analytic-jacobian-complete-grid-reviewed",
+      "timeout_seconds": 17100,
+      "scan_worker_wall_seconds": 14400,
+      "threads": 2,
+      "parent_pid": 2507811,
+      "processes": [
+        {
+          "pid": 2507928,
+          "program": "/tmp/czy-molcpmpass-analytic-jacobian-ygdpq9m3/tests/workbench/benchmark_open_quantum.py"
+        },
+        {
+          "pid": 2507941,
+          "program": "/tmp/czy-molcpmpass-analytic-jacobian-ygdpq9m3/czy_workbench/electronic_worker.py"
+        }
+      ],
+      "tracked_sources_and_inputs": 20,
+      "status": "terminal_return1_analytic_Jacobian_native_iteration_limit_rejected",
+      "returncode": 1,
+      "completed_evaluations": 399,
+      "wall_seconds": 6600.502571263816,
+      "source_unchanged": true,
+      "processes_absent_verified": true,
+      "failure_review": "exports/continuous_development_20261105/cp2k-analytic-jacobian-complete-grid-reviewed/failure-review.json"
+    },
+    {
+      "session_id": 13169,
+      "work_item": "M02",
+      "kind": "original_full_four_grid_ASE_BFGS_feasibility_retraction",
+      "evidence": "exports/continuous_development_20261105/cp2k-projected-bfgs-complete-grid-reviewed",
+      "timeout_seconds": 17100,
+      "scan_worker_wall_seconds": 14400,
+      "threads": 2,
+      "parent_pid": 2908823,
+      "processes": [
+        {
+          "pid": 2908926,
+          "program": "/tmp/czy-molcpmpass-projected-bfgs-xvm2sly_/tests/workbench/benchmark_open_quantum.py"
+        },
+        {
+          "pid": 2908939,
+          "program": "/tmp/czy-molcpmpass-projected-bfgs-xvm2sly_/czy_workbench/electronic_worker.py"
+        }
+      ],
+      "tracked_sources_and_inputs": 24,
+      "status": "intentionally_stopped_to_restore_preexisting_native_energy_change_gate",
+      "returncode": -15,
+      "completed_evaluations": 21,
+      "wall_seconds": 344.0207821938675,
+      "source_unchanged": true,
+      "processes_absent_verified": true,
+      "resource_statistics_complete": false,
+      "review": "exports/continuous_development_20261105/cp2k-projected-bfgs-complete-grid-reviewed/intentional-stop-review.json"
+    },
+    {
+      "session_id": 3007,
+      "work_item": "M02",
+      "kind": "original_full_four_grid_existing_closest_start_SLSQP_analytic_Jacobian",
+      "evidence": "exports/continuous_development_20261105/cp2k-feasible-analytic-complete-grid-reviewed",
+      "timeout_seconds": 17100,
+      "scan_worker_wall_seconds": 14400,
+      "threads": 2,
+      "parent_pid": 3067388,
+      "processes": [
+        {
+          "pid": 3067481,
+          "program": "/tmp/czy-molcpmpass-feasible-analytic-_rbnxzuz/tests/workbench/benchmark_open_quantum.py"
+        },
+        {
+          "pid": 3067488,
+          "program": "/tmp/czy-molcpmpass-feasible-analytic-_rbnxzuz/czy_workbench/electronic_worker.py"
+        }
+      ],
+      "tracked_sources_and_inputs": 20,
+      "status": "terminal_return1_feasible_analytic_native_iteration_limit_resource_rejected",
+      "returncode": 1,
+      "completed_evaluations": 404,
+      "wall_seconds": 6718.408669977216,
+      "source_unchanged": true,
+      "processes_absent_verified": true,
+      "failure_review": "exports/continuous_development_20261105/cp2k-feasible-analytic-complete-grid-reviewed/failure-review.json"
+    },
+    {
+      "session_id": 76751,
+      "work_item": "M02",
+      "kind": "original_full_four_grid_source_anchored_Bohr_SLSQP_stricter_native_precision",
+      "evidence": "exports/continuous_development_20261105/cp2k-slsqp-bohr-precision-complete-grid-reviewed",
+      "timeout_seconds": 17100,
+      "scan_worker_wall_seconds": 14400,
+      "threads": 2,
+      "parent_pid": 3463021,
+      "processes": [
+        {
+          "pid": 3463112,
+          "program": "/tmp/czy-molcpmpass-slsqp-bohr-precision-z7yr2axq/tests/workbench/benchmark_open_quantum.py"
+        },
+        {
+          "pid": 3463119,
+          "program": "/tmp/czy-molcpmpass-slsqp-bohr-precision-z7yr2axq/czy_workbench/electronic_worker.py"
+        }
+      ],
+      "tracked_sources_and_inputs": 20,
+      "status": "terminal_return1_bohr_stricter_precision_native100_and_resource_rejected",
+      "returncode": 1,
+      "completed_evaluations": 410,
+      "wall_seconds": 6633.607383382041,
+      "source_unchanged": true,
+      "processes_absent_verified": true,
+      "failure_review": "exports/continuous_development_20261105/cp2k-slsqp-bohr-precision-complete-grid-reviewed/failure-review.json"
+    },
+    {
+      "session_id": 87588,
+      "work_item": "M02",
+      "kind": "failed_pose_six_free_force_curvature",
+      "evidence": "exports/continuous_development_20261105/cp2k-stalled-free-curvature-reviewed",
+      "timeout_seconds": 2400,
+      "threads": 2,
+      "parent_pid": 3760181,
+      "processes": [
+        {
+          "pid": 3760301,
+          "program": "/home/rog/.local/opt/czy-molcpmpass/exports/continuous_development_20261105/cp2k-stalled-free-curvature-reviewed/worker.py"
+        }
+      ],
+      "tracked_sources_and_inputs": 18,
+      "status": "terminal_return0_actual56_call_diagnostic",
+      "returncode": 0,
+      "completed_evaluations": 56,
+      "wall_seconds": 1065.3285957060289,
+      "source_unchanged": true,
+      "processes_absent_verified": true,
+      "completion_review": "exports/continuous_development_20261105/cp2k-stalled-free-curvature-reviewed/completion-review.json"
+    }
+  ],
+  "scientific_observation_policy": {
+    "interval_minutes": 15,
+    "next_observation_not_before_utc": null,
+    "last_observed_utc": "2026-11-07T08:07:12.971833+00:00",
+    "session_id": null,
+    "reason": "用户明确要求停止每分钟核验；长计算常规约15分钟检查一次，明确完成/报错或需要处理的信号例外。等待期间不靠反复日志/进程/来源检查、重复测试或填充式修改占用时间。",
+    "routine_progress_messages": false,
+    "no_automation_created": true,
+    "waiting_work": "M02/M11: continue original Cartesian crop in existing MolecularWorkspace/StructureHistory/GeometryDialog owners from committed API03acea4 and cartesian-crop/REVIEW.json. Before GUI exposure preserve explicit reviewed new-cap QM marks, capture full pre/post-crop quantum drafts for exact undo/redo and portable custody, invalidate removed-system charge/spin and positional scan/NEB drafts, and keep old calculation sources immutable. Reuse archive restoration through a bounded common helper rather than a new controller or blanket schema change. Then add inclusive Cartesian bounds, typed per-cut/open-state controls, actual candidate/cap rendering and full lost-definition review, source/control-stamped readonly preview and explicitly approved signed Apply; reject late/stale source or settings. Validate real native undo/redo/reopen/changed-source/compact500atom flows and affected original geometry/reorder/canvas regressions with a clean source snapshot excluding the four preserved pending files. Keep quota refusal explicit and assess full-source provenance growth before native exposure. Whole M11/M02/scientific/independent/experimental/platform gates remain open; no new domains, framework, retired optimizer sweep or minute polling.",
+    "status": "no_active_job"
+  },
+  "scientific_diagnostic_observation": {
+    "observed_utc": "2026-11-06T19:06:01.786547+00:00",
+    "session_id": 28435,
+    "live_processes": [
+      {
+        "pid": 3854967,
+        "parent_pid": 644308,
+        "command": "python -B exports/continuous_development_20261105/cp2k-feasible-energy-curvature-reviewed/run.py "
+      },
+      {
+        "pid": 3855079,
+        "parent_pid": 3854967,
+        "command": "/home/rog/.local/opt/czy-molcpmpass/runtime/workbench-env/bin/python -B worker.py "
+      }
+    ],
+    "points": [],
+    "completed_independent_scalar_references": 0,
+    "source_count": 21,
+    "source_set_unchanged": true,
+    "available_host_memory_bytes": 15212593152,
+    "available_storage_bytes": 45586804736,
+    "full_grid_accepted": false,
+    "diagnostic": {
+      "kind": "feasible_energy_curvature",
+      "progress": {
+        "phase": "signed_feasible_trial",
+        "geometry_name": "mode_1_amplitude_0.01_sign_-1",
+        "actual_case_evaluations": 4
+      },
+      "case_actual_evaluations": {
+        "eps-1e-06": 4
+      },
+      "total_actual_evaluations": 4,
+      "declared_total_actual_evaluations": 20,
+      "no_optimization_or_adoption": true
+    }
+  },
+  "active_subitem": "M11",
+  "active_chain_plan": "exports/continuous_development_20261105/M02-M11-coordinate-transforms/IMPLEMENTATION-PLAN.json",
+  "last_modeling_validation": {
+    "commit": "a0610c5b70990e8e12402d26d38515d52f4c7a36",
+    "evidence": "exports/continuous_development_20261105/M02-M10-selected-clean/REVIEW.json",
+    "all_unit_tests": 534,
+    "native_checks": 21,
+    "original_canvas_checks": 73,
+    "all_parent_returncodes": 0
+  },
+  "M10_mechanical_geometry": {
+    "status": "declared_internal_reference_local_engineering_committed_remaining_science_open",
+    "evidence": "exports/continuous_development_20261105/M02-M10-mechanical-clean/generation3d-source-controls/public-prior-audit/integration/REVIEW.json",
+    "implementation_plan": "exports/continuous_development_20261105/M02-M10-mechanical-clean/IMPLEMENTATION-PLAN.json",
+    "numerical_commit": "b10aaa7aa6d72835ba3d99a4c2c9322df0f1237d",
+    "reader_and_owner_commit": "639ff991f44e4c10b813b9338e0aed7cb9748fd5",
+    "full_unit_tests": 593,
+    "interval_backend_and_reader_test_methods": 37,
+    "catalog_geometry_templates": 21,
+    "native_workflow_checks": 122,
+    "original_canvas_checks": 73,
+    "product_candidate_uncommitted": false,
+    "GUI_action_exposed": true,
+    "physical_potential": false,
+    "large_archive_bytes": 4324288,
+    "all_original_M10_obligations_retained": true,
+    "independent_science_and_model_accuracy_pending": true,
+    "next_action": "M02/M11: finish the finite source/metadata inventory and freeze the center/principal-frame/proper-matrix contract in the existing molecular_geometry/backend/GeometryDialog owners before editing product code. First analytic mass/isotope and frame/degeneracy/source-ID numerical controls, then same-source backend/constraint/center/provenance and native history/archive workflow. Mirror/inversion and crop/reorder remain explicitly required later in the same original M11 chain. Retain all M09 failures and remaining M10 scientific/platform/periodic duties; no unchanged computation or retired optimizer variants.",
+    "generation3d_recovery": {
+      "status": "versioned_direct3D_numeric_reader_owner_and_two500_atom_archive_controls_committed_compact_viewport_open",
+      "commit": "09eda845687eb05fbe985d0f3418bc8b527599ac",
+      "evidence": "exports/continuous_development_20261105/M02-M10-mechanical-clean/generation3d-source-controls/WORKFLOW-REVIEW.json",
+      "model_decision": "exports/continuous_development_20261105/M02-M10-mechanical-clean/generation3d-source-controls/MODEL-DECISION-REVIEW.json",
+      "affected_tests": 49,
+      "full_unit_tests": 581,
+      "existing_interval_route_controls": 5,
+      "accepted_whole_generation_workflow": false,
+      "existing_target_tension": "Actual isotope/chiral explicit C-C target1.5302513388angstrom lies above the native1.524angstrom prior. Original geometry cleanup remains truthfully partial_targets; do not pretend the source constraint is scientifically invalid or override completion flags.",
+      "next_action": "M02/M11: finish the finite source/metadata inventory and freeze the center/principal-frame/proper-matrix contract in the existing molecular_geometry/backend/GeometryDialog owners before editing product code. First analytic mass/isotope and frame/degeneracy/source-ID numerical controls, then same-source backend/constraint/center/provenance and native history/archive workflow. Mirror/inversion and crop/reorder remain explicitly required later in the same original M11 chain. Retain all M09 failures and remaining M10 scientific/platform/periodic duties; no unchanged computation or retired optimizer variants.",
+      "candidate_uncommitted": false,
+      "native_workflow_checks": 99,
+      "original_canvas_checks": 73,
+      "actual500_capacity_accepted": true,
+      "implementation_commit": "e40acf06dd7dc5febfa43f91c11c0a7454a86988",
+      "source_diagnostic": "exports/continuous_development_20261105/M02-M10-mechanical-clean/generation3d-source-controls/source-primary/manifest.json",
+      "mathematical_diagnostic": "exports/continuous_development_20261105/M02-M10-mechanical-clean/generation3d-source-controls/capacity500/centered-distance-diagnostic/result.json",
+      "last_error_visibility_commit": "6a4ff34c009de2477fb8f521e55971f33c888e0b",
+      "error_visibility_evidence": "exports/continuous_development_20261105/M02-M10-mechanical-clean/generation3d-source-controls/native-generation-error-visible/result.json",
+      "initialization_and_result_contract_commit": "0fc71d52d3f228e40320eaa87fe1bc335c90178a",
+      "actual500_capacity_scope": "Only the two prescribed500-atom construction/source/reader/archive workflows;14 checks. No general, visual, model-accuracy or independent scientific acceptance.",
+      "actual500_capacity_evidence": "exports/continuous_development_20261105/M02-M10-mechanical-clean/generation3d-source-controls/capacity500/native-owner-bounded-reader/result.json",
+      "actual500_visual_acceptance": false,
+      "latest_declared_reference_integration": {
+        "status": "versioned_declared_reference_local_engineering_pass_science_open",
+        "product_commit": "669c3ab6c28c38c23baa0b7a977fa0c48373abe5",
+        "evidence": "exports/continuous_development_20261105/M02-M10-mechanical-clean/generation3d-source-controls/constraint-aware-reference/integration/REVIEW.json",
+        "geometry_reference_policy": "rdkit-declared-internal-bounds-v1",
+        "legacy_absent_request_policy": "rdkit-topology-v1",
+        "legacy_complete_role_policy": "rdkit-native-complete-hbond-roles-v1",
+        "full_unit_tests": 593,
+        "high_precision_samples": 992,
+        "catalog_reader_profiles": 63,
+        "actual_generation_cases": 6,
+        "native_owner_checks": 122,
+        "native_fragment_checks": 26,
+        "actual500_checks": 14,
+        "original_canvas_checks": 73,
+        "scientific_acceptance": false,
+        "all_domains_accepted": false
+      }
+    },
+    "latest_declared_reference_integration": {
+      "status": "versioned_declared_reference_local_engineering_pass_science_open",
+      "product_commit": "669c3ab6c28c38c23baa0b7a977fa0c48373abe5",
+      "evidence": "exports/continuous_development_20261105/M02-M10-mechanical-clean/generation3d-source-controls/constraint-aware-reference/integration/REVIEW.json",
+      "geometry_reference_policy": "rdkit-declared-internal-bounds-v1",
+      "legacy_absent_request_policy": "rdkit-topology-v1",
+      "legacy_complete_role_policy": "rdkit-native-complete-hbond-roles-v1",
+      "full_unit_tests": 593,
+      "high_precision_samples": 992,
+      "catalog_reader_profiles": 63,
+      "actual_generation_cases": 6,
+      "native_owner_checks": 122,
+      "native_fragment_checks": 26,
+      "actual500_checks": 14,
+      "original_canvas_checks": 73,
+      "scientific_acceptance": false,
+      "all_domains_accepted": false
+    }
+  },
+  "last_regression_oracle_commit": "298f0fe237c664110c644eca406433003254b438",
+  "last_viewport_workflow": {
+    "commit": "fe3a274f065d1aa3d1fd7621bf67218003b15048",
+    "evidence": "exports/continuous_development_20261105/M02-M10-mechanical-clean/generation3d-source-controls/viewport/REVIEW.json",
+    "native_display_checks": 18,
+    "original_canvas_checks": 73,
+    "whole_domain_acceptance": false
+  },
+  "active_validation": null,
+  "last_completed_validation": {
+    "session_id": 92006,
+    "status": "terminal_return0_final_native26_after_exact621_units_and26_21_24_73_native_controls",
+    "evidence": "exports/continuous_development_20261105/M02-M11-coordinate-transforms/graph-order-crop/native-reorder/REVIEW.json"
+  },
+  "last_native_reference_audit": {
+    "status": "versioned_provider_and_hydrogen_state_transport_committed_local_engineering_pass",
+    "evidence": "exports/continuous_development_20261105/M02-M10-mechanical-clean/generation3d-source-controls/public-prior-audit/integration/REVIEW.json",
+    "geometry_reference_policy": "rdkit-native-complete-hbond-roles-v1",
+    "legacy_absent_request_policy": "rdkit-topology-v1",
+    "full_unit_tests": 585,
+    "public_construction_checks": 120,
+    "declared_catalog_reader_profiles": 42,
+    "scientific_acceptance": false,
+    "all_domains_accepted": false,
+    "product_commit": "76004ad2df92b31f67a15db5991e59569bb95a77",
+    "native_owner_checks": 106,
+    "native_fragment_checks": 26,
+    "actual500_checks": 14,
+    "original_canvas_checks": 73
+  },
+  "last_constraint_prior_audit": {
+    "recorded_utc": "2026-11-07T07:53:25.538278+00:00",
+    "status": "retained_A90_water_reference_incompatibility_proven_without_native_calls",
+    "evidence": "exports/continuous_development_20261105/M02-M10-mechanical-clean/generation3d-source-controls/public-prior-audit/integration/constraint-prior-audit.json",
+    "cases": 2,
+    "gap_angstrom": 0.1663719177937497,
+    "original_negative_gates_preserved": true,
+    "new_scientific_or_native_calls": 0,
+    "next_step": "Integrate the single frozen general B/A/D implication prototype from constraint-aware-reference/GENERAL-REVIEW.json, following integration_contract in the same M02-M10 IMPLEMENTATION-PLAN.json. Math/shape/boundary gate6methods/992high-precision samples,9positive+2negative numerical cases/10unchanged SLSQP calls, two retained500atom witnesses, and collision-floor readback passed. Add an explicitly versioned geometry_reference_policy; preserve absent/native and complete-role policy interpretation. Bind/reconstruct compiled and original-native references in the strict reader, preserve shape/fixed-center and NoImplicit/source metadata, retain original-native before/after discrepancy observations and an independently recomputed exact0.15angstrom final-coordinate separation gate. First API/math/tamper/legacy gates, then select new UI policy and verify actual owner/history/archive/capacity/canvas. No unchanged prototype rerun, optimizer/seed/initializer/parameter sweeps, new domain acceptance or retired M09 families.",
+    "isolated_prototype_evidence": "exports/continuous_development_20261105/M02-M10-mechanical-clean/generation3d-source-controls/constraint-aware-reference/REVIEW.json",
+    "isolated_prerequisite_passed": true,
+    "product_adoption": false,
+    "general_prerequisite_evidence": "exports/continuous_development_20261105/M02-M10-mechanical-clean/generation3d-source-controls/constraint-aware-reference/GENERAL-REVIEW.json"
+  },
+  "last_declared_reference_integration": {
+    "status": "versioned_declared_reference_local_engineering_pass_science_open",
+    "product_commit": "669c3ab6c28c38c23baa0b7a977fa0c48373abe5",
+    "evidence": "exports/continuous_development_20261105/M02-M10-mechanical-clean/generation3d-source-controls/constraint-aware-reference/integration/REVIEW.json",
+    "geometry_reference_policy": "rdkit-declared-internal-bounds-v1",
+    "legacy_absent_request_policy": "rdkit-topology-v1",
+    "legacy_complete_role_policy": "rdkit-native-complete-hbond-roles-v1",
+    "full_unit_tests": 593,
+    "high_precision_samples": 992,
+    "catalog_reader_profiles": 63,
+    "actual_generation_cases": 6,
+    "native_owner_checks": 122,
+    "native_fragment_checks": 26,
+    "actual500_checks": 14,
+    "original_canvas_checks": 73,
+    "scientific_acceptance": false,
+    "all_domains_accepted": false
+  },
+  "M11_coordinate_transforms": {
+    "status": "centers_axes_matrix_improper_reorder_native_crop_API_committed_crop_native_pending",
+    "implementation_plan": "exports/continuous_development_20261105/M02-M11-coordinate-transforms/IMPLEMENTATION-PLAN.json",
+    "product_implementation": true,
+    "all_domains_accepted": false,
+    "numerical_backend_commit": "7d25f46e1316128911fdbc3e9d1cfd8b3a4670e9",
+    "numerical_backend_evidence": "exports/continuous_development_20261105/M02-M11-coordinate-transforms/NUMERICAL-REVIEW.json",
+    "UI_integration_verified": true,
+    "UI_product_commit": "628e58e7eec80a1a30e76a85c5d5c3f168c9ad42",
+    "evidence": "exports/continuous_development_20261105/M02-M11-coordinate-transforms/REVIEW.json",
+    "latest_engineering_review": {
+      "status": "centers_principal_axes_matrix_local_engineering_committed_M11_remaining_open",
+      "numerical_commit": "7d25f46e1316128911fdbc3e9d1cfd8b3a4670e9",
+      "UI_commit": "628e58e7eec80a1a30e76a85c5d5c3f168c9ad42",
+      "evidence": "exports/continuous_development_20261105/M02-M11-coordinate-transforms/REVIEW.json",
+      "full_unit_tests": 602,
+      "additional_catalog_coverage_tests": 1,
+      "native_owner_checks": 21,
+      "actual_owner_geometry_requests": 9,
+      "original_canvas_checks": 73,
+      "compact_horizontal_overflow": false,
+      "HF_proper_transform_difference_hartree": 6.821210263296962e-13,
+      "whole_M11_accepted": false,
+      "scientific_acceptance": false,
+      "all_domains_accepted": false
+    },
+    "next_action": "M02/M11: continue original Cartesian crop in existing MolecularWorkspace/StructureHistory/GeometryDialog owners from committed API03acea4 and cartesian-crop/REVIEW.json. Before GUI exposure preserve explicit reviewed new-cap QM marks, capture full pre/post-crop quantum drafts for exact undo/redo and portable custody, invalidate removed-system charge/spin and positional scan/NEB drafts, and keep old calculation sources immutable. Reuse archive restoration through a bounded common helper rather than a new controller or blanket schema change. Then add inclusive Cartesian bounds, typed per-cut/open-state controls, actual candidate/cap rendering and full lost-definition review, source/control-stamped readonly preview and explicitly approved signed Apply; reject late/stale source or settings. Validate real native undo/redo/reopen/changed-source/compact500atom flows and affected original geometry/reorder/canvas regressions with a clean source snapshot excluding the four preserved pending files. Keep quota refusal explicit and assess full-source provenance growth before native exposure. Whole M11/M02/scientific/independent/experimental/platform gates remain open; no new domains, framework, retired optimizer sweep or minute polling.",
+    "improper_integration": {
+      "status": "mirror_inversion_numeric_API_committed_GUI_not_exposed",
+      "product_commit": "03aa287b03d5309599ba301218c8ce6cb975d1ad",
+      "evidence": "exports/continuous_development_20261105/M02-M11-coordinate-transforms/improper-geometry/API-REVIEW.json",
+      "full_unit_tests": 611,
+      "focused_methods": 41,
+      "mathematical_catalog_cases": 84,
+      "actual_API_molecular_cases": 22,
+      "actual_API_catalog_cases": 42,
+      "actual_API_negative_controls": 5,
+      "API_embedding_optimization_bounds_calls": 0,
+      "GUI_exposure": false,
+      "whole_M11_accepted": false,
+      "scientific_acceptance": false,
+      "all_domains_accepted": false
+    },
+    "improper_native_integration": {
+      "status": "mirror_inversion_native_local_engineering_committed_M11_crop_reorder_remaining",
+      "product_commit": "8b85d3cc72a234094bcc06d98f86598175c95d3b",
+      "API_product_commit": "03aa287b03d5309599ba301218c8ce6cb975d1ad",
+      "evidence": "exports/continuous_development_20261105/M02-M11-coordinate-transforms/improper-geometry/native-ui/REVIEW.json",
+      "exact_product_tree": "d4122330de676d4d900cc6f9f2fb9706a34ef018",
+      "exact_staged_native_checks": 24,
+      "actual_geometry_requests": 12,
+      "coordinate_regression_checks": 21,
+      "original_canvas_regression_checks": 73,
+      "additional_runtime_catalog_tests": 1,
+      "previous_numerical_API_unit_tests": 611,
+      "HF_improper_difference_hartree": 9.094947017729282e-13,
+      "HF_proper_difference_hartree": 6.821210263296962e-13,
+      "GUI_exposure": true,
+      "compact_horizontal_overflow": false,
+      "whole_M11_accepted": false,
+      "scientific_acceptance": false,
+      "all_domains_accepted": false
+    },
+    "reorder_API": {
+      "status": "actual_graph_reorder_API_committed_native_UI_and_electronic_mapping_pending",
+      "product_commit": "f6280bd9ea363d85d0018b9294495e7fe12293b6",
+      "evidence": "exports/continuous_development_20261105/M02-M11-coordinate-transforms/graph-order-crop/REORDER-API-REVIEW.json",
+      "prior_full_regression_tests": 617,
+      "prior_full_regression_wall_seconds": 149.453,
+      "full_regression_before_final_reorder_only_lossless_guard": true,
+      "final_affected_tests": 7,
+      "actual_catalog_geometries": 21,
+      "max_transport_nuclei": 500,
+      "actual_original_graphs": 6,
+      "native_reorder_verified": false,
+      "crop_implemented": false,
+      "whole_M11_accepted": false,
+      "scientific_acceptance": false,
+      "all_domains_accepted": false
+    },
+    "graph_order_crop_plan": "exports/continuous_development_20261105/M02-M11-coordinate-transforms/graph-order-crop/IMPLEMENTATION-PLAN.json",
+    "reorder_native": {
+      "status": "atom_reorder_native_and_quantum_draft_mapping_local_engineering_committed",
+      "product_commit": "401b08db1d7b67dd53c186351eea8deb3e7f05f1",
+      "API_product_commit": "f6280bd9ea363d85d0018b9294495e7fe12293b6",
+      "evidence": "exports/continuous_development_20261105/M02-M11-coordinate-transforms/graph-order-crop/native-reorder/REVIEW.json",
+      "product_tree": "a97f6c1cd0357219bb70e6916350761bfc0b6eb8",
+      "full_unit_tests": 621,
+      "full_unit_wall_seconds": 152.691,
+      "final_native_reorder_checks": 26,
+      "coordinate_regression_checks": 21,
+      "improper_regression_checks": 24,
+      "original_canvas_regression_checks": 73,
+      "final_difference_from_full_unit_source": "Order-table selected-row visibility refinement only; final26 checks include the complete500th-row rectangle. Computational/settings/history sources unchanged.",
+      "actual_reorder_geometry_requests": 7,
+      "HF_reorder_difference_hartree": 1.1368683772161603e-13,
+      "NEB_or_scan_computation_performed": false,
+      "native_reorder_verified": true,
+      "crop_implemented": false,
+      "whole_M11_accepted": false,
+      "scientific_acceptance": false,
+      "all_domains_accepted": false
+    },
+    "crop_API": {
+      "status": "cartesian_crop_API_committed_native_and_quantum_history_pending",
+      "product_commit": "03acea4efb7ee3fb16f3453e41b16dafd7e65a6d",
+      "evidence": "exports/continuous_development_20261105/M02-M11-coordinate-transforms/graph-order-crop/cartesian-crop/REVIEW.json",
+      "full_working_installation_unit_tests": 631,
+      "full_unit_wall_seconds": 147.636,
+      "final_affected_tests": 11,
+      "final_affected_wall_seconds": 2.853,
+      "source_scope_note": "631 tests ran in the maintained working installation, including the four pre-existing uncommitted files listed below. This is not described as an isolated exact-commit631 gate. The final11 affected crop/catalog tests use the final committed crop sources; the pre-existing four files are outside this crop change and remain unstaged.",
+      "exact_candidate_and_cap_positions_available": true,
+      "native_crop_exposed": false,
+      "native_crop_verified": false,
+      "quantum_history_implemented": false,
+      "whole_M11_accepted": false,
+      "scientific_acceptance": false,
+      "all_domains_accepted": false
+    }
+  }
+}

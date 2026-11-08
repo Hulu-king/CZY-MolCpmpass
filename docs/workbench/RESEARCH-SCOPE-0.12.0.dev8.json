@@ -1,0 +1,186 @@
+{
+  "version": "0.12.0.dev8",
+  "updated_utc": "2026-11-05T00:46:24.248726+00:00",
+  "objective": "围绕结构文档完善化学、生物、药物与材料计算；每个方法完成输入、运行、结果、数值与项目科学验收。",
+  "scope_policy": "开放扩展的有限工作目录，不把所有可能的科学功能视为可穷尽；本版不宣称完成全领域科研验证。",
+  "stages": [
+    {
+      "name": "分子建模与交互",
+      "current_scope": "新增坐标文件显式手动连接表、保存/重读与原文件保护的实际 TS 工作流。",
+      "required_exits": [
+        "显式连接/氢/电荷/核素/立体编辑",
+        "片段端口与个人库",
+        "选区变换、多文档与复杂环/配位几何"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review",
+      "current_remaining": "复杂配位/环/立体、多文档和更多连接格式。"
+    },
+    {
+      "name": "电子结构与模型选择",
+      "current_scope": "气相闭壳层稳定 RHF 的规范 MP2/CCSD/CCSD(T) 固定几何电子能，显式冻结占据轨道；独立两电子精确矩阵、MP2 显式求和、失败参考态/未收敛拒绝，双来源能差重读与完整导出。 NH3 aug-DZ→aug-TZ、cc-TZ→cc-QZ 的 1 kJ/mol 基组门槛失败并保留。aug-TZ→aug-QZ 的逐方法结果单独记录，不作为 CBS/实验/自由能或高阶优化认证。 新增长程分离CAM-B3LYP/WB97X的真实LibXC/RSH参数、非零梯度双步长差分和三体系最低激发误差。",
+      "required_exits": [
+        "SCF 稳定性、网格/基组/ECP 与相对论覆盖",
+        "色散、长程/多参考/强关联方法",
+        "数值误差与实验性质分开评价"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review",
+      "current_remaining": "H–Ar、最多30原子/30电子/150基函数；没有相关梯度/优化/密度/热化学/溶剂、开壳层/多参考/ECP/相对论。单参考诊断不是普适精度证书。218AO aug-QZ仅独立基准，不在原生入口范围。NH3 aug-DZ→aug-TZ、cc-TZ→cc-QZ 的 1 kJ/mol 基组门槛失败并保留。aug-TZ→aug-QZ 的逐方法结果单独记录，不作为 CBS/实验/自由能或高阶优化认证。 新长程方法未开放优化/Hessian/PCM；三体系探索性误差不当作方法普适精度。"
+    },
+    {
+      "name": "溶剂与自由能",
+      "current_scope": "静电 PCM 已实跑",
+      "required_exits": [
+        "非静电溶剂化项、标准态循环",
+        "显式溶剂构型/采样",
+        "pKa/氧化还原/反应自由能与误差"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review"
+    },
+    {
+      "name": "反应路径与动力学",
+      "current_scope": "保留dev6的局部鞍点/IRC；新增同几何MP2/CCSD/CCSD(T)三方法、多基组能差与独立aug-QZ参考，逐项报告模型和基组门槛。",
+      "required_exits": [
+        "TS 优化、端点极小值与 Hessian",
+        "多路径/分叉、步长/图像收敛",
+        "速率/变分/隧穿/自由能与机理实验"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review",
+      "current_remaining": "高阶相关重新优化/Hessian/IRC、其他机理/分叉、活化自由能/真实动力学与实验；低阶DFT原模型失败未被改写。"
+    },
+    {
+      "name": "激发态与光谱",
+      "current_scope": "真实气相单重TDA/完整TD直接响应（<=1200占据–虚变量）、本征残差与X/Y归一化；保留PCM/三重激发/较大空间的迭代路线。3个公开QUEST精确基态几何、6种方法×TDA/TD，最低单重激发对同基组TBE的误差分别报告。 真实气相TDA：归一化X的配对SVD，全部权重/累计权重、AO度量/CO/CV/X与选定配对系数；水/氨HF和甲醛PBE0的两对NTO，独立本征分解及PySCF API、实际CUBE归一化、双网格；原生15项查看/导出/拖入/源篡改拒绝。",
+      "required_exits": [
+        "状态跟踪、激发态优化/Hessian",
+        "NTO/电子空穴、振动耦合",
+        "非绝热/发光/周期光学模型"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review",
+      "current_remaining": "公开模型比较只有水/氨/甲醛三个体系的最低垂直单重态，不是实验吸收、全态对应/态跟踪或跨体系泛化。更多参考、激发态结构/Hessian、完整TD/溶剂NTO、非绝热/发光和光化学仍未完成。旧迭代不收敛和模型误差失败保留。"
+    },
+    {
+      "name": "振动、热化学与磁共振",
+      "current_scope": "完整气相 RRHO 与三个 NIST 分子熵/Cp 已核对；NMR/转子/非谐未完成",
+      "required_exits": [
+        "真实 IR/Raman 强度、非谐性",
+        "RRHO/低频转子、标准态与温压",
+        "NMR 屏蔽/耦合及参考约定"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review"
+    },
+    {
+      "name": "波函数与密度分析",
+      "current_scope": "实际密度/ESP/MO 网格积分与 signed surface；三公开二聚体显式分片 CP，TZ 模型误差通过。 新增TDA自然跃迁轨道与真实空穴/粒子signed CUBE、AO度量/配对验证、完整电子结果及全部CUBE源导出。",
+      "required_exits": [
+        "电荷/自旋/键级与组成",
+        "BSSE/分片/相互作用能",
+        "RDG/IGM/ALIE/Bader/Hirshfeld 适用性"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review",
+      "current_remaining": "RDG/IGM/ALIE/Hirshfeld/Bader、更广波函数格式和跨体系表面/密度收敛。 NTO不是激发态密度或电子转移量；完整TD/PCM NTO与更广分区分析仍未完成。"
+    },
+    {
+      "name": "经典 MD 与准备",
+      "current_scope": "原有输入保留修复；三种初速度水重复与成对 NVE 检查",
+      "required_exits": [
+        "参数/拓扑/约束与体系身份",
+        "蛋白/膜/糖/核酸/复合物平衡",
+        "长采样/独立重复/系综和步长收敛"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review"
+    },
+    {
+      "name": "增强采样和统计力学",
+      "current_scope": "三个独立 seed 各 100 万步的 PLUMED WT-METAD，以及原生重加权，对同一解析二维势的边缘自由能通过预设误差；来源/曲线/分块导出已实测。",
+      "required_exits": [
+        "CV 与偏置定义、可重加权性",
+        "FES 收敛/误差/重复",
+        "反应坐标和动力学适用性"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review",
+      "current_remaining": "生物/药物/材料真实体系的 CV、时间相关性、采样独立性、收敛、Jacobian/标准态与实验适用性。"
+    },
+    {
+      "name": "对接与药物计算",
+      "current_scope": "公开共晶重对接已核对",
+      "required_exits": [
+        "多体系/未知位点/受体柔性",
+        "质子化/水/辅因子/参数敏感性",
+        "排序/亲和力/ADME 等与实验终点区分"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review"
+    },
+    {
+      "name": "QM/MM 和多尺度",
+      "current_scope": "新增真实共价C–C边界link映射，QM边界、MM边界两方向及远端MM共4方向/双步长导数核对；原生固定体积仍运行，压力/FEP设置提交前拒绝。",
+      "required_exits": [
+        "区域/边界/连接原子/嵌入",
+        "区域大小与电荷/自旋/参数收敛",
+        "反应与生物材料体系独立方法审核"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review",
+      "current_remaining": "更广共价体系/边界方案、QM区域/嵌入/电荷自旋/参数与采样收敛、生物机理独立验证；合成8原子力检查不认证真实乙烷力场。"
+    },
+    {
+      "name": "周期结构与缺陷",
+      "current_scope": "晶胞/超胞/表面/空位/替位已实做",
+      "required_exits": [
+        "标准化/磁性/无序与周期连接",
+        "缺陷电荷/有限尺寸修正",
+        "表面吸附/界面/复杂材料建模"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review"
+    },
+    {
+      "name": "固体电子结构",
+      "current_scope": "有限 PBC 路线与网格研究",
+      "required_exits": [
+        "更多元素/自旋/SOC/金属占据",
+        "网格/k/基组/赝势/尺寸收敛",
+        "DOS/投影/能带与输运光学性质"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review"
+    },
+    {
+      "name": "材料力学与热物性",
+      "current_scope": "具名 EMT 力/应力/体积例通过",
+      "required_exits": [
+        "一般变胞/EOS/弹性张量",
+        "声子/虚频/热膨胀/热输运",
+        "势可迁移性、相图与有限温度稳定性"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review"
+    },
+    {
+      "name": "可重复工作区与平台",
+      "current_scope": "本机可撤销文档/任务与结果已加强",
+      "required_exits": [
+        "多文档资产与多 job 配对",
+        "Windows/WSL/SSH/Slurm/恢复与所有权",
+        "包安装/迁移/性能/大文件/取消矩阵"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review"
+    },
+    {
+      "name": "公共基准与独立科研验收",
+      "current_scope": "具名公共事实参考/原始结构/许可/版本/误差，数值正确性与模型精度分开；工程测试不充当研究验收。 新增QUEST#1水/氨/甲醛CC3几何与TBE、Git blob/SHA256/ODbL许可、6方法×TDA/TD最低垂直态误差，维持预设0.3eV逐体系/0.2eV MAE门槛。",
+      "required_exits": [
+        "公开数据许可、版本、原始证据、物理量分型",
+        "跨体系预先声明误差与统计",
+        "独立科学审核和真实实验验证"
+      ],
+      "scientific_acceptance": "pending_project_specific_and_independent_review",
+      "current_remaining": "更多独立数据、跨体系统计、领域专家独立审核、可核对的真实实验。"
+    }
+  ],
+  "original_workstreams": {
+    "count": 30,
+    "source": "docs/workbench/SCIENTIFIC-ROADMAP.json",
+    "status": "原有范围保留，不能由本次示例一并验收"
+  },
+  "ester_comparison_points": {
+    "count": 65,
+    "source": "docs/workbench/ESTER-GAPS-0.12.0.dev8.json",
+    "status": "逐项保留目标源码证据与尚缺内容，不当作产品全部功能数"
+  }
+}

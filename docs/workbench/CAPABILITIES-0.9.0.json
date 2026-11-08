@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "version": "0.9.0",
+  "date": "2026-10-30",
+  "source_root": "/home/rog/.local/opt/czy-molcpmpass",
+  "capabilities": [
+    {"name":"classical_md", "implementation":"CZY_MolCpmpass.py StageCommandBuilder", "status":"existing", "validation":"No new production MD validation in this release"},
+    {"name":"docking_to_md", "implementation":"czy_docking_pipeline_module.py", "status":"existing", "validation":"Prepared complex handoff; no new docking benchmark"},
+    {"name":"actual_docking_preparation_membrane", "implementation":"optional provider ui/molecular_workbench.py", "status":"existing_optional", "validation":"Code found; not re-executed in this release"},
+    {"name":"structure_editing", "implementation":"czy_workbench/ui.py StructurePage; chemistry.py", "status":"existing", "validation":"See desktop acceptance record"},
+    {"name":"cp2k_qmmm", "implementation":"czy_workbench/core.py and ui.py", "status":"existing_hardened", "validation":"Actual teaching water GUI runs; not general scientific certification"},
+    {"name":"gpu_backends", "implementation":"existing runtime backends", "status":"existing_unchanged", "validation":"Readiness probes; prior GPU teaching validation retained; no new GPU performance claim"},
+    {"name":"plumed", "implementation":"czy_workbench/ui.py InputPage", "status":"existing_hardened", "validation":"See real driver and synthetic HILLS acceptance; not convergence proof"},
+    {"name":"stoichiometry_units_properties", "implementation":"czy_workbench/research.py ResearchPage", "status":"new", "validation":"Analytic reference and invalid-input tests; no reaction feasibility prediction"},
+    {"name":"statistics_replicates_fes_comparison", "implementation":"czy_workbench/research.py AnalysisPage", "status":"new", "validation":"Synthetic numerical references; independence declared by user"},
+    {"name":"run_history_comparison_packages", "implementation":"czy_workbench/records.py", "status":"new", "validation":"Contract and desktop tests; no automatic resubmission"},
+    {"name":"native_html_odt_report", "implementation":"czy_workbench/research_ui.py export_report", "status":"new", "validation":"Export and ODT archive checks; records factual execution evidence"},
+    {"name":"advanced_academic_presentation_report", "implementation":"optional provider ui/result_report.py", "status":"existing_optional", "validation":"Existing service retained; not rewritten"}
+  ],
+  "future_or_unverified": ["complete independent migration of all optional AIDD features", "full legacy compound-command migration", "physical checkpoint compatibility and unattended recovery", "method-specific validation beyond current configured output checks", "production sampling convergence and domain scientific conclusions"]
+}

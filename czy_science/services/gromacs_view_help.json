@@ -1,0 +1,110 @@
+{
+  "zh_CN": [
+    {
+      "title": "手动建模",
+      "paragraphs": [
+        "点击“新建分子”，进入“二维绘图”。选择元素和键级后，右上角使用“绘制原子/键”：单击空白放原子并继续接链，点击已有原子后可接支链；从一个原子拖到另一个原子可连键或闭环。Esc 断开连续绘制，Ctrl+Z 撤销。",
+        "“连接原子”用于按键级连接或修改两个原子之间的键；“替换元素”和“删除”直接点击操作。“放置环”提供苯环、环己烷和环戊烷。画好后点击“生成三维”，再到“几何优化”优化结构。",
+        "三维视图也支持绘制：选择元素后点击已有原子可继续接入，点击末端氢可替换它；新增原子按化学价补氢。画图、保存分子档案或另存 SDF 不需要项目目录。计算前再选择项目目录，并填写电荷和自旋多重度。",
+        "“进阶模式”用于修改详细参数和计算输入。常用分子操作位于“分子建模”。"
+      ]
+    },
+    {
+      "title": "项目与输入文件",
+      "paragraphs": [
+        "窗口顶部的项目路径、复合物 PDB 和辅助配体文件供各页共用。项目配置可通过文件菜单保存或读取。辅助配体可使用 SDF 或 MOL2；未提供时，原版流程会尝试使用提取的 ligand_only.pdb 参数化。",
+        "计算前选择项目目录，输入、日志和结果会保存在该目录。打开结构文件不会自动运行计算。"
+      ]
+    },
+    {
+      "title": "Docking→MD",
+      "paragraphs": [
+        "扫描复合物 PDB 后，在候选表中确认一个配体。命令计划包含蛋白清洗、配体参数化、复合物组装、溶剂化、离子、EM、NVT、NPT 和生产模拟。点击运行才开始计算。",
+        "模拟参数用于当前 Docking→MD 流程。运行前会使用这些参数，并可能重写项目中的 EM、NVT、NPT 和 MD 配置。请先核对参数和命令计划；默认参数需要按体系确认。进阶页保留分步配置和 MDP 文本编辑。"
+      ]
+    },
+    {
+      "title": "MDP 与分组",
+      "paragraphs": [
+        "MDP 编辑器支持读取、修改和保存各阶段参数，也可按表单生成文件。生成前检查输出文件名、时间步长、步数、温压耦合及力场设置。",
+        "蛋白与配体、蛋白或肽的复合体系分析通常需要自定义 index.ndx，包含 Complex、Receptor 和 Partner 等分组。填写实际组名；外部 MMPBSA 使用组号。index 检查器展示组名、原子数和候选配体组，不修改轨迹或拓扑。"
+      ]
+    },
+    {
+      "title": "分析与扩展工具",
+      "paragraphs": [
+        "选择分析项后运行；能量项、拟合组、输出组和时间范围应与体系一致。图表横轴为 Time(ps/ns) 时，点击曲线可跳到对应轨迹时间。",
+        "能量项输入每行一项，以 0 结束。相互作用能分析只提取 EDR 中已有的项；组间能量需要在 MDP 中设置 energygrps。这些能量项本身不能等同于结合自由能。",
+        "MMPBSA 与残基贡献使用 gmx_MMPBSA；表面电势使用 PDB2PQR 和 APBS；相互作用图使用 PLIP 或 PyMOL。表面、骨架与快照可在 PyMOL 或 ChimeraX 进一步处理。高级分析区可生成模板、检查扩展状态并运行已配置工具。检测通过只表示工具可用性。"
+      ]
+    },
+    {
+      "title": "轨迹与导出",
+      "paragraphs": [
+        "主视角和对比视角分别选择结构与轨迹。同步播放和相机同步适合 apo/holo 等比较。可准备播放轨迹、调整表示方式、定位配体或口袋，并导出 PNG、GIF 或 MP4。",
+        "当前帧的邻近残基与氢键分析使用原版算法；近似氢键基于重原子启发式。双视角比较需要可对应的体系和时间。"
+      ]
+    },
+    {
+      "title": "语言与任务管理",
+      "paragraphs": [
+        "在“语言 / Language”选择简体中文或 English。此设置保存在本机，也会用于下次启动。切换只改变界面显示，文件路径、命令、MDP、分组值和结果内容保持原值。",
+        "计算由 CZY MolCpmpass 管理。切换语言不会重新开始或停止计算；进度、依赖缺失和错误保留在界面与执行日志中。"
+      ]
+    }
+  ],
+  "en": [
+    {
+      "title": "Manual molecular modeling",
+      "paragraphs": [
+        "Click New molecule to open 2D drawing. Choose the element and bond order, then use Draw atoms/bonds: click blank space to place atoms and extend a chain, click an existing atom to begin a branch, or drag between atoms to connect or close a ring. Esc ends the chain; Ctrl+Z undoes an edit.",
+        "Connect atoms applies the selected bond order to two atoms. Replace element and Erase operate by clicking. Place ring offers benzene, cyclohexane and cyclopentane. Use Generate 3D, then Geometry optimization when the drawing is ready.",
+        "In 3D, click an atom to attach a new atom, or a terminal H to replace it. New atoms receive hydrogens according to valence. Drawing and structure export do not require a project directory. Choose a project and enter charge and spin multiplicity before calculation.",
+        "Advanced Mode contains detailed settings and calculation input editing. Common molecular operations are under Molecular modeling."
+      ]
+    },
+    {
+      "title": "Projects and input files",
+      "paragraphs": [
+        "The project directory, complex PDB and auxiliary ligand file at the top are shared by all tabs. Save and load settings from the File menu. Provide SDF or MOL2 when available; otherwise the native workflow attempts parameterization from the extracted ligand_only.pdb.",
+        "Choose a project directory before calculation; inputs, logs and results are saved there. Opening a structure does not start a calculation."
+      ]
+    },
+    {
+      "title": "Docking to MD",
+      "paragraphs": [
+        "Scan the complex PDB and confirm one ligand in the candidate table. The command plan covers protein cleaning, ligand parameterization, complex assembly, solvation, ions, EM, NVT, NPT and production simulation. Calculation starts when you select Run.",
+        "The simulation parameters apply to the current Docking-to-MD workflow. Running uses these parameters and may rewrite the project’s EM, NVT, NPT and MD settings. Review parameters and the command plan first; check defaults for your system. Advanced tabs retain stepwise setup and the MDP text editor."
+      ]
+    },
+    {
+      "title": "MDP files and index groups",
+      "paragraphs": [
+        "Read, edit and save stage parameters in the MDP editor, or generate files from the form. Check filenames, time step, step count, temperature and pressure coupling, and force field settings before generation.",
+        "Analyses of protein complexes with ligands, proteins or peptides generally need a custom index.ndx with groups such as Complex, Receptor and Partner. Enter actual group names; external MMPBSA uses group numbers. The index inspector lists groups, atom counts and candidate ligand groups without changing the trajectory or topology."
+      ]
+    },
+    {
+      "title": "Analysis and extensions",
+      "paragraphs": [
+        "Select analysis tasks before running. Energy terms, fitting groups, output groups and time ranges must match the system. When a plot’s horizontal axis is Time (ps/ns), clicking the curve jumps to that trajectory time.",
+        "Enter one energy term per line and finish with 0. Interaction energy analysis extracts terms already present in the EDR. Group energies require energygrps in the MDP. These terms are not themselves binding free energies.",
+        "MMPBSA and residue contributions use gmx_MMPBSA; electrostatic surfaces use PDB2PQR and APBS; interaction diagrams use PLIP or PyMOL. Use PyMOL or ChimeraX for further surface, backbone and snapshot work. Advanced analysis provides templates, extension checks and execution of configured tools. Detection confirms availability only."
+      ]
+    },
+    {
+      "title": "Trajectories and export",
+      "paragraphs": [
+        "Select a structure and trajectory for each view. Synchronized playback and cameras support comparisons such as apo/holo systems. Prepare playback files, change representations, focus on the ligand or pocket, and export PNG, GIF or MP4.",
+        "Current-frame neighbor and hydrogen-bond analysis retains the native algorithms; approximate hydrogen bonds use a heavy-atom heuristic. Dual-view comparisons require corresponding systems and time points."
+      ]
+    },
+    {
+      "title": "Language and running tasks",
+      "paragraphs": [
+        "Choose Simplified Chinese or English in the Language menu. The preference is saved locally for the next launch. Switching changes presentation only; paths, commands, MDP text, group values and result content retain their original values.",
+        "Calculations run in CZY MolCpmpass. Language changes do not restart or stop calculations. Progress, missing dependencies and errors remain visible in the interface and execution log."
+      ]
+    }
+  ]
+}

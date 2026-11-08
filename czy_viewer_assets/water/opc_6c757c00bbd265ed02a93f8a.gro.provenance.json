@@ -1,0 +1,8 @@
+{
+  "model": "opc",
+  "forcefield": "/opt/czy-gromacs-view/runtime/gromacs/share/gromacs/top/amber14sb.ff",
+  "parameter_sha256": "6c757c00bbd28abaad5558011b8b2e84f9fdd9f1636e91f7872777029a5520c1",
+  "packing_source": "/opt/czy-gromacs-view/runtime/gromacs/share/gromacs/top/tip4p.gro",
+  "packing_sha256": "65ed02a93f8a66b6e6a81feb695e6a40cfda3cc272f63da40eb80d71aebe4183",
+  "pre_equilibrated_for_model": false
+}

@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "audited_utc": "2026-10-31T00:22:57.125261+00:00",
+  "version": "0.10.0",
+  "verdict": "original_plan_not_fully_completed",
+  "prior_final_claim_retracted": true,
+  "code_modified": false,
+  "backend_reexecuted": false,
+  "existing_test_results": {
+    "workbench": 75,
+    "shared_services": 24,
+    "scope": "Previously passed tests; counts do not certify complete original-plan coverage."
+  },
+  "gaps": [
+    {
+      "id": "AUDIT-01",
+      "requirement": "功能矩阵须含用户入口、依赖、输入输出和六种验证层级",
+      "status": "partial",
+      "finding": "当前能力清单以实现位置、证据和限制汇总，缺少逐功能完整字段及六级独立状态，不能用29个汇总条目替代原清单所有子要求。",
+      "evidence": [
+        "docs/workbench/CAPABILITIES-0.10.0.json",
+        "docs/workbench/PLAN-ACCEPTANCE-0.10.0.json"
+      ],
+      "affected": [
+        "BASELINE"
+      ]
+    },
+    {
+      "id": "AUDIT-02",
+      "requirement": "可配置且可检查版本的共享组件依赖机制",
+      "status": "partial",
+      "finding": "独立入口和可选组件路径已存在；czy_science 声明 INTERFACE_VERSION，但集成加载器只检查文件布局/可调用函数，没有实际版本协商与兼容范围拒绝。",
+      "evidence": [
+        "czy_workbench/integration.py:provider_root/load_module",
+        "czy_science/__init__.py:INTERFACE_VERSION"
+      ],
+      "affected": [
+        "P0-SHARED"
+      ]
+    },
+    {
+      "id": "AUDIT-03",
+      "requirement": "为配置与运行记录加入模式版本及必要迁移，验证旧项目读取",
+      "status": "partial",
+      "finding": "运行记录有schema 3及只读归一化；project_config.json仍直接保存dataclass字段并用ProjectConfig(**data)读取，未实现项目配置版本迁移。现有包导入/记录归一化测试不能代替旧版完整项目配置的兼容验收。",
+      "evidence": [
+        "czy_workbench/schema.py",
+        "CZY_MolCpmpass.py:ProjectConfig/save_project_config/load_project_config",
+        "czy_workbench/core.py:configuration"
+      ],
+      "affected": [
+        "P1-SCHEMA"
+      ]
+    },
+    {
+      "id": "AUDIT-04",
+      "requirement": "不同任务类型的预期产物、错误和质量校验完整覆盖",
+      "status": "partial",
+      "finding": "CP2K及配置了expected_outputs的工作台路径有校验；旧队列主要记录退出码和mdrun结束日志，尚未为各旧分析步骤逐一配置并执行必要产物/数值检查。执行描述中的逐步expected_outputs也不能视为已自动验收。",
+      "evidence": [
+        "CZY_MolCpmpass.py:SequentialCommandRunner.run_many",
+        "czy_workbench/core.py:finish_record",
+        "czy_workbench/execution.py:ExecutionSpec"
+      ],
+      "affected": [
+        "P0-FINITE",
+        "P1-EXECUTION"
+      ]
+    },
+    {
+      "id": "AUDIT-05",
+      "requirement": "PLUMED结果区分重建、诊断和科研结论已审核",
+      "status": "partial",
+      "finding": "已有重建工具、同网格一维差异诊断及未认证提示；scientific_review目前固定not_performed，没有已诊断/人工已审核的持久状态转换、审核人、依据与失效规则。此处是工程流程缺口，不能用“不自动认证”替代。",
+      "evidence": [
+        "czy_workbench/core.py:finish_record",
+        "czy_workbench/research_ui.py:AnalysisPage.surfaces",
+        "czy_workbench/records.py:report_html"
+      ],
+      "affected": [
+        "B-FES",
+        "P0-STATES"
+      ]
+    },
+    {
+      "id": "AUDIT-06",
+      "requirement": "统一资源互斥及全部相关执行入口的生命周期验收",
+      "status": "partial",
+      "finding": "主MD队列与新工作台有互斥/取消/超时保护；共享分子准备窗口主要检查自身process，未统一接入主执行器的资源互斥。不能将局部锁测试称为所有入口一致。",
+      "evidence": [
+        "czy_workbench/ui.py:RunController.start",
+        "CZY_MolCpmpass.py:SequentialCommandRunner",
+        "czy_science/ui/molecular_workbench.py:MolecularWorkbench.launch"
+      ],
+      "affected": [
+        "P1-PROCESS"
+      ]
+    },
+    {
+      "id": "AUDIT-07",
+      "requirement": "项目包与可移植依赖清单",
+      "status": "partial",
+      "finding": "数据包已含文件哈希、排除项、大文件选项和只读导入；软件/外部参考库仍是另行配置的提示，尚无完整的逐项目外部依赖解析清单与缺失依赖核验闭环。跨机器应用安装器不属于这里新增的要求。",
+      "evidence": [
+        "czy_workbench/records.py:portable_project/portable_package"
+      ],
+      "affected": [
+        "A-PACKAGES"
+      ]
+    }
+  ],
+  "contract_observation": {
+    "evidence_type": "synthetic_contract_observation_no_backend_execution",
+    "case": "step-local expected output missing",
+    "result_status": "process_succeeded",
+    "output_validation": {
+      "status": "not_configured",
+      "errors": [],
+      "scope": "Configured integrity, finite values and explicit failure/end-marker checks; not full method convergence or scientific validation"
+    },
+    "missing_file_exists": false,
+    "meaning": "Shows the per-step output check is not applied here; not a claim of real GROMACS execution."
+  },
+  "historical_claims": [
+    {
+      "original": "/home/rog/.local/opt/czy-molcpmpass/docs/workbench/PLAN-ACCEPTANCE-0.10.0.json",
+      "snapshot": "/home/rog/.local/opt/czy-molcpmpass/exports/original_plan_audit_20261031T002257Z/prior_claims/0_PLAN-ACCEPTANCE-0.10.0.json",
+      "sha256": "673629cfbcbeb976737e498e8f9cdf66180bbc568da944959554612853e4bfe2"
+    },
+    {
+      "original": "/home/rog/.local/opt/czy-molcpmpass/docs/workbench/CAPABILITIES-0.10.0.json",
+      "snapshot": "/home/rog/.local/opt/czy-molcpmpass/exports/original_plan_audit_20261031T002257Z/prior_claims/1_CAPABILITIES-0.10.0.json",
+      "sha256": "a96d557d6b7e751eb2834d128ec7ac4cf2617d54136ee75c6c111a97abd19ffa"
+    },
+    {
+      "original": "/home/rog/.local/opt/czy-molcpmpass/docs/workbench/RELEASE-0.10.0.md",
+      "snapshot": "/home/rog/.local/opt/czy-molcpmpass/exports/original_plan_audit_20261031T002257Z/prior_claims/2_RELEASE-0.10.0.md",
+      "sha256": "eca224a6703526449dba9a3d99df912f5492ba1bafcbfbe4dd845ced21092d0f"
+    },
+    {
+      "original": "/home/rog/.local/opt/czy-molcpmpass/docs/workbench/README.md",
+      "snapshot": "/home/rog/.local/opt/czy-molcpmpass/exports/original_plan_audit_20261031T002257Z/prior_claims/3_README.md",
+      "sha256": "d8d24c0bc415b9bbd02bf5c249fe8cdaf7aa83d9226a699289667fdcbe331029"
+    },
+    {
+      "original": "/home/rog/.local/opt/czy-molcpmpass/docs/workbench/README.en.md",
+      "snapshot": "/home/rog/.local/opt/czy-molcpmpass/exports/original_plan_audit_20261031T002257Z/prior_claims/4_README.en.md",
+      "sha256": "c0eac3153b90908e1254c54afd85cf519e8ddb828db502952be359dee81f05d0"
+    },
+    {
+      "original": "/home/rog/.local/opt/czy-molcpmpass/exports/completion_010/acceptance-summary.json",
+      "snapshot": "/home/rog/.local/opt/czy-molcpmpass/exports/original_plan_audit_20261031T002257Z/prior_claims/5_acceptance-summary.json",
+      "sha256": "cea8f8164cb2ff7bfc7f17adea83e0184bb414c8b015807246243fb85611fd01"
+    },
+    {
+      "original": "/home/rog/Documents/Codex/2026-10-30/referenced-chatgpt-conversation-this-is-an/outputs/CZY-MolCpmpass_0.10.0_逐项验收台账.json",
+      "snapshot": "/home/rog/.local/opt/czy-molcpmpass/exports/original_plan_audit_20261031T002257Z/prior_claims/6_CZY-MolCpmpass_0.10.0_逐项验收台账.json",
+      "sha256": "673629cfbcbeb976737e498e8f9cdf66180bbc568da944959554612853e4bfe2"
+    },
+    {
+      "original": "/home/rog/Documents/Codex/2026-10-30/referenced-chatgpt-conversation-this-is-an/outputs/CZY-MolCpmpass_0.10.0_逐项验收清单.csv",
+      "snapshot": "/home/rog/.local/opt/czy-molcpmpass/exports/original_plan_audit_20261031T002257Z/prior_claims/7_CZY-MolCpmpass_0.10.0_逐项验收清单.csv",
+      "sha256": "2ad92886ac4276b6cd092e132ac54bcc2766df9eec5754ba6a2c55317eb177c7"
+    },
+    {
+      "original": "/home/rog/Documents/Codex/2026-10-30/referenced-chatgpt-conversation-this-is-an/outputs/CZY-MolCpmpass_0.10.0_完整工程验收与使用说明.txt",
+      "snapshot": "/home/rog/.local/opt/czy-molcpmpass/exports/original_plan_audit_20261031T002257Z/prior_claims/8_CZY-MolCpmpass_0.10.0_完整工程验收与使用说明.txt",
+      "sha256": "e32a1cf7fc6216b23729bf4754d9554b7cdf877a01c69a80435e6adcf66c5123"
+    }
+  ],
+  "known_recovery_limit": "自动物理续跑限已核验纯GROMACS；QM/MM/PLUMED外部状态未支持。原计划没有要求任意方法自动恢复，故单独作为支持边界，不把它替代上面的工程缺口。",
+  "research_limit": "实际体系科研适用性、长期收敛和实验一致性需具体项目证据；这与尚未落实的工程要求分开。"
+}

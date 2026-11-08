@@ -1,0 +1,8 @@
+{
+  "name": "pymol-open-source",
+  "version": "3.0.0",
+  "build": "py311hbd307dc_8",
+  "license": "LicenseRef-PyMOL",
+  "url": "https://conda.anaconda.org/conda-forge/linux-64/pymol-open-source-3.0.0-py311hbd307dc_8.conda",
+  "sha256": "94428abc872d4333885fddbc56915c2b3223fd48430dc645e4467cb58d3ec6f5"
+}

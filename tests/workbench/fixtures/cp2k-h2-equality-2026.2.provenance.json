@@ -1,0 +1,5 @@
+{
+  "source": "exports/continuous_development_20261105/cp2k-adapter-h2-first/result.json",
+  "source_sha256": "537866d9d48d2a82d365f3f01f2a9e4c1d83cf7141999d8939729f6a130f0540",
+  "scope": "Exact actually executed H2 equality worker result; regression fixture, not method or whole-domain scientific acceptance"
+}

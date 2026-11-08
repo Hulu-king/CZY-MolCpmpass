@@ -1,0 +1,586 @@
+{
+  "kind": "molcpmpass_electronic_result",
+  "schema_version": 1,
+  "engine": "PySCF",
+  "pyscf_version": "2.14.0",
+  "method": "HF",
+  "basis": "sto-3g",
+  "charge": 0,
+  "multiplicity": 1,
+  "xc": null,
+  "basis_functions": 2,
+  "energy_unit": "hartree",
+  "energies": [
+    -1.1129965456691364,
+    -1.1161514489386466,
+    -1.1025105539246065
+  ],
+  "energy_before_hartree": -1.1161514489386466,
+  "energy_hartree": -1.1025105539246065,
+  "normal": true,
+  "scf_converged": true,
+  "scf_failed": false,
+  "optimized": false,
+  "stationary_geometry": false,
+  "gradient_hartree_per_bohr": [
+    [
+      0.10138102497226446,
+      0.0,
+      5.781371707004192e-18
+    ],
+    [
+      -0.10138102497226459,
+      0.0,
+      -5.7813717070042105e-18
+    ]
+  ],
+  "optimization": {
+    "solver": "SciPy SLSQP",
+    "scipy_version": "1.16.3",
+    "solver_success": true,
+    "solver_status": 0,
+    "solver_message": "Optimization terminated successfully",
+    "iterations": 3,
+    "constraint_observations": [
+      {
+        "kind": "B",
+        "atom_ids": [
+          "edf1d2e464e141e3b86e5dfed91c2175",
+          "d9d51491735e46c78225bce7a8c069ef"
+        ],
+        "target": 0.85,
+        "value": 0.8499999999999373,
+        "residual": -6.272760089132134e-14,
+        "unit": "angstrom",
+        "tolerance": 1e-05,
+        "satisfied": true
+      }
+    ],
+    "constraints_satisfied": true,
+    "converged": true,
+    "max_projected_gradient": 1.1102230246251565e-16,
+    "projected_gradient_tolerance": 0.0008503767560542778,
+    "gradient_unit": "hartree/angstrom",
+    "energy_value": -1.1025105539246065,
+    "energy_unit": "hartree",
+    "penalty_energy_used": false,
+    "energy_before": -1.1161514489386466,
+    "gradient_tolerance_hartree_per_bohr": 0.00045,
+    "projected_gradient_hartree_per_bohr": 5.875047236703068e-17
+  },
+  "atoms": [
+    {
+      "element": "H",
+      "isotope": 0,
+      "x": 0.42499999999996757,
+      "y": 0.0,
+      "z": -1.5106863155395308e-17
+    },
+    {
+      "element": "H",
+      "isotope": 0,
+      "x": -0.4249999999999696,
+      "y": 0.0,
+      "z": -6.357910884730471e-17
+    }
+  ],
+  "coordinate_unit": "angstrom",
+  "atom_ids": [
+    "edf1d2e464e141e3b86e5dfed91c2175",
+    "d9d51491735e46c78225bce7a8c069ef"
+  ],
+  "atom_identity_source": "request-stable-ids",
+  "masses_amu": [
+    1.008,
+    1.008
+  ],
+  "isotope_numbers": [
+    0,
+    0
+  ],
+  "dipole": {
+    "vector_debye": [
+      2.5397148541666114e-15,
+      0.0,
+      1.8797666047188624e-31
+    ],
+    "magnitude_debye": 2.5397148541666114e-15,
+    "origin_angstrom": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scope": "Electronic plus nuclear permanent molecular dipole at source coordinate origin; charged-species dipole is origin dependent. In PCM this is the polarized solute dipole, not a macroscopic solution dipole."
+  },
+  "frequencies": [],
+  "frequency_unit": "cm^-1",
+  "normal_modes": [],
+  "scf_cycles": [
+    {
+      "evaluation": 0,
+      "cycle": 1,
+      "energy_hartree": -1.1161514489386462
+    },
+    {
+      "evaluation": 0,
+      "cycle": 2,
+      "energy_hartree": -1.1161514489386462
+    },
+    {
+      "evaluation": 1,
+      "cycle": 1,
+      "energy_hartree": -1.1025105539245068
+    },
+    {
+      "evaluation": 1,
+      "cycle": 2,
+      "energy_hartree": -1.1025105539245064
+    },
+    {
+      "evaluation": 2,
+      "cycle": 1,
+      "energy_hartree": -1.1125411125526656
+    },
+    {
+      "evaluation": 2,
+      "cycle": 2,
+      "energy_hartree": -1.112541112552666
+    },
+    {
+      "evaluation": 3,
+      "cycle": 1,
+      "energy_hartree": -1.1025105539246065
+    },
+    {
+      "evaluation": 3,
+      "cycle": 2,
+      "energy_hartree": -1.1025105539246065
+    }
+  ],
+  "mulliken_charges_e": [
+    5.551115123125783e-16,
+    -4.440892098500626e-16
+  ],
+  "orbitals": [
+    {
+      "spin": "restricted",
+      "energy_unit": "hartree",
+      "energies": [
+        -0.5355942401982456,
+        0.5686644550410784
+      ],
+      "occupations": [
+        2.0,
+        0.0
+      ]
+    }
+  ],
+  "spin_square": 0.0,
+  "effective_multiplicity": 1.0,
+  "expected_spin_square": 0.0,
+  "calculation": {
+    "engine": "pyscf",
+    "task": "scan",
+    "charge": 0,
+    "multiplicity": 1,
+    "method": "HF",
+    "basis": "sto-3g",
+    "threads": 2,
+    "max_steps": 500,
+    "solvent": {
+      "model": "none",
+      "epsilon": 78.3553,
+      "optical_epsilon": 1.78
+    },
+    "stability": {
+      "mode": "none",
+      "tolerance": 1e-07,
+      "nroots": 3
+    },
+    "ts": {
+      "max_steps": 80,
+      "trust_bohr": 0.1,
+      "max_trust_bohr": 0.3,
+      "gradient_tolerance": 1e-05
+    },
+    "dft_grid_level": null,
+    "fields": {
+      "kinds": [],
+      "orbital_indices": [],
+      "spin": "alpha",
+      "grid": 32,
+      "margin_bohr": 5.0
+    },
+    "scan": {
+      "kind": "B",
+      "atom_indices": [
+        0,
+        1
+      ],
+      "start": 0.65,
+      "stop": 0.85,
+      "points": 3,
+      "path": "linear"
+    },
+    "internal_constraints": []
+  },
+  "engine_identity": {
+    "pyscf": "2.14.0",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "h5py": "3.16.0",
+    "electronic_backend_sha256": "94aece0498c9fe0260c4d563a5d7d6ffae00cce64d01bb98a303ae963bf4aaf2",
+    "bohr_angstrom": 0.52917721092,
+    "threads": 2,
+    "scf_energy_tolerance_hartree": 1e-09,
+    "scf_gradient_tolerance": 1e-06,
+    "scf_max_cycles": 100,
+    "memory_setting_mb": 1500,
+    "memory_setting_scope": "Library soft allocation setting; not an operating-system memory limit",
+    "reference_type": "RHF_Scanner",
+    "dft_grid_level": null
+  },
+  "solvent": {
+    "model": "none",
+    "epsilon": 78.3553,
+    "optical_epsilon": 1.78,
+    "surface_order": 29,
+    "electrostatic_polarization_hartree": 0.0,
+    "scope": "Continuum electrostatic polarization only; not a full solvation free energy or explicit solvent sampling."
+  },
+  "excited_states": null,
+  "fields": [],
+  "scf_stability": null,
+  "source_coordinates_sha256": "0f7a7fb2a2de33a72f8f7e7fd9bd0f332599b7d5a3b329c3e6cac19bcb023eed",
+  "frequency_scope": "Analytic Hessian, translation/rotation projected out; no IR/Raman intensities implemented",
+  "scientific_scope": "Relaxed coordinate grid on the chosen electronic surface; not a minimum-energy path, transition-state proof, IRC, global-minimum search or activation free energy.",
+  "scan": {
+    "definition": {
+      "axes": [
+        {
+          "kind": "B",
+          "atom_indices": [
+            0,
+            1
+          ],
+          "start": 0.65,
+          "stop": 0.85,
+          "points": 3,
+          "path": "linear",
+          "unit": "angstrom",
+          "atom_ids": [
+            "edf1d2e464e141e3b86e5dfed91c2175",
+            "d9d51491735e46c78225bce7a8c069ef"
+          ]
+        }
+      ],
+      "dimensions": 1,
+      "shape": [
+        3
+      ],
+      "traversal": "serpentine",
+      "warm_start": true,
+      "warm_start_scope": "geometry_only",
+      "interpretation": "Relaxed coordinate grid on the chosen electronic surface; not a minimum-energy path, transition-state proof, IRC, global-minimum search or activation free energy.",
+      "kind": "B",
+      "atom_indices": [
+        0,
+        1
+      ],
+      "unit": "angstrom",
+      "start": 0.65,
+      "stop": 0.85
+    },
+    "points": [
+      {
+        "point": 1,
+        "target": 0.65,
+        "grid_indices": [
+          0
+        ],
+        "axis_values": [
+          0.65
+        ],
+        "targets": [
+          0.65
+        ],
+        "directory": "point_001",
+        "converged": true,
+        "starting_geometry_point": null,
+        "relative_energy_kj_mol": 8.283197396692932,
+        "energy_hartree": -1.1129965456691364,
+        "atoms": [
+          {
+            "element": "H",
+            "isotope": 0,
+            "x": 0.32499999999989937,
+            "y": 0.0,
+            "z": 7.579242811460791e-19
+          },
+          {
+            "element": "H",
+            "isotope": 0,
+            "x": -0.32499999999989737,
+            "y": 0.0,
+            "z": 4.0251465439209894e-18
+          }
+        ],
+        "atom_ids": [
+          "edf1d2e464e141e3b86e5dfed91c2175",
+          "d9d51491735e46c78225bce7a8c069ef"
+        ],
+        "constraint_observations": [
+          {
+            "kind": "B",
+            "atom_ids": [
+              "edf1d2e464e141e3b86e5dfed91c2175",
+              "d9d51491735e46c78225bce7a8c069ef"
+            ],
+            "target": 0.65,
+            "value": 0.6499999999997967,
+            "residual": -2.0328183580886616e-13,
+            "unit": "angstrom",
+            "tolerance": 1e-05,
+            "satisfied": true
+          }
+        ],
+        "optimization": {
+          "solver": "SciPy SLSQP",
+          "scipy_version": "1.16.3",
+          "solver_success": true,
+          "solver_status": 0,
+          "solver_message": "Optimization terminated successfully",
+          "iterations": 3,
+          "constraint_observations": [
+            {
+              "kind": "B",
+              "atom_ids": [
+                "edf1d2e464e141e3b86e5dfed91c2175",
+                "d9d51491735e46c78225bce7a8c069ef"
+              ],
+              "target": 0.65,
+              "value": 0.6499999999997967,
+              "residual": -2.0328183580886616e-13,
+              "unit": "angstrom",
+              "tolerance": 1e-05,
+              "satisfied": true
+            }
+          ],
+          "constraints_satisfied": true,
+          "converged": true,
+          "max_projected_gradient": 2.220446049250313e-16,
+          "projected_gradient_tolerance": 0.0008503767560542778,
+          "gradient_unit": "hartree/angstrom",
+          "energy_value": -1.1129965456691364,
+          "energy_unit": "hartree",
+          "penalty_energy_used": false,
+          "energy_before": -1.1174721729350194,
+          "gradient_tolerance_hartree_per_bohr": 0.00045,
+          "projected_gradient_hartree_per_bohr": 1.1750094473406137e-16
+        },
+        "scf_converged": true
+      },
+      {
+        "point": 2,
+        "target": 0.75,
+        "grid_indices": [
+          1
+        ],
+        "axis_values": [
+          0.75
+        ],
+        "targets": [
+          0.75
+        ],
+        "directory": "point_002",
+        "converged": true,
+        "starting_geometry_point": 1,
+        "relative_energy_kj_mol": 0.0,
+        "energy_hartree": -1.1161514489386466,
+        "atoms": [
+          {
+            "element": "H",
+            "isotope": 0,
+            "x": 0.3749999999996732,
+            "y": 0.0,
+            "z": -1.9247928458507288e-20
+          },
+          {
+            "element": "H",
+            "isotope": 0,
+            "x": -0.37499999999967165,
+            "y": 0.0,
+            "z": -3.760821687952238e-17
+          }
+        ],
+        "atom_ids": [
+          "edf1d2e464e141e3b86e5dfed91c2175",
+          "d9d51491735e46c78225bce7a8c069ef"
+        ],
+        "constraint_observations": [
+          {
+            "kind": "B",
+            "atom_ids": [
+              "edf1d2e464e141e3b86e5dfed91c2175",
+              "d9d51491735e46c78225bce7a8c069ef"
+            ],
+            "target": 0.75,
+            "value": 0.7499999999993449,
+            "residual": -6.551426068313049e-13,
+            "unit": "angstrom",
+            "tolerance": 1e-05,
+            "satisfied": true
+          }
+        ],
+        "optimization": {
+          "solver": "SciPy SLSQP",
+          "scipy_version": "1.16.3",
+          "solver_success": true,
+          "solver_status": 0,
+          "solver_message": "Optimization terminated successfully",
+          "iterations": 2,
+          "constraint_observations": [
+            {
+              "kind": "B",
+              "atom_ids": [
+                "edf1d2e464e141e3b86e5dfed91c2175",
+                "d9d51491735e46c78225bce7a8c069ef"
+              ],
+              "target": 0.75,
+              "value": 0.7499999999993449,
+              "residual": -6.551426068313049e-13,
+              "unit": "angstrom",
+              "tolerance": 1e-05,
+              "satisfied": true
+            }
+          ],
+          "constraints_satisfied": true,
+          "converged": true,
+          "max_projected_gradient": 2.3592239273284576e-16,
+          "projected_gradient_tolerance": 0.0008503767560542778,
+          "gradient_unit": "hartree/angstrom",
+          "energy_value": -1.1161514489386466,
+          "energy_unit": "hartree",
+          "penalty_energy_used": false,
+          "energy_before": -1.1129965456691364,
+          "gradient_tolerance_hartree_per_bohr": 0.00045,
+          "projected_gradient_hartree_per_bohr": 1.248447537799402e-16
+        },
+        "scf_converged": true
+      },
+      {
+        "point": 3,
+        "target": 0.85,
+        "grid_indices": [
+          2
+        ],
+        "axis_values": [
+          0.85
+        ],
+        "targets": [
+          0.85
+        ],
+        "directory": "point_003",
+        "converged": true,
+        "starting_geometry_point": 2,
+        "relative_energy_kj_mol": 35.81416494154542,
+        "energy_hartree": -1.1025105539246065,
+        "atoms": [
+          {
+            "element": "H",
+            "isotope": 0,
+            "x": 0.42499999999996757,
+            "y": 0.0,
+            "z": -1.5106863155395308e-17
+          },
+          {
+            "element": "H",
+            "isotope": 0,
+            "x": -0.4249999999999696,
+            "y": 0.0,
+            "z": -6.357910884730471e-17
+          }
+        ],
+        "atom_ids": [
+          "edf1d2e464e141e3b86e5dfed91c2175",
+          "d9d51491735e46c78225bce7a8c069ef"
+        ],
+        "constraint_observations": [
+          {
+            "kind": "B",
+            "atom_ids": [
+              "edf1d2e464e141e3b86e5dfed91c2175",
+              "d9d51491735e46c78225bce7a8c069ef"
+            ],
+            "target": 0.85,
+            "value": 0.8499999999999373,
+            "residual": -6.272760089132134e-14,
+            "unit": "angstrom",
+            "tolerance": 1e-05,
+            "satisfied": true
+          }
+        ],
+        "optimization": {
+          "solver": "SciPy SLSQP",
+          "scipy_version": "1.16.3",
+          "solver_success": true,
+          "solver_status": 0,
+          "solver_message": "Optimization terminated successfully",
+          "iterations": 3,
+          "constraint_observations": [
+            {
+              "kind": "B",
+              "atom_ids": [
+                "edf1d2e464e141e3b86e5dfed91c2175",
+                "d9d51491735e46c78225bce7a8c069ef"
+              ],
+              "target": 0.85,
+              "value": 0.8499999999999373,
+              "residual": -6.272760089132134e-14,
+              "unit": "angstrom",
+              "tolerance": 1e-05,
+              "satisfied": true
+            }
+          ],
+          "constraints_satisfied": true,
+          "converged": true,
+          "max_projected_gradient": 1.1102230246251565e-16,
+          "projected_gradient_tolerance": 0.0008503767560542778,
+          "gradient_unit": "hartree/angstrom",
+          "energy_value": -1.1025105539246065,
+          "energy_unit": "hartree",
+          "penalty_energy_used": false,
+          "energy_before": -1.1161514489386466,
+          "gradient_tolerance_hartree_per_bohr": 0.00045,
+          "projected_gradient_hartree_per_bohr": 5.875047236703068e-17
+        },
+        "scf_converged": true
+      }
+    ],
+    "complete": true,
+    "atom_ids": [
+      "edf1d2e464e141e3b86e5dfed91c2175",
+      "d9d51491735e46c78225bce7a8c069ef"
+    ],
+    "source_atoms": [
+      {
+        "element": "H",
+        "x": 0.35326113360492617,
+        "y": 0.0,
+        "z": 0.0,
+        "atom_id": "edf1d2e464e141e3b86e5dfed91c2175",
+        "isotope": 0
+      },
+      {
+        "element": "H",
+        "x": -0.35326113360492617,
+        "y": 0.0,
+        "z": 0.0,
+        "atom_id": "d9d51491735e46c78225bce7a8c069ef",
+        "isotope": 0
+      }
+    ],
+    "frozen_indices_zero_based": [],
+    "fixed_constraints": []
+  }
+}

@@ -1,0 +1,4 @@
+# Additional wheels for the existing scientific runtime; do not replace its NumPy/RDKit pins.
+h5py==3.16.0 --hash=sha256:fb1720028d99040792bb2fb31facb8da44a6f29df7697e0b84f0d79aff2e9bd3
+pyscf==2.14.0 --hash=sha256:37b0bccc55450311a55318cd643e851353331ddeab4fc0c0065e83c905e41502
+scipy==1.16.3 --hash=sha256:0151a0749efeaaab78711c78422d413c583b8cdd2011a3c1d6c794938ee9fdb2

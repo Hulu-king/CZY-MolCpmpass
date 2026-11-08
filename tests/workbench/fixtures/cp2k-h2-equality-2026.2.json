@@ -1,0 +1,171 @@
+{
+  "kind": "molcpmpass_electronic_result",
+  "schema_version": 1,
+  "engine": "CP2K",
+  "cp2k_version": "CP2K version 2026.2",
+  "engine_identity": {
+    "version": "CP2K version 2026.2",
+    "library_path": "/home/rog/.local/opt/czy-molcpmpass/runtime/workbench-env/lib/libcp2k.so",
+    "library_sha256": "98127707e4d07b981319cf7b745ea0c2442f112511e07af0a928c30ffa07b23a",
+    "program_path": "/home/rog/.local/opt/czy-molcpmpass/runtime/workbench-env/bin/cp2k.psmp",
+    "program_sha256": "82775b2ba0212038df18c96ea262bacdfd9a90a59a1a929de727adcff8ec2498",
+    "api": "libcp2k C",
+    "bohr_angstrom": 0.52917720859,
+    "constants": "CP2K CODATA 2006",
+    "documentation": "https://www.cp2k.org/dev:libcp2k"
+  },
+  "normal": true,
+  "scf_converged": true,
+  "optimized": true,
+  "stationary_geometry": false,
+  "atoms": [
+    {
+      "element": "H",
+      "atom_id": "hA",
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    {
+      "element": "H",
+      "atom_id": "hB",
+      "x": 0.8499999999997724,
+      "y": 5.893007194031385e-12,
+      "z": 5.8911486799928525e-12
+    }
+  ],
+  "atom_ids": [
+    "hA",
+    "hB"
+  ],
+  "source_atoms": [
+    {
+      "element": "H",
+      "atom_id": "hA",
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    {
+      "element": "H",
+      "atom_id": "hB",
+      "x": 0.9,
+      "y": 0.0,
+      "z": 0.0
+    }
+  ],
+  "frozen_indices_zero_based": [
+    0
+  ],
+  "energy_hartree": -1.1507477068434517,
+  "energies": [
+    -1.1422659579867716,
+    -1.1507477068434517
+  ],
+  "gradient_hartree_per_bohr": [
+    [
+      -0.0807590186893789,
+      -4.296799850918722e-12,
+      -4.296770524500878e-12
+    ],
+    [
+      0.08070571484803168,
+      -3.174330149920338e-12,
+      -3.1739479143757688e-12
+    ]
+  ],
+  "energy_unit": "hartree",
+  "coordinate_unit": "angstrom",
+  "frequency_unit": "cm^-1",
+  "bohr_angstrom": 0.52917720859,
+  "frequencies": [],
+  "normal_modes": [],
+  "method": "PBE",
+  "basis": "DZVP-MOLOPT-SR-GTH",
+  "charge": 0,
+  "multiplicity": 1,
+  "calculation": {
+    "engine": "cp2k",
+    "task": "opt",
+    "method": "PBE",
+    "basis": "DZVP-MOLOPT-SR-GTH",
+    "charge": 0,
+    "multiplicity": 1,
+    "threads": 2,
+    "max_steps": 30,
+    "internal_constraints": [
+      {
+        "kind": "B",
+        "atom_indices": [
+          0,
+          1
+        ],
+        "target": 0.85
+      }
+    ]
+  },
+  "optimization": {
+    "solver": "SciPy SLSQP",
+    "scipy_version": "1.16.3",
+    "solver_success": true,
+    "solver_status": 0,
+    "solver_message": "Optimization terminated successfully",
+    "iterations": 2,
+    "constraint_observations": [
+      {
+        "kind": "B",
+        "atom_ids": [
+          "hA",
+          "hB"
+        ],
+        "target": 0.85,
+        "value": 0.8499999999997724,
+        "residual": -2.275957200481571e-13,
+        "unit": "angstrom",
+        "tolerance": 1e-05,
+        "satisfied": true
+      }
+    ],
+    "constraints_satisfied": true,
+    "converged": true,
+    "max_projected_gradient": 6.845224634276539e-12,
+    "projected_gradient_tolerance": 0.0008503767597985394,
+    "gradient_unit": "hartree/angstrom",
+    "energy_value": -1.1507477068434517,
+    "energy_unit": "hartree",
+    "penalty_energy_used": false,
+    "energy_before": -1.1422659579867716,
+    "gradient_tolerance_hartree_per_bohr": 0.00045,
+    "projected_gradient_hartree_per_bohr": 3.6223368641379625e-12
+  },
+  "projection": {
+    "engine": "cp2k",
+    "task": "sp",
+    "charge": 0,
+    "multiplicity": 1,
+    "method": "PBE",
+    "basis": "DZVP-MOLOPT-SR-GTH",
+    "atom_order": [
+      "H",
+      "H"
+    ],
+    "coordinate_unit": "angstrom",
+    "frozen_indices_zero_based": [],
+    "internal_constraints_zero_based": [],
+    "coordinate_translation_angstrom": [
+      6.45,
+      6.9,
+      6.9
+    ],
+    "cell_angstrom": [
+      13.8,
+      13.8,
+      13.8
+    ],
+    "run_type": "ENERGY_FORCE"
+  },
+  "evaluations": 2,
+  "input_coordinate_error_angstrom": 1.7763568394002505e-15,
+  "source_coordinates_sha256": "7b84196491bf56d9cdf3999c31955d57b6dc4d8a1a625eaeb3ca7ccd5590a9b6",
+  "scientific_scope": "Nonperiodic PBE/GPW with declared GTH potentials and fixed source cell. Analytic CP2K forces and shared SLSQP equality optimization; not native GEO_OPT collective constraints. No Hessian, orbital population or field data inferred. Basis/grid, model accuracy, minimum character and research applicability require separate assessment."
+}

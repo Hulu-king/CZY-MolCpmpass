@@ -1,0 +1,504 @@
+{
+  "schema_version": 1,
+  "version": "0.10.0",
+  "generated_utc": "2026-10-31T00:01:58.345792+00:00",
+  "scope": "已确认的桌面完善计划；工程验收与科研有效性分开",
+  "engineering_acceptance": "partial_original_plan_coverage",
+  "criteria": [
+    {
+      "id": "BASELINE",
+      "requirement": "盘点实际功能、依赖、真实执行与科研验证层级；保留可回退基线",
+      "status": "partially_implemented",
+      "implementation": [
+        "docs/workbench/CAPABILITIES-0.9.0.json",
+        "docs/workbench/CAPABILITIES-0.10.0.json",
+        "backups/20261030_010_completion/manifest.json"
+      ],
+      "evidence": [
+        "exports/completion_010/release-audit.json",
+        "docs/workbench/SHARED-MIGRATION.json"
+      ],
+      "scope": "已按工程与所列教学/数值验收标准完成；不自动认证科研适用性",
+      "prior_status": "engineering_accepted",
+      "open_original_requirements": [
+        "AUDIT-01"
+      ]
+    },
+    {
+      "id": "P0-FINITE",
+      "requirement": "阻止非有限、溢出、截断及缺失结果通过输出检查",
+      "status": "partially_implemented",
+      "implementation": [
+        "czy_workbench/core.py",
+        "czy_workbench/quality.py"
+      ],
+      "evidence": [
+        "exports/completion_010/unit-tests-final-75.log",
+        "exports/completion_010/native_release/result.json",
+        "exports/completion_010/methods_actual/result.json"
+      ],
+      "scope": "已按工程与所列教学/数值验收标准完成；不自动认证科研适用性",
+      "prior_status": "engineering_accepted",
+      "open_original_requirements": [
+        "AUDIT-04"
+      ]
+    },
+    {
+      "id": "P0-STATES",
+      "requirement": "分开记录进程、产物、方法数值验收及科研审核",
+      "status": "partially_implemented",
+      "implementation": [
+        "czy_workbench/core.py",
+        "czy_workbench/quality.py",
+        "czy_workbench/records.py"
+      ],
+      "evidence": [
+        "exports/completion_010/unit-tests-final-75.log",
+        "exports/completion_010/methods_actual/result.json"
+      ],
+      "scope": "已按工程与所列教学/数值验收标准完成；不自动认证科研适用性",
+      "prior_status": "engineering_accepted",
+      "open_original_requirements": [
+        "AUDIT-05"
+      ]
+    },
+    {
+      "id": "P0-INDEPENDENT",
+      "requirement": "摆脱固定 AIDD 版本依赖，独立启动并使用完整报告、准备和轨迹工具",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_science",
+        "czy_workbench/standalone.py",
+        "czy_workbench/integration.py",
+        "runtime/preparation-env"
+      ],
+      "evidence": [
+        "exports/completion_010/native_release/result.json",
+        "exports/completion_010/shared_actual/result.json",
+        "exports/completion_010/ui_final_retry6/result.json",
+        "exports/completion_010/independent-runtime.json"
+      ],
+      "scope": "已按工程与所列教学/数值验收标准完成；不自动认证科研适用性"
+    },
+    {
+      "id": "P0-SHARED",
+      "requirement": "共享服务明确归属并保留既有 AIDD 安装入口",
+      "status": "partially_implemented",
+      "implementation": [
+        "czy_science",
+        "docs/workbench/SHARED-MIGRATION.json"
+      ],
+      "evidence": [
+        "exports/completion_010/ui_final_retry6/result.json",
+        "exports/completion_010/provider_final/result.json"
+      ],
+      "scope": "本机共享实现为单份；AIDD 安装旧路径为兼容链接。AIDD 开发仓库及冻结远程控制器未修改。",
+      "prior_status": "engineering_accepted",
+      "open_original_requirements": [
+        "AUDIT-02"
+      ]
+    },
+    {
+      "id": "P0-PARAMETERS",
+      "requirement": "不默认放宽 grompp 警告或修正电荷，保留原文件、来源与差异",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/safety.py",
+        "CZY_MolCpmpass.py",
+        "czy_science/services/molecular_workbench.py"
+      ],
+      "evidence": [
+        "exports/completion_010/unit-tests-final-75.log",
+        "exports/completion_010/shared_actual/result.json",
+        "exports/completion_010/charge_formats/result.json"
+      ],
+      "scope": "已按工程与所列教学/数值验收标准完成；不自动认证科研适用性"
+    },
+    {
+      "id": "P0-CHARGE",
+      "requirement": "从明确化学结构读取形式电荷，拒绝 PDB 猜测与多记录歧义",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/chemistry.py",
+        "CZY_MolCpmpass.py"
+      ],
+      "evidence": [
+        "exports/completion_010/charge_formats/result.json",
+        "exports/completion_010/ui_final_retry6/result.json"
+      ],
+      "scope": "已按工程与所列教学/数值验收标准完成；不自动认证科研适用性"
+    },
+    {
+      "id": "P0-STEP-RETRY",
+      "requirement": "失败步骤重试前核对配置、输入、依赖和工具身份",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/safety.py"
+      ],
+      "evidence": [
+        "exports/completion_010/unit-tests-final-75.log"
+      ],
+      "scope": "步骤重试与物理续跑分开；缺少封存或参数变化的旧状态不能盲目继续。"
+    },
+    {
+      "id": "P0-CHECKPOINT",
+      "requirement": "真实物理检查点恢复及不重复执行保护",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/recovery.py",
+        "czy_workbench/schema.py",
+        "czy_workbench/research_ui.py"
+      ],
+      "evidence": [
+        "exports/completion_010/recovery_release/result.json",
+        "exports/completion_010/unit-tests-final-75.log"
+      ],
+      "scope": "已支持本地、运行前封存的纯 GROMACS mdrun：TPR、程序、链接库、检查点与环境核对；新目录 -noappend；耐久重复保护；进程丢失后只读核对。带 PLUMED 外部偏置、QM/MM 外部状态、多副本等不能自动续跑，明确拒绝不完整恢复。"
+    },
+    {
+      "id": "P1-EXECUTION",
+      "requirement": "统一程序、参数、工作目录、stdin、环境、日志、超时与产物契约",
+      "status": "partially_implemented",
+      "implementation": [
+        "czy_workbench/execution.py",
+        "czy_workbench/ui.py",
+        "CZY_MolCpmpass.py",
+        "czy_docking_pipeline_module.py"
+      ],
+      "evidence": [
+        "exports/completion_010/unit-tests-final-75.log",
+        "exports/completion_010/ui_final_retry6/result.json",
+        "exports/completion_010/native_release/result.json"
+      ],
+      "scope": "原生旧命令转换为明确 argv/stdin/env/顺序；未知 shell 语法拒绝执行。导出的 shell 脚本与 AIDD 既有托管控制器保留其原有职责。",
+      "prior_status": "engineering_accepted",
+      "open_original_requirements": [
+        "AUDIT-04"
+      ]
+    },
+    {
+      "id": "P1-PROCESS",
+      "requirement": "启动失败、退出、取消、超时、子进程清理、关闭和资源互斥",
+      "status": "partially_implemented",
+      "implementation": [
+        "czy_workbench/execution.py",
+        "czy_workbench/ui.py",
+        "czy_workbench/recovery.py",
+        "czy_science/ui/molecular_workbench.py"
+      ],
+      "evidence": [
+        "exports/completion_010/unit-tests-final-75.log",
+        "exports/completion_010/ui_final_retry6/result.json",
+        "exports/completion_010/native_release/result.json",
+        "exports/completion_010/recovery_release/result.json"
+      ],
+      "scope": "已按工程与所列教学/数值验收标准完成；不自动认证科研适用性",
+      "prior_status": "engineering_accepted",
+      "open_original_requirements": [
+        "AUDIT-06"
+      ]
+    },
+    {
+      "id": "P1-MODULES",
+      "requirement": "把新增领域模型、执行、解析、质量、记录、报告与共享界面分离",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench",
+        "czy_science"
+      ],
+      "evidence": [
+        "exports/completion_010/native_release/result.json",
+        "exports/completion_010/ui_final_retry6/result.json"
+      ],
+      "scope": "按原计划渐进拆分；保留旧主窗口及兼容入口，没有声称把整个历史主程序重写完成。"
+    },
+    {
+      "id": "P1-SCHEMA",
+      "requirement": "模式版本、旧记录只读迁移及未来版本拒绝",
+      "status": "partially_implemented",
+      "implementation": [
+        "czy_workbench/schema.py",
+        "czy_workbench/records.py"
+      ],
+      "evidence": [
+        "exports/completion_010/unit-tests-final-75.log",
+        "exports/completion_010/native_release/result.json"
+      ],
+      "scope": "运行 schema 3、执行 schema 2、检查点契约 2；原历史 JSON 不原地改写。",
+      "prior_status": "engineering_accepted",
+      "open_original_requirements": [
+        "AUDIT-03"
+      ]
+    },
+    {
+      "id": "A-HISTORY",
+      "requirement": "持久历史、筛选、失败原因和产物定位",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/records.py",
+        "czy_workbench/research_ui.py"
+      ],
+      "evidence": [
+        "exports/completion_010/native_release/result.json",
+        "exports/completion_010/ui_final_retry6/result.json"
+      ],
+      "scope": "已按工程与所列教学/数值验收标准完成；不自动认证科研适用性"
+    },
+    {
+      "id": "A-COMPARE",
+      "requirement": "输入、方法、工具身份、参数、结果及质量差异比较",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/records.py"
+      ],
+      "evidence": [
+        "exports/completion_010/unit-tests-final-75.log",
+        "exports/completion_010/native_release/result.json"
+      ],
+      "scope": "已按工程与所列教学/数值验收标准完成；不自动认证科研适用性"
+    },
+    {
+      "id": "A-RECONCILE",
+      "requirement": "重启后识别旧运行并观察进程，不盲目提交",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/recovery.py",
+        "czy_workbench/schema.py"
+      ],
+      "evidence": [
+        "exports/completion_010/unit-tests-final-75.log",
+        "exports/completion_010/recovery_release/result.json",
+        "exports/completion_010/ui_final_retry6/result.json"
+      ],
+      "scope": "已按工程与所列教学/数值验收标准完成；不自动认证科研适用性"
+    },
+    {
+      "id": "A-PACKAGES",
+      "requirement": "可移植运行包与项目包、大轨迹选择、依赖与排除清单",
+      "status": "partially_implemented",
+      "implementation": [
+        "czy_workbench/records.py",
+        "czy_workbench/research_ui.py"
+      ],
+      "evidence": [
+        "exports/completion_010/unit-tests-final-75.log",
+        "exports/completion_010/native_release/result.json"
+      ],
+      "scope": "超过 25 MiB 是否包含由用户选择；2 GiB/2000 文件保护；路径与哈希验证；导入只供查看，不执行包内程序。软件和许可数据另行配置。",
+      "prior_status": "engineering_accepted",
+      "open_original_requirements": [
+        "AUDIT-07"
+      ]
+    },
+    {
+      "id": "B-INTERVAL",
+      "requirement": "区间选择、多次独立运行比较和统计摘要",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/research.py",
+        "czy_workbench/research_ui.py"
+      ],
+      "evidence": [
+        "exports/completion_010/unit-tests-final-75.log",
+        "exports/reliability_090/desktop_completion_010/result.json"
+      ],
+      "scope": "已按工程与所列教学/数值验收标准完成；不自动认证科研适用性"
+    },
+    {
+      "id": "B-UNCERTAINTY",
+      "requirement": "分开帧间波动、运行均值误差和独立重复差异",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/research.py"
+      ],
+      "evidence": [
+        "exports/completion_010/unit-tests-final-75.log",
+        "exports/completion_010/methods_actual/result.json"
+      ],
+      "scope": "独立重复等权 SEM 与条件 95% Student t 区间；独立、可比及均值分布假设须满足。"
+    },
+    {
+      "id": "B-DIAGNOSTICS",
+      "requirement": "分块、相关性、多尺度与前后区间漂移诊断",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/research.py",
+        "czy_workbench/research_ui.py"
+      ],
+      "evidence": [
+        "exports/completion_010/unit-tests-final-75.log",
+        "exports/completion_010/methods_actual/result.json"
+      ],
+      "scope": "相关性/有效样本数为探索估计；不规则/恒定序列说明不能估计的原因，不自动判定科研收敛。"
+    },
+    {
+      "id": "B-FES",
+      "requirement": "区分自由能重建、差异诊断和科研审核",
+      "status": "partially_implemented",
+      "implementation": [
+        "czy_workbench/research.py",
+        "czy_workbench/ui.py"
+      ],
+      "evidence": [
+        "exports/completion_010/unit-tests-final-75.log",
+        "exports/reliability_090/desktop_completion_010/result.json"
+      ],
+      "scope": "已验证 PLUMED 教学 driver 与合成 HILLS；一维同网格自由能面比较，无自动插值或收敛认证。",
+      "prior_status": "engineering_accepted",
+      "open_original_requirements": [
+        "AUDIT-05"
+      ]
+    },
+    {
+      "id": "C-STOICH",
+      "requirement": "反应配平、元素/电荷守恒、物料衡算、限量试剂与理论量",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/research.py",
+        "czy_workbench/research_ui.py"
+      ],
+      "evidence": [
+        "exports/completion_010/unit-tests-final-75.log",
+        "exports/completion_010/ui_final_retry6/result.json"
+      ],
+      "scope": "守恒与完全转化理论量；不代表反应可发生、速率、实际平衡或实验产率。"
+    },
+    {
+      "id": "C-UNITS",
+      "requirement": "长度、时间、能量和温度量纲校验",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/research.py"
+      ],
+      "evidence": [
+        "exports/completion_010/unit-tests-final-75.log",
+        "exports/reliability_090/desktop_completion_010/result.json"
+      ],
+      "scope": "已按工程与所列教学/数值验收标准完成；不自动认证科研适用性"
+    },
+    {
+      "id": "C-PROPERTIES",
+      "requirement": "导入带来源、单位、温压和适用范围的物性记录",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/research.py"
+      ],
+      "evidence": [
+        "exports/completion_010/unit-tests-final-75.log"
+      ],
+      "scope": "无内置编造物性、无范围外推；教学格式文件的值明确为示例。"
+    },
+    {
+      "id": "D-REFERENCES",
+      "requirement": "CP2K 配套引用、来源副本与编辑差异检查",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/core.py",
+        "czy_workbench/ui.py"
+      ],
+      "evidence": [
+        "exports/completion_010/unit-tests-final-75.log",
+        "exports/completion_010/native_release/result.json"
+      ],
+      "scope": "已按工程与所列教学/数值验收标准完成；不自动认证科研适用性"
+    },
+    {
+      "id": "D-METHODS",
+      "requirement": "CP2K 任务类型与对应数值摘要/验收",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/quality.py",
+        "czy_workbench/records.py"
+      ],
+      "evidence": [
+        "exports/completion_010/native_release/result.json",
+        "exports/completion_010/methods_actual/result.json",
+        "exports/completion_010/release-audit.json"
+      ],
+      "scope": "单点 SCF、几何优化显式收敛与 MD 请求步数；其他类型显示未配置方法验收，不伪造完整向导。"
+    },
+    {
+      "id": "D-REAL",
+      "requirement": "普通教学计算真实执行与输入不变",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/core.py",
+        "czy_workbench/ui.py"
+      ],
+      "evidence": [
+        "exports/completion_010/native_release/result.json",
+        "exports/completion_010/methods_actual/result.json",
+        "exports/completion_010/shared_actual/result.json",
+        "exports/completion_010/recovery_release/result.json"
+      ],
+      "scope": "CP2K 水单点/优化/短 MD、QM/MM 两水、GROMACS 检查点、1CRN/乙醇准备与对接；不等于长期生产采样或药效验证。"
+    },
+    {
+      "id": "E-REUSE",
+      "requirement": "统一复用学术/演示报告与运行事实、质量证据",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_science/services/result_report.py",
+        "czy_workbench/records.py"
+      ],
+      "evidence": [
+        "exports/completion_010/shared_actual/result.json",
+        "exports/completion_010/ui_final_retry6/result.json",
+        "exports/completion_010/shared-tests-release.log"
+      ],
+      "scope": "已按工程与所列教学/数值验收标准完成；不自动认证科研适用性"
+    },
+    {
+      "id": "E-EDITABLE",
+      "requirement": "可编辑 ODT/HTML、科学图像、原始 CSV 与来源追溯",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/research_ui.py",
+        "czy_workbench/records.py"
+      ],
+      "evidence": [
+        "exports/completion_010/native_release/result.json",
+        "exports/completion_010/ui_final_retry6/result.json",
+        "exports/completion_010/unit-tests-final-75.log"
+      ],
+      "scope": "分析导出包含 summary.json、CSV、图像、HTML 和嵌入图像的 ODT。桌面本轮没有网站付费墙或强制水印。"
+    }
+  ],
+  "scientific_and_operational_limits": [
+    {
+      "id": "SCI-PRODUCTION",
+      "status": "requires_project_specific_evidence",
+      "description": "实际研究体系的力场/量子方法适用性、长时间平衡、采样收敛、独立重复与实验/公开基准符合度，仍须按具体项目验收。教学计算不能代替这些证据。",
+      "required_inputs": "研究问题与体系；原始输入/方法；已认可参考或实验数据及容差；采样长度、重复与资源安排。"
+    },
+    {
+      "id": "RECOVERY-EXTERNAL",
+      "status": "explicitly_unsupported_automatic_path",
+      "description": "带外部偏置、QM/MM 额外状态或多副本状态的自动物理恢复尚不提供。界面明确拒绝，而非从坐标文件假装无缝续跑。可按后端方法另行准备有完整状态的新运行。"
+    },
+    {
+      "id": "DEPLOYMENT",
+      "status": "outside_this_desktop_plan",
+      "description": "未实现网站、支付、GPT API、分子生成模型训练或新的 HPC 提交流程；本轮不修改远程研究任务与控制器。"
+    },
+    {
+      "id": "PORTABILITY",
+      "status": "scope_limit",
+      "description": "本机完整独立运行已验证；源码包不携带多 GB 科学运行库，也不是未经测试的跨机器安装器。其他系统须重新安装依赖并验收。"
+    }
+  ],
+  "automated_tests": {
+    "workbench": 75,
+    "shared_services": 24,
+    "passed": 99,
+    "evidence": [
+      "exports/completion_010/unit-tests-final-75.log",
+      "exports/completion_010/shared-tests-release.log"
+    ]
+  },
+  "final_audit": "exports/completion_010/release-audit.json",
+  "baseline": "backups/20261030_010_completion/manifest.json",
+  "prior_all_criteria_accepted_claim_retracted": true,
+  "original_plan_audit": "/home/rog/.local/opt/czy-molcpmpass/docs/workbench/ORIGINAL-PLAN-AUDIT-0.10.0.json",
+  "audit_note": "原始清单尚未全部完成。此前汇总项全部engineering_accepted过度概括，应以本次逐条复核为准。"
+}

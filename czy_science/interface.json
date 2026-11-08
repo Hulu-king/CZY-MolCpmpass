@@ -1,0 +1,1 @@
+{"schema_version":1,"interface_id":"czy.science.local","major":1,"minor":0,"release":"0.11.0","features":["molecular_preparation","trajectory","result_report"],"compatibility":"Public call signatures remain compatible with installed AIDD entry paths."}

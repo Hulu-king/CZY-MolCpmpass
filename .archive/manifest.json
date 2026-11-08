@@ -1,0 +1,4207 @@
+{
+  "active_databases_and_training_checkpoints_not_copied": true,
+  "content_sha256": "77463dd08f09c6137f08c0d652e77f0da301d3e7292b796d5ec403b9086438cb",
+  "development_snapshot_not_release": true,
+  "file_count": 528,
+  "files": [
+    {
+      "git_blob_sha1": "ce91fa33e9404997dca479194606f359282ada05",
+      "mode": "100755",
+      "path": "CZY_Gromacs_View_Extensions_v1.py",
+      "sha256": "322029c77d97719369c5117e024d5c0f499921042b765ad2c5f61a15a7c2a42a",
+      "size": 8562
+    },
+    {
+      "git_blob_sha1": "05e02a80133e7df477cb7c6c4b4f2ea351e80ea2",
+      "mode": "100755",
+      "path": "CZY_Gromacs_View_Extensions_v1_1.py",
+      "sha256": "1d5c930bb59217358e3d87be453a43ff1ddff4f84640787a8854ad77dabf5003",
+      "size": 9889
+    },
+    {
+      "git_blob_sha1": "c3ffc0b3ab4e366c486ca0af7165293eedd60760",
+      "mode": "100755",
+      "path": "CZY_Gromacs_View_Extensions_v1_2.py",
+      "sha256": "349c5e411228f7ed898a80905eb94b9665a02b3974d290dc26b623479c48d6cd",
+      "size": 19539
+    },
+    {
+      "git_blob_sha1": "5af3ce6d71c5fbff9ff63a15d1c115018c1abb9e",
+      "mode": "120000",
+      "path": "CZY_Gromacs_View_Main_v6_17_i18n_patch10.py",
+      "sha256": "70d801967dd86fab52d3804f77d298b72d6f8aef612648a07d65ee80b399e1f1",
+      "size": 17
+    },
+    {
+      "git_blob_sha1": "f4d521df399beb5af2b2ba33a4ba1eac9c372026",
+      "mode": "100755",
+      "path": "CZY_MolCpmpass.py",
+      "sha256": "1d2efff1a7eda39c1ed5c65d88680ea112d5377448759cabb4e57c42eaa9bb1d",
+      "size": 571107
+    },
+    {
+      "git_blob_sha1": "e9dc16d021141af83a1741918e792f846547838b",
+      "mode": "100755",
+      "path": "README.txt",
+      "sha256": "06f22aa713febff1167c6148d7c1a6d03b8dad3635ff1f10af908d9ae58a6b1d",
+      "size": 405
+    },
+    {
+      "git_blob_sha1": "58c9405c8519e656336435d421cbd9a7cbe11a83",
+      "mode": "100644",
+      "path": "czy_analysis_support.py",
+      "sha256": "f38dc7c9cfa51ce5120645dfb8f0a706709c3174110fe9449fe6b967e3a6581e",
+      "size": 39353
+    },
+    {
+      "git_blob_sha1": "6739d7d83b57eb8c405d28591f6de9840b0eec16",
+      "mode": "100755",
+      "path": "czy_docking_pipeline_module.py",
+      "sha256": "4e9c18e725c2ad97ba3df68598f32a322722a453aa8272d6e709300b4419cfc7",
+      "size": 36700
+    },
+    {
+      "git_blob_sha1": "089d47fb16ebc0a9bdcd53c751d44a269b8cd7c2",
+      "mode": "100644",
+      "path": "czy_endpoint_analysis.py",
+      "sha256": "35cbedc6850cbc1d53a824fc50f4e837fb5e439230ad1d379f771f9f468cedc8",
+      "size": 15144
+    },
+    {
+      "git_blob_sha1": "c7caed7f5aa318d9aa979775cda84b381782cb3b",
+      "mode": "100644",
+      "path": "czy_endpoint_decomposition.py",
+      "sha256": "262d53df56e8bd84b8bae8a0d8645acb5e5b9be11e61726e699c7ce0120b131f",
+      "size": 24958
+    },
+    {
+      "git_blob_sha1": "02d81def69c96e3a8ba5c290af74732a9fdc1ac6",
+      "mode": "100644",
+      "path": "czy_endpoint_runner.py",
+      "sha256": "9712630723a3576df90b436e7c60a802df63bc25a5fc5bd250d59e041cfe28da",
+      "size": 12288
+    },
+    {
+      "git_blob_sha1": "cae90dd04b79702ba6fe6fa0901d6bb81eb27a26",
+      "mode": "100755",
+      "path": "czy_gromacs_extensions/check_czy_gromacs_env.sh",
+      "sha256": "2331b4ccfe2381482bcc5d5aaa25ead3e32e7870e69873bf57f1f86ce8fd7717",
+      "size": 3045
+    },
+    {
+      "git_blob_sha1": "6cb81e35b79ef7c518bf16ea0686242292c15b92",
+      "mode": "100755",
+      "path": "czy_gromacs_extensions/gmx_mmpbsa_env.yml",
+      "sha256": "36dbbf25df00b626cd3b694878fc03c0138bc59d008c098a17c3f34ce4772166",
+      "size": 261
+    },
+    {
+      "git_blob_sha1": "2deb9b02df015552cbc858fb4c83351c9e6e7fc6",
+      "mode": "100755",
+      "path": "czy_gromacs_extensions/install_python_tools.safe.sh",
+      "sha256": "4c6bb9b12c8b0bd02436d20cede895f479f0a915e319ee0e804c1f9d36a91113",
+      "size": 5814
+    },
+    {
+      "git_blob_sha1": "1c3601708ad8901bb71df4507d66acdfbe6e6659",
+      "mode": "100755",
+      "path": "czy_gromacs_extensions/install_python_tools.sh",
+      "sha256": "b3f826dc7c62898450238adcfe9e518bd851cf2d2fdf63d299c35973245015ef",
+      "size": 6503
+    },
+    {
+      "git_blob_sha1": "8ba951cd6b45385ec373eaf308687dc02539c209",
+      "mode": "100755",
+      "path": "czy_gromacs_extensions/manifest.json",
+      "sha256": "46122f3c6834a0719ea2453d760bb763ab79b366455fb4193abd7b7e2d60f9f9",
+      "size": 387
+    },
+    {
+      "git_blob_sha1": "ce8a2a83928a193e24071f4fe6d8cceff81993a0",
+      "mode": "100755",
+      "path": "czy_gromacs_extensions/requirements-python-tools.txt",
+      "sha256": "b9836fc5511b85f4894195e7db7917a5feefd1283241db4f38025b552b4e42e1",
+      "size": 31
+    },
+    {
+      "git_blob_sha1": "ce8a2a83928a193e24071f4fe6d8cceff81993a0",
+      "mode": "100755",
+      "path": "czy_gromacs_extensions/requirements.txt",
+      "sha256": "b9836fc5511b85f4894195e7db7917a5feefd1283241db4f38025b552b4e42e1",
+      "size": 31
+    },
+    {
+      "git_blob_sha1": "0a3fb8c7389362be2a1361a67bb08aadc660f171",
+      "mode": "100755",
+      "path": "czy_gromacs_extensions/scripts/activate_czy_extensions.sh",
+      "sha256": "3e7e5466af1aedd4f143dfa6acb7f8e1afd02785dde193dc970800f75af9bfb4",
+      "size": 285
+    },
+    {
+      "git_blob_sha1": "0e59d2cffa22328651b19c4fc30b46ff2ae8176b",
+      "mode": "100755",
+      "path": "czy_gromacs_extensions/scripts/install_apbs_from_archive.sh",
+      "sha256": "dc88d02b69f9a89870f4ee01025958d3074985dd4c8fc9961dfdc860190047a7",
+      "size": 428
+    },
+    {
+      "git_blob_sha1": "b4d4c40cff30e033ca7083eebea1cc1b020d5174",
+      "mode": "100755",
+      "path": "czy_gromacs_extensions/scripts/install_gmx_mmpbsa_conda.sh",
+      "sha256": "f1c3e22f0d2cb4fbf4a22be3fe1b6f3ddb3ac8ca44a866b5bde6eb51277caa77",
+      "size": 742
+    },
+    {
+      "git_blob_sha1": "fa5a52adc70ce30079a1ecfc5e57ad493c1797b3",
+      "mode": "100755",
+      "path": "czy_gromacs_extensions/scripts/install_python_tools.sh",
+      "sha256": "04f82d67bf6a7f6aa8faa467f3578769e5ec4bce8a532dcf93861855397e0bc9",
+      "size": 408
+    },
+    {
+      "git_blob_sha1": "91bba38abe6496051d1f6e608984466d9fb7bec5",
+      "mode": "100755",
+      "path": "czy_gromacs_extensions/templates/README_installation.txt",
+      "sha256": "547097e37e479ab05607453f52a522dabe40bc5c3ecb495a1bc04fa57fe5eeb8",
+      "size": 387
+    },
+    {
+      "git_blob_sha1": "344f4ae6f35e711f45e235959bad174624a56d05",
+      "mode": "100644",
+      "path": "czy_science/__init__.py",
+      "sha256": "6482db376708eccb39d65013ba4d17c5bcaba5abf014c6b15957c620f6cb9c67",
+      "size": 90
+    },
+    {
+      "git_blob_sha1": "e90257a88ed9eebd2d7fa60d4bc88fce390efb1b",
+      "mode": "100644",
+      "path": "czy_science/interface.json",
+      "sha256": "31f7bc3810b5a60fc75951ec8f4d244a59087d69ceab57964e1fe563cb163666",
+      "size": 253
+    },
+    {
+      "git_blob_sha1": "9f46f05ee0a28b6727af3388b01cdeb58b7fd927",
+      "mode": "100644",
+      "path": "czy_science/interfaces.py",
+      "sha256": "26d3384f2644bfda61d3cc9863366b3864130e1cbd27d26dab126e174d2f6acc",
+      "size": 1872
+    },
+    {
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "path": "czy_science/services/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "git_blob_sha1": "cb729cbfe7c18e5695d645959471363030f4ef6a",
+      "mode": "100755",
+      "path": "czy_science/services/amber_gromacs_pairs.py",
+      "sha256": "a5392b582a3483dd8fa688137cdbe9388974cc1a616826b124a04aefb3c0cde6",
+      "size": 6049
+    },
+    {
+      "git_blob_sha1": "f22be8e606634cf802e8473fb375148690e2058e",
+      "mode": "100755",
+      "path": "czy_science/services/gromacs_view_en.json",
+      "sha256": "81389f50f2c56b890bd4ffc679bc85edb756df24be20398973a63fead4f591d2",
+      "size": 2643
+    },
+    {
+      "git_blob_sha1": "3276906a9f86d89d1abe679b1710d283c0652ff1",
+      "mode": "100755",
+      "path": "czy_science/services/gromacs_view_help.json",
+      "sha256": "c2932edde5122eda8f66d16583c4a17d1187189f5cad26e7c263000b31968413",
+      "size": 9235
+    },
+    {
+      "git_blob_sha1": "4e362f9e74f105df5491f8b03c640abde5da9f6e",
+      "mode": "100755",
+      "path": "czy_science/services/gromacs_view_presentation.py",
+      "sha256": "6abbc19a96641b2e8e3c53597af87ac97a109a65cac22f2187515620d8073ff7",
+      "size": 15846
+    },
+    {
+      "git_blob_sha1": "67ae9bc8156497f541fe7727cc6f792b7d8be4be",
+      "mode": "100755",
+      "path": "czy_science/services/gromacs_view_trajectory.py",
+      "sha256": "f8432b6cece9b89436cb133d5576a81361caf69c9e416ea1c763d9588cc4f11b",
+      "size": 15470
+    },
+    {
+      "git_blob_sha1": "63e84a678afb8368e6135b65726c910f75abb5f0",
+      "mode": "100755",
+      "path": "czy_science/services/molecular_workbench.py",
+      "sha256": "2dbeba963d75e10c9f86bb04e2305d8a4ac67be247299b39a31505da54fdab87",
+      "size": 66626
+    },
+    {
+      "git_blob_sha1": "f4591fafb5e0745c5a06e134ac8a409f352c9c3e",
+      "mode": "100755",
+      "path": "czy_science/services/result_report.py",
+      "sha256": "787d40b6c3d27c6409cb2fde2613092747abf7c75bd5912c38f38aff458f00af",
+      "size": 37618
+    },
+    {
+      "git_blob_sha1": "24364948cc0cb1f121f5d35f0cf609e976a55164",
+      "mode": "100644",
+      "path": "czy_science/services/result_report_assets/report.css",
+      "sha256": "d74df3f45fe1b59491cd20bebef9a398f85ec99408c5059a3c3ac71912f71c97",
+      "size": 2142
+    },
+    {
+      "git_blob_sha1": "7fe18bf20a364a266e8aa0b9abaa786e2f015645",
+      "mode": "100644",
+      "path": "czy_science/services/result_report_assets/report.js",
+      "sha256": "a771c945b32a1f9eda1c1fe834e15ab9a816f90357a042aa1b4fa1d901d51a27",
+      "size": 2309
+    },
+    {
+      "git_blob_sha1": "0ee113748755101257afbdb12c1980a034dc6fb2",
+      "mode": "100644",
+      "path": "czy_science/services/result_report_assets/unlock.html",
+      "sha256": "31edc8344ea647d9596781bb061f8108a9df307c0c61e70bda871f4551b90d39",
+      "size": 7098
+    },
+    {
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "path": "czy_science/ui/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "git_blob_sha1": "fcf8b35ce0dbcfc2181423ed9f3b62e846cc6fd3",
+      "mode": "100755",
+      "path": "czy_science/ui/gromacs_trajectory.py",
+      "sha256": "8098a3fdf9acd17c94c69b3de2aef28163e76b06905d0d6e60c3d4e0685a039b",
+      "size": 35222
+    },
+    {
+      "git_blob_sha1": "bca7a0e78f4654733f41e358549ef3ba5a652a1a",
+      "mode": "100755",
+      "path": "czy_science/ui/molecular_workbench.py",
+      "sha256": "3f4c01b8b8efbd804c963e37d918a35dde8f97ee163be53fbec7082de46ae734",
+      "size": 37903
+    },
+    {
+      "git_blob_sha1": "b1d36c832ee4a09582f5a863ec100c5d88a8c672",
+      "mode": "100755",
+      "path": "czy_science/ui/result_report.py",
+      "sha256": "ed91adecb5973d68ea0a8aad42c3916acdfae6ec2ba3ed3818af0008d382c4b6",
+      "size": 21651
+    },
+    {
+      "git_blob_sha1": "6bb323c10b7a8954db0f4c8a17471cb51de49d34",
+      "mode": "100755",
+      "path": "czy_structure_audit.py",
+      "sha256": "e5d23e24075ef650f36838327a965f281f0a42385e1d130a8c136eb03cf7a066",
+      "size": 8844
+    },
+    {
+      "git_blob_sha1": "a8facb7f71cd8329e5ac2071b779975c83b6cdbf",
+      "mode": "100755",
+      "path": "czy_viewer_assets/ngl.js",
+      "sha256": "1cbb38c1d453f10bc0f11ed1c326b6a498cdeb4496bf7946a3a263e702904b68",
+      "size": 1395904
+    },
+    {
+      "git_blob_sha1": "6a47fa762d16aeeeab830c35897396eb121bd0af",
+      "mode": "100644",
+      "path": "czy_viewer_assets/water/opc_6c757c00bbd265ed02a93f8a.gro.provenance.json",
+      "sha256": "85f4f29f2cdb7f8adbcc4639c18f617a131920630fdbf53c4367abdf36ba66a9",
+      "size": 414
+    },
+    {
+      "git_blob_sha1": "04438910bdb46cca8d6aa4e5ca86481802fea82f",
+      "mode": "100755",
+      "path": "czy_viewer_exports.py",
+      "sha256": "fca2e76a186e2ce00bde0ef4c004e316e52469f866552486eb34feaca33dd3d3",
+      "size": 4267
+    },
+    {
+      "git_blob_sha1": "170f65fe4498978a3bda1b3a8628cac2c3809e33",
+      "mode": "100644",
+      "path": "czy_workbench/__init__.py",
+      "sha256": "737db87a8f62a1e5c3d27a28b5edae1b6921de0fd7e869dbf27c776d873e4e02",
+      "size": 1039
+    },
+    {
+      "git_blob_sha1": "3bd4992061c5b618037c2c8c519147630ec66859",
+      "mode": "100644",
+      "path": "czy_workbench/capabilities.py",
+      "sha256": "eb12fd22ae1d4198dc2e0a1cb0dfa7ef00434ad4730f5e10de6b5bb35c0ce0e8",
+      "size": 3752
+    },
+    {
+      "git_blob_sha1": "7f67d9aeb087e17ee816fc61bb8a360b28e381be",
+      "mode": "100644",
+      "path": "czy_workbench/chemistry.py",
+      "sha256": "390b22bcbcad3c5d6b81c37ff9b4d6ef9bf3bb7a85f793f74c73767171226c7a",
+      "size": 8250
+    },
+    {
+      "git_blob_sha1": "1c244e831e55dec637b5444f435f40d9d80ea996",
+      "mode": "100644",
+      "path": "czy_workbench/coordination_geometries.json",
+      "sha256": "032237e11661f9e07294edbb3011d50ed87e87c50ce13ca44710b63b490e6433",
+      "size": 23810
+    },
+    {
+      "git_blob_sha1": "5671ca6042c1770281c6b6bf0232a9489bbf7367",
+      "mode": "100644",
+      "path": "czy_workbench/core.py",
+      "sha256": "b88972692dc33961c81dc418f78d7eb3ffac575ab8afa4fcd47c0524ce1056ae",
+      "size": 34040
+    },
+    {
+      "git_blob_sha1": "cef15f53e1b31873ce127c421681537babbe49cb",
+      "mode": "100644",
+      "path": "czy_workbench/correlated.py",
+      "sha256": "4024125c94c97c45667fa49b609188622f6a172453a6df3e98bd245ff9da18d1",
+      "size": 19701
+    },
+    {
+      "git_blob_sha1": "67f8f3dbe79e68289ab92c9ecd63f28743cfdeb1",
+      "mode": "100644",
+      "path": "czy_workbench/correlated_worker.py",
+      "sha256": "6af28d848ee2ab5757995159ac73b337e7edf87535294a794180a1fe474cbf34",
+      "size": 908
+    },
+    {
+      "git_blob_sha1": "646e63fc96de3c0f504b9d6c0e00539b598662be",
+      "mode": "100644",
+      "path": "czy_workbench/cp2k_backend.py",
+      "sha256": "830ff4854d4a9624cfee740bdae71ede1742aea57c9fb6b2ff63edbaed678109",
+      "size": 17045
+    },
+    {
+      "git_blob_sha1": "aef89563367701ac9557d6a1f1f74905fc3d8ecc",
+      "mode": "100644",
+      "path": "czy_workbench/dependencies.py",
+      "sha256": "a8a554e690908577d1134e132d907930672195ebbf7778748910cf29f041350c",
+      "size": 10220
+    },
+    {
+      "git_blob_sha1": "93391ed238193892380565028ac690b7b5f0098a",
+      "mode": "100644",
+      "path": "czy_workbench/desktop.py",
+      "sha256": "970f95271f495019c29af812288f33652de684ffd979c0828f6061080855df86",
+      "size": 29237
+    },
+    {
+      "git_blob_sha1": "c4c51f5bd775bc4e658e5e722ff6fb0e63c0ca74",
+      "mode": "100644",
+      "path": "czy_workbench/docking_metrics.py",
+      "sha256": "e48784c85c050aae4c1dab986effaa8e6eefce78e95c2c15944bbd220d4ff30a",
+      "size": 3861
+    },
+    {
+      "git_blob_sha1": "d603908109e042db0112c58e2a540bc3cc9dddaa",
+      "mode": "100644",
+      "path": "czy_workbench/docking_metrics_ui.py",
+      "sha256": "08a5162fc31b0573eb1305b61a4fb13902ac889241e6af6b036087a44ce5cc09",
+      "size": 4941
+    },
+    {
+      "git_blob_sha1": "d22a1c03f7427edc771e88d33f030fd380320a12",
+      "mode": "100644",
+      "path": "czy_workbench/electronic_analysis.py",
+      "sha256": "def7de045947430ed791647cd298c8afd9cf2d67e0e38d016f39a9b31c231b35",
+      "size": 5910
+    },
+    {
+      "git_blob_sha1": "abbdb48a3fb777886757ec71bba14b1cf5a3ec3f",
+      "mode": "100644",
+      "path": "czy_workbench/electronic_backend.py",
+      "sha256": "94aece0498c9fe0260c4d563a5d7d6ffae00cce64d01bb98a303ae963bf4aaf2",
+      "size": 19050
+    },
+    {
+      "git_blob_sha1": "7daee8e578a84dc82901152f38f8b560c995d3dc",
+      "mode": "100644",
+      "path": "czy_workbench/electronic_irc.py",
+      "sha256": "6cff4d6acc015a6f4b9cd1cfbf647d549f65fa8bc624129b1e55ed41b3d02d28",
+      "size": 4780
+    },
+    {
+      "git_blob_sha1": "2b3d682d10bcb70541eef13085f1fb5b8f224ed9",
+      "mode": "100644",
+      "path": "czy_workbench/electronic_masses.py",
+      "sha256": "d997454883e3ffb6ff00e67ed25fd2f76268b676c15fcd9f3c06d7b7296b97a2",
+      "size": 1183
+    },
+    {
+      "git_blob_sha1": "8a25f0389e279dfb08d86fab5bee42e584b51cee",
+      "mode": "100644",
+      "path": "czy_workbench/electronic_neb.py",
+      "sha256": "4a82fb1865cefb3cff877ea1f634942b0d78bd19f8bc6fbc3edcece0262ce194",
+      "size": 5671
+    },
+    {
+      "git_blob_sha1": "4073bb53d2d323a57588bceb0e04f7540c1a9261",
+      "mode": "100644",
+      "path": "czy_workbench/electronic_nto.py",
+      "sha256": "b056e5165f4dfd54688a62c2aa9ffe7a4141abfffbf21a682e29e004bb1e1915",
+      "size": 8868
+    },
+    {
+      "git_blob_sha1": "8c3b927da5000b0dbc1e409b217a2b8a8d331db8",
+      "mode": "100644",
+      "path": "czy_workbench/electronic_options.py",
+      "sha256": "8345e4f9d9e1b1c22f617d7bf68b36cfb46ac8aca21b48a038a341aec8a80c0b",
+      "size": 14262
+    },
+    {
+      "git_blob_sha1": "3cfe97737036830070af56903bbd498e697e403e",
+      "mode": "100644",
+      "path": "czy_workbench/electronic_paths.py",
+      "sha256": "c3da6c954a8bc615cb5548b6354c8ac95940d1534fd8510943db9fd44d85ee96",
+      "size": 26916
+    },
+    {
+      "git_blob_sha1": "c327263bf5591854859e124ad55db046d1a347e3",
+      "mode": "100644",
+      "path": "czy_workbench/electronic_response.py",
+      "sha256": "e99da2202cd05335f2f8d7cbb47ba78a75aa5e2ddb50f9867f4886978eab13ed",
+      "size": 11881
+    },
+    {
+      "git_blob_sha1": "879b87da9e4e08f78c776e59b1233c1d0351346c",
+      "mode": "100644",
+      "path": "czy_workbench/electronic_results.py",
+      "sha256": "9d244a5a248538ad63a8603ea5e57a0f159702e6420867e6e81346e4e5328afc",
+      "size": 27053
+    },
+    {
+      "git_blob_sha1": "b9318c8afc8ac9b60b59a20437945dec88dd6494",
+      "mode": "100644",
+      "path": "czy_workbench/electronic_saddle.py",
+      "sha256": "c9adad3c2a43d914c76cc3981721248c65f1ead3c0bf284c04fb6b3e3a25fe6c",
+      "size": 4516
+    },
+    {
+      "git_blob_sha1": "1728779847ed099f1178f92fbf1301498d6906d2",
+      "mode": "100644",
+      "path": "czy_workbench/electronic_stability.py",
+      "sha256": "d9abc893183cda1a90a55e3d780b00d8ed151c969e32277f004db08e99292775",
+      "size": 3587
+    },
+    {
+      "git_blob_sha1": "87ca570b55e52ebc2d1d264d36caf13c93a934b4",
+      "mode": "100644",
+      "path": "czy_workbench/electronic_worker.py",
+      "sha256": "20c8e32735e2470a6ceac5319308ca1fe020bb4d2fff801142d1b1d0caf93eeb",
+      "size": 2653
+    },
+    {
+      "git_blob_sha1": "3328728882b57a0787e722dd48a3fa00b713e891",
+      "mode": "100644",
+      "path": "czy_workbench/execution.py",
+      "sha256": "56e9f49de28bd89b46f8cfac5b59cf9bc419a093b5c58aa52caa79765463dfc6",
+      "size": 11172
+    },
+    {
+      "git_blob_sha1": "3f25300046f70ac62ef56e587693b34e04c79243",
+      "mode": "100644",
+      "path": "czy_workbench/i18n.py",
+      "sha256": "0fc42c675560092520ee3a792723d1823df37b13cdc07cf271f2be5d2f471f67",
+      "size": 11124
+    },
+    {
+      "git_blob_sha1": "1301ba3af6c91a611b6286345aedbefebbb0e1de",
+      "mode": "100644",
+      "path": "czy_workbench/integration.py",
+      "sha256": "412442d7f2906178925fc938414f9cab2dc6f3d95960dd4f2c9eecdc97a5deaf",
+      "size": 2886
+    },
+    {
+      "git_blob_sha1": "b67091a69ea859618c3b6fa8133af27d83116736",
+      "mode": "100644",
+      "path": "czy_workbench/interaction_worker.py",
+      "sha256": "a653f8a92377e6195cecfc074704db6ac3b48800f0aad149954ee836f152e4e6",
+      "size": 823
+    },
+    {
+      "git_blob_sha1": "9ed94037a9dd972d9376ca3991aa4eeac9504160",
+      "mode": "100644",
+      "path": "czy_workbench/interactions.py",
+      "sha256": "ba660b56b1dd8e0310598ff9033b0399cc34db75421d428e874a9a8037866cc0",
+      "size": 14906
+    },
+    {
+      "git_blob_sha1": "6b3062084677e7b7afb34e7b71cd40af92a7efa1",
+      "mode": "100644",
+      "path": "czy_workbench/irc.py",
+      "sha256": "f5ce16f36ba55d2b7b4045b712e77e6f8ec2f565eb875a8fac5428592068aaaf",
+      "size": 3050
+    },
+    {
+      "git_blob_sha1": "830f7f1e80a8ad3a770456a8c2359d954ac7d255",
+      "mode": "100644",
+      "path": "czy_workbench/materials.py",
+      "sha256": "5a35fba64233f0b951f53e19531292a52ffe29f7826a7707dfbbd5cedd11e5eb",
+      "size": 22916
+    },
+    {
+      "git_blob_sha1": "cfef14544e9145b4b974dec04f32541a7387c911",
+      "mode": "100644",
+      "path": "czy_workbench/materials_ui.py",
+      "sha256": "dee6818662a26e427dc48572f4e38b2a41da82e0b6ce2f13106b4f0b70193d6d",
+      "size": 34943
+    },
+    {
+      "git_blob_sha1": "ad21f674a5f019d2baf30dafdb16014aafa4658a",
+      "mode": "100644",
+      "path": "czy_workbench/md_diagnostics.py",
+      "sha256": "9d16bbde8f8a300ae668e96c784acbbdb0a5f85a7d738ea678614788a578089a",
+      "size": 9481
+    },
+    {
+      "git_blob_sha1": "4d9b42729b27ce2fda19f65260f12caa3c3716ca",
+      "mode": "100644",
+      "path": "czy_workbench/md_diagnostics_ui.py",
+      "sha256": "46079217080c08f6d2ce216d62a534bb3d27c06ea68a4b31d369fd692cb54936",
+      "size": 5413
+    },
+    {
+      "git_blob_sha1": "8feb7f7b8a611591e45cbe6d31a412b48df36ab5",
+      "mode": "100644",
+      "path": "czy_workbench/mdp_parameters.py",
+      "sha256": "a3f7cb094e6b51aed28036cb961db512d9ec9e550ca1ed514a9e765d892a7c9b",
+      "size": 2038
+    },
+    {
+      "git_blob_sha1": "de9ca58604f200cc90611428a7433a94ce7975e4",
+      "mode": "100644",
+      "path": "czy_workbench/molecular_backend.py",
+      "sha256": "88e71b88d064d386b3945a32dd35c4e5d4e1fa0986e4edbfd22bfee8b8cf35c6",
+      "size": 94638
+    },
+    {
+      "git_blob_sha1": "af1208c3caefb411ff879853747ff024df7ca41b",
+      "mode": "100644",
+      "path": "czy_workbench/molecular_bonds.py",
+      "sha256": "1c0ad9c665dbc3b866a3be497505eea5d88425a8727bed64b55ba656506f1703",
+      "size": 4409
+    },
+    {
+      "git_blob_sha1": "3ca13c9d0e8d2f29bee076946d6d15d5497dda5b",
+      "mode": "100644",
+      "path": "czy_workbench/molecular_canvas.py",
+      "sha256": "e781c01aad3c9dc53c10fee9bef1fef4f828bc838127ff795ad27727c55a2847",
+      "size": 18871
+    },
+    {
+      "git_blob_sha1": "95666fa8ae26e2978054644d00f8b6895a3294d7",
+      "mode": "100644",
+      "path": "czy_workbench/molecular_constraints.py",
+      "sha256": "288e55041f10f1d8ca8c04b66b4a0953d96b233a754b07b16f0ae2d11f78ab8f",
+      "size": 7357
+    },
+    {
+      "git_blob_sha1": "de6edafc44d40a3a985fd255ad3a459bcbea0db1",
+      "mode": "100644",
+      "path": "czy_workbench/molecular_coordination.py",
+      "sha256": "61befe4ff10c438729eee0c215a4b96cb2ce0ff3af367455d9699672a6cce80b",
+      "size": 37852
+    },
+    {
+      "git_blob_sha1": "a8401abde2b3e42e55b18ecac5bbb5fa1e08d71d",
+      "mode": "100644",
+      "path": "czy_workbench/molecular_coordination_ui.py",
+      "sha256": "05a991fcdc26b22111f9bfd0d6fc982cd11ff60f8ed96265cf801a8570b4243d",
+      "size": 16040
+    },
+    {
+      "git_blob_sha1": "19ff65275fca5c2e4b05eb74b27b96e954ae9376",
+      "mode": "100644",
+      "path": "czy_workbench/molecular_correlated.py",
+      "sha256": "2ad5a9503abd914a8312d4b18e489236d1f4d4723cb7a3df1475f321d0bc2311",
+      "size": 16299
+    },
+    {
+      "git_blob_sha1": "76db64d940c837d34e793544de95b8a7ad586054",
+      "mode": "100644",
+      "path": "czy_workbench/molecular_drawing.py",
+      "sha256": "edcce28e34e81dea150a7a33205f478b9b5f6db40b8980beb156cb6b77091084",
+      "size": 30925
+    },
+    {
+      "git_blob_sha1": "ab693c87b571cbc622dfd57c55917ec200b5338e",
+      "mode": "100644",
+      "path": "czy_workbench/molecular_fields.py",
+      "sha256": "32ed1777770251511d0891a2e1e8df43fa926617e69271584241995836a002b4",
+      "size": 5698
+    },
+    {
+      "git_blob_sha1": "421ccf3e10b6d6f122dd71325682ac049402fa35",
+      "mode": "100644",
+      "path": "czy_workbench/molecular_fragment_library.py",
+      "sha256": "29a4d8c9bcc3f02d1c589b7771f1c281747c8b3368a7054f843d8bea631ee518",
+      "size": 10932
+    },
+    {
+      "git_blob_sha1": "545d675082a36c3d2149061981def3f3e7ed923a",
+      "mode": "100644",
+      "path": "czy_workbench/molecular_fragments.py",
+      "sha256": "99b26b23956a0990d15bceb928af14396a7cdd85c93b16bc343b6f9af14c25e9",
+      "size": 91839
+    },
+    {
+      "git_blob_sha1": "b034f7f5cc102def7516c8bda375a89843bd7cdd",
+      "mode": "100644",
+      "path": "czy_workbench/molecular_fragments_ui.py",
+      "sha256": "aa13db72c05d11a2c5313a6a1f62d078813e79714a230abcf3abd3bc6c9b5f5e",
+      "size": 46082
+    },
+    {
+      "git_blob_sha1": "9f12a5df5e5f61b0f10be65b1776cfef054f4a93",
+      "mode": "100644",
+      "path": "czy_workbench/molecular_geometry.py",
+      "sha256": "152659c59ebf01b8c8f50a991277505f3762cf236fa2c8bcf8882a6f55b74b77",
+      "size": 98903
+    },
+    {
+      "git_blob_sha1": "6ac5d4182697ba88606d46ae7b53e890769ee0ea",
+      "mode": "100644",
+      "path": "czy_workbench/molecular_geometry_ui.py",
+      "sha256": "1c15680b520966492be18d9013dbc80badc71f7565845c7500b5c23eddb3293f",
+      "size": 43511
+    },
+    {
+      "git_blob_sha1": "1a18bdb97a2ab75b6913639fe17fdbfd684688e6",
+      "mode": "100644",
+      "path": "czy_workbench/molecular_interactions.py",
+      "sha256": "365a44da09b4b71e411716415fac5972e282187d22c027acdd34c3c9d68994dc",
+      "size": 13633
+    },
+    {
+      "git_blob_sha1": "afe47c28a15a452943f1d6513555cadb29222547",
+      "mode": "100644",
+      "path": "czy_workbench/molecular_nto.py",
+      "sha256": "c84ec14c06a6dab3e5942c2f9b7f17a135fc477744c0f31d2396628ba3abbc97",
+      "size": 4278
+    },
+    {
+      "git_blob_sha1": "274d5c7f9c1359f3907d2b766aaf7815b25e859a",
+      "mode": "100644",
+      "path": "czy_workbench/molecular_path_view.py",
+      "sha256": "0f6097a3dab567555236f76863d036461ab9759c0a9e943a6f6907edf3107bdf",
+      "size": 5657
+    },
+    {
+      "git_blob_sha1": "ec7e9b13e753ae12ae8d03af1ca07266a79d38c6",
+      "mode": "100644",
+      "path": "czy_workbench/molecular_quantum.py",
+      "sha256": "9015ad36870ad565bafbea09dfd328c182c9acd35c2fbefd892f56ee637859c4",
+      "size": 24084
+    },
+    {
+      "git_blob_sha1": "ca58dad7b52f990fb79bdff72f40039ba54d6d7b",
+      "mode": "100644",
+      "path": "czy_workbench/molecular_quantum_options.py",
+      "sha256": "70eec4113cda4b44bf12be927405a013596e9d9afb2178502138962b05ad2c12",
+      "size": 29876
+    },
+    {
+      "git_blob_sha1": "b3a8c969751993ebd4173c84cefe8bc87d166f10",
+      "mode": "100644",
+      "path": "czy_workbench/molecular_results.py",
+      "sha256": "3b47378d978ecccca0b375fc6abe56ef71bd8c7de2f7b6e86587228b98c9902e",
+      "size": 5202
+    },
+    {
+      "git_blob_sha1": "ed1ee95c8193a4242328c1bc9c01538ef82515f8",
+      "mode": "100644",
+      "path": "czy_workbench/molecular_spectra.py",
+      "sha256": "a83bebc74400e118d737e52c6324355a164dcc6b9b909cf19c4b39a387c928aa",
+      "size": 15908
+    },
+    {
+      "git_blob_sha1": "c72e153e1816a1367d0df254247eac803557146e",
+      "mode": "100644",
+      "path": "czy_workbench/molecular_stereo.py",
+      "sha256": "0a251432c85efed3fb93c5de3181ad518030dc4b16dce9813cabb592a5845b91",
+      "size": 36811
+    },
+    {
+      "git_blob_sha1": "cb19bd00b675d43f18abfb5104dd3d1269c6cb3c",
+      "mode": "100644",
+      "path": "czy_workbench/molecular_stereo_ui.py",
+      "sha256": "cf20640c73d8c81d70a120f6709e50e9deb2e01b6956d6b786d87dfc82af6ecf",
+      "size": 6582
+    },
+    {
+      "git_blob_sha1": "02015b831818fe41c90ea9ae0fd284a482c08606",
+      "mode": "100644",
+      "path": "czy_workbench/molecular_thermo.py",
+      "sha256": "8c4e99feb8742e3206aad73656a12339ce3b1263cbe8119d1d35f04771ca145a",
+      "size": 5716
+    },
+    {
+      "git_blob_sha1": "a63cd86a4bea13101590fe88c5fd21be013ee3ce",
+      "mode": "100644",
+      "path": "czy_workbench/molecular_ui.py",
+      "sha256": "84c37cc566d9c2968df84351e1ea238affaa74dc3b0c460f37c3efc936625faf",
+      "size": 149612
+    },
+    {
+      "git_blob_sha1": "3d6c1fd22be854dd76bc46f698eba382c537199f",
+      "mode": "100644",
+      "path": "czy_workbench/molecular_vibrations.py",
+      "sha256": "eb481ee6467a95a632d7d02794d174629f252e261f84692a43570a77bc913ed5",
+      "size": 4297
+    },
+    {
+      "git_blob_sha1": "5d68a6747e5ef194fb2b4d45d76cac4467ed3c58",
+      "mode": "100644",
+      "path": "czy_workbench/molecular_viewer_edit.js",
+      "sha256": "bfc191f7b3b99ef1d602d8952fec1a14d77656c482bfc847b6fab9102621e70d",
+      "size": 13108
+    },
+    {
+      "git_blob_sha1": "dc2413ab37a1c5b02669457197761475451023d4",
+      "mode": "100644",
+      "path": "czy_workbench/molecular_worker.py",
+      "sha256": "130bc778e5c3113540a23f6da193790293c076603506c207268cdbcfa7eb952b",
+      "size": 698
+    },
+    {
+      "git_blob_sha1": "d564750dc2ae38c42db31352a68cbbb7d598c094",
+      "mode": "100644",
+      "path": "czy_workbench/neb.py",
+      "sha256": "4047542fdac6a515798c8a2972d39f93356287ca6d5a4ef1944229ced6d22fc2",
+      "size": 4312
+    },
+    {
+      "git_blob_sha1": "8bab001fac8ef6909f59fbc3605fc3ba8f2dd59c",
+      "mode": "100644",
+      "path": "czy_workbench/nto_sources.py",
+      "sha256": "87b5c264f26854774a0d19066832f74608c319e96a855d568dcab07a88c54795",
+      "size": 3917
+    },
+    {
+      "git_blob_sha1": "7a1028362468194eb8083dbcef39992c2c92228c",
+      "mode": "100644",
+      "path": "czy_workbench/outputs.py",
+      "sha256": "1a83264965eed98c2111e340abc19665fe5b8f703a845c9e8dbcc3da4ee338f8",
+      "size": 16564
+    },
+    {
+      "git_blob_sha1": "dc37780e7a4035057d49dbbab1e8e79816d3b037",
+      "mode": "100644",
+      "path": "czy_workbench/periodic_analysis.py",
+      "sha256": "58d130be1b252e1dd296feb48b852ab6e5f16faa55ddc4dd302638838be7be0c",
+      "size": 1201
+    },
+    {
+      "git_blob_sha1": "b71dc6e2086de4da37eeb19e29e8b670547eed77",
+      "mode": "100644",
+      "path": "czy_workbench/periodic_backend.py",
+      "sha256": "064199f51d8b1251d71282f357e6ab47d685745541962f2336272577a00ce4b1",
+      "size": 12279
+    },
+    {
+      "git_blob_sha1": "0c8998199687ab11060822bf0aa957407c7d5345",
+      "mode": "100644",
+      "path": "czy_workbench/periodic_convergence.py",
+      "sha256": "744213bbac039c86327b77ff5c472553843f46f19d54dc29551c2fe778d67332",
+      "size": 4739
+    },
+    {
+      "git_blob_sha1": "d5abebf3af39fdc7f75382191da95d49cedc2c9c",
+      "mode": "100644",
+      "path": "czy_workbench/periodic_worker.py",
+      "sha256": "99bf3c4c662c32d602342c9574c12be50a2eb95fefc1f595e1c79306113758ca",
+      "size": 888
+    },
+    {
+      "git_blob_sha1": "8293d025b09587feff39906e74d7e9210309bbdb",
+      "mode": "100644",
+      "path": "czy_workbench/presentation.py",
+      "sha256": "0201712c33b831e9170848bf07fb78e082d15af8697e0d0584022c7591c7774e",
+      "size": 2003
+    },
+    {
+      "git_blob_sha1": "1020fb2a0212ef035382849bd02f85dacf61aaea",
+      "mode": "100644",
+      "path": "czy_workbench/quality.py",
+      "sha256": "07a514077d2124846173cca3761aaeef02a215967fadfd2b04a18308271e759e",
+      "size": 4940
+    },
+    {
+      "git_blob_sha1": "0ad5db27aeabf6b807f074c12fe3b22656b70b81",
+      "mode": "100644",
+      "path": "czy_workbench/records.py",
+      "sha256": "4e6c8b35f8ccdb07fd3bac412597befc6e6bac3b43e1aa191f8f2e2e1295196a",
+      "size": 18300
+    },
+    {
+      "git_blob_sha1": "b3adaadd604ba60d388cb8c88926e5c0a051ee81",
+      "mode": "100644",
+      "path": "czy_workbench/recovery.py",
+      "sha256": "9816ca8205b0252663ef3a2b7c6e7945298c2cd8a335702709987f59c19e1842",
+      "size": 10022
+    },
+    {
+      "git_blob_sha1": "0ae92dbf5769e1aeaa91712e3cdff0715ba1c9d7",
+      "mode": "100644",
+      "path": "czy_workbench/research.py",
+      "sha256": "58e6add06eb7cf8403bc360acf4db93dff66cd9459818e3e53727790d8ebf8c5",
+      "size": 17070
+    },
+    {
+      "git_blob_sha1": "e533d64189536743d80a55750f2aed3b9886af5e",
+      "mode": "100644",
+      "path": "czy_workbench/research_ui.py",
+      "sha256": "3569bbec7da18826eb5a56b5545b6d2df9436f6c8a3fc4c67c737d8fd84661ee",
+      "size": 30856
+    },
+    {
+      "git_blob_sha1": "46d342407058c526a824395fe37342f45c84b088",
+      "mode": "100644",
+      "path": "czy_workbench/saddle_optimizer.py",
+      "sha256": "73a37b02c7832cbeffdca96d5f0aa653a25a5d0682751d0fccccb54cd4a07ae4",
+      "size": 6888
+    },
+    {
+      "git_blob_sha1": "5b28befce8931e9d40029556e56d7e20cc8d426d",
+      "mode": "100644",
+      "path": "czy_workbench/safety.py",
+      "sha256": "332cbdff224382dab1d6ed9fa6869eabf388a5a1ae699127746c40387e8d816d",
+      "size": 8245
+    },
+    {
+      "git_blob_sha1": "bcca8ab536c0e473469aaa4eacd0279c6d031449",
+      "mode": "100644",
+      "path": "czy_workbench/schema.py",
+      "sha256": "da350c2fe7d28d5e107a9b70614825512532d2dbc6e7790f40f4059cda924545",
+      "size": 2456
+    },
+    {
+      "git_blob_sha1": "cf4ae2462d3b6fd2125e18d041cb7ddb963c6d36",
+      "mode": "100644",
+      "path": "czy_workbench/scientific_workflow.py",
+      "sha256": "61af7eb5b431e23bbd49cc0a3dec41f227f334a2d4228899462a857824ad0a41",
+      "size": 6787
+    },
+    {
+      "git_blob_sha1": "e949cf40313995693ed25b2129ce5534dd0a0199",
+      "mode": "100644",
+      "path": "czy_workbench/settings.py",
+      "sha256": "ead047be4b5dfd081cd55c7569b7febee27dc7d6fa85b9bc0c9266a24af42457",
+      "size": 4979
+    },
+    {
+      "git_blob_sha1": "1114fecbd3e2c003aa740af7a335d870bfbe81aa",
+      "mode": "100644",
+      "path": "czy_workbench/standalone.py",
+      "sha256": "dd489f2738f1e20a99dae167907080e802706b52b3c330b58fd138816a0cff94",
+      "size": 6224
+    },
+    {
+      "git_blob_sha1": "58eb377616237b533a3ad338740ca7e0a32ec27f",
+      "mode": "100644",
+      "path": "czy_workbench/theme.py",
+      "sha256": "3ac1007e69d255fe13ebf0e45cece062e3268bda5126f7ac3da3c2e5d57f0bff",
+      "size": 6426
+    },
+    {
+      "git_blob_sha1": "bb16d8697dc248317b61dc28d3a033c4f2267728",
+      "mode": "100644",
+      "path": "czy_workbench/thermochemistry.py",
+      "sha256": "1c95aa7e1df7448cf7c461c25aa64cd916e35ca5b9f8b293924a769564f57ab1",
+      "size": 6524
+    },
+    {
+      "git_blob_sha1": "34d13663b0225d019c75013e9c389192827b70b1",
+      "mode": "100644",
+      "path": "czy_workbench/translations_en.json",
+      "sha256": "802c55db3345002dade70e731b3de04c9fdc481d877a400ca8a491574193e09b",
+      "size": 134368
+    },
+    {
+      "git_blob_sha1": "d0e483cf39a6c9ae6d4af05c92ee544ea549039d",
+      "mode": "100644",
+      "path": "czy_workbench/ui.py",
+      "sha256": "e0c4ba53f49cdc1c096071ba3c9f93d0c8692408f50c0a1ac766c5fa14346ba2",
+      "size": 94802
+    },
+    {
+      "git_blob_sha1": "752f6c6dc99a85719b901b998d4e3839258a8429",
+      "mode": "100644",
+      "path": "czy_workbench/water.py",
+      "sha256": "cdb7daf4e337196809780605ee89d424f0ad2fb2d22ca24747000da0d64e4ab9",
+      "size": 5993
+    },
+    {
+      "git_blob_sha1": "c03ba8fa9c112e46dff22ddc6622e5a0fbd6db4f",
+      "mode": "100644",
+      "path": "czy_workbench/weighted_fes.py",
+      "sha256": "419621ca303b5c9668c136ac2764172968c5344bd0aa6dd673b844bc4f1d32f8",
+      "size": 7647
+    },
+    {
+      "git_blob_sha1": "1efb117874db6bb7b985423439248b32f5f5a445",
+      "mode": "100644",
+      "path": "czy_workbench/weighted_fes_ui.py",
+      "sha256": "06108d37603f7cae7a02414a3232c1e1ca226695fe714f56b36f5069c704114c",
+      "size": 10290
+    },
+    {
+      "git_blob_sha1": "2e6a62bdce71a8f8e0118954b828902840acd4cb",
+      "mode": "100755",
+      "path": "czy_workflow_wizard.py",
+      "sha256": "07e90b37b556ec7cb667346cc422b1400dc0f9d2d1860db8c162969a73cf67a3",
+      "size": 7455
+    },
+    {
+      "git_blob_sha1": "a3c5caf3cbad49fdb1143e2879161dfbb51961f5",
+      "mode": "100644",
+      "path": "docs/development/CONTINUOUS-PLAN.json",
+      "sha256": "dc50a9bb61039518617a2f30a81b750906d0471da7d26cf079b2f9631a16438f",
+      "size": 114717
+    },
+    {
+      "git_blob_sha1": "4f8a31fa63721dae4fa39740bb234c94d36d622d",
+      "mode": "100644",
+      "path": "docs/development/CONTINUOUS-PLAN.txt",
+      "sha256": "d975538f24bf7d7b4df2587e55166ee64b2e5ac038119b744bb69f48f0169a8e",
+      "size": 24437
+    },
+    {
+      "git_blob_sha1": "3bafe015ce22b7f9022aeb344d22325142f04872",
+      "mode": "100644",
+      "path": "docs/development/CONTINUOUS-STATE.json",
+      "sha256": "cc46a5a84006a402cfc57ce9e3a36f92b7510b4958e398f2c7fefc8f92f51981",
+      "size": 45685
+    },
+    {
+      "git_blob_sha1": "129ecc407f6d76e4c9c5396d5072ab0aa74ff203",
+      "mode": "100644",
+      "path": "docs/workbench/CAPABILITIES-0.10.0.json",
+      "sha256": "04b0c0b2e62c922558cfaa213eb7c6ed6d373a75a9c84722da493c7c683c2310",
+      "size": 18918
+    },
+    {
+      "git_blob_sha1": "544e773b935269d1599fa181d7b1660e4b60f874",
+      "mode": "100644",
+      "path": "docs/workbench/CAPABILITIES-0.9.0.json",
+      "sha256": "c2cd646e8cfa9fb5dd3245cfee9d6c57f5ba843e28494acd12c3bdcd7762c893",
+      "size": 2794
+    },
+    {
+      "git_blob_sha1": "61075a484a99fa5b0f95cca3bef4b821d5e2b286",
+      "mode": "100644",
+      "path": "docs/workbench/CHANGELOG-0.7.1.md",
+      "sha256": "2079118652c02a5332d8d11f6210aa599b87de07f83562448bd75ea95545b066",
+      "size": 2053
+    },
+    {
+      "git_blob_sha1": "2756177061d1df1092dc7d58a97d1d2bd02c1ebc",
+      "mode": "100644",
+      "path": "docs/workbench/DESKTOP-INTERACTION-0.11.1.en.txt",
+      "sha256": "8c8fdd6b4f7cfcfd8176ba23192f3ed3352b25f85a8d8d377f85a2a4d32f75bb",
+      "size": 3328
+    },
+    {
+      "git_blob_sha1": "df08accf3e842fd19438fe3ccdad4190d6d6aa89",
+      "mode": "100644",
+      "path": "docs/workbench/DESKTOP-INTERACTION-0.11.1.txt",
+      "sha256": "7c8aa3428cdb6026533f263c843b56589241a16139f4d0066205d43667e47d44",
+      "size": 4306
+    },
+    {
+      "git_blob_sha1": "69ac3cc7410ba0913f2cd592adc302801b9c180f",
+      "mode": "100644",
+      "path": "docs/workbench/DOMAIN-ACCEPTANCE-0.12.0.dev5.json",
+      "sha256": "a9c7db2b992fb9d1491df0ab37b785eeca54841fab1ec39b9a2fb654121a8d74",
+      "size": 33797
+    },
+    {
+      "git_blob_sha1": "6fdcc2e48672d8e7dc19974a4a25f302e2178cd2",
+      "mode": "100644",
+      "path": "docs/workbench/DOMAIN-ACCEPTANCE-0.12.0.dev6.json",
+      "sha256": "51202d9c40ae116ff93ac802356ecc0f8851653d5ed5dcfaf550f7b31970f2e4",
+      "size": 38299
+    },
+    {
+      "git_blob_sha1": "9366ee8fd7caa66e40ce08c784996a4db2edfebd",
+      "mode": "100644",
+      "path": "docs/workbench/DOMAIN-ACCEPTANCE-0.12.0.dev7.json",
+      "sha256": "fb7bcb6028f11ba8c78653616b5e984cdd11e4982555178930cbf7da7c90340c",
+      "size": 44736
+    },
+    {
+      "git_blob_sha1": "c7bef71c81f5b5bb14916ec6907266d9a10969ff",
+      "mode": "100644",
+      "path": "docs/workbench/DOMAIN-ACCEPTANCE-0.12.0.dev8.json",
+      "sha256": "55a1cf36551a844f6e65ca2e7c359173ccbe2f3274e720a3c6dccacb6a926b64",
+      "size": 52340
+    },
+    {
+      "git_blob_sha1": "f5b480a66ed316a9f53696335a5de5f16910dd3c",
+      "mode": "100644",
+      "path": "docs/workbench/ESTER-DEEP-REVIEW-20261104.txt",
+      "sha256": "b82adda0e9b814f3d0e57af2bc297de2aa7c184ef817606b99d75b280f13be00",
+      "size": 9536
+    },
+    {
+      "git_blob_sha1": "72343d34ac854df618dce273042e9534c0085587",
+      "mode": "100644",
+      "path": "docs/workbench/ESTER-GAPS-0.12.0.dev4.json",
+      "sha256": "dc3cc12195d08d358b001da44e9a28afb17ccde0de30d1c3b07c63965471886e",
+      "size": 99319
+    },
+    {
+      "git_blob_sha1": "e333b5a57deeb3bb1da3d3d27d5dc904224aa6e8",
+      "mode": "100644",
+      "path": "docs/workbench/ESTER-GAPS-0.12.0.dev5.json",
+      "sha256": "67e04fa11158cda5c0ad788c7d0c8358fc104459bfb0ab23fef3903e9fb3251b",
+      "size": 101543
+    },
+    {
+      "git_blob_sha1": "225f328c626196dc75553bc9c4c3603389f57f9c",
+      "mode": "100644",
+      "path": "docs/workbench/ESTER-GAPS-0.12.0.dev6.json",
+      "sha256": "277b40758aee75f5339a59b75c1ed0af7c1a5ef43f042fb327b8e81c5d1b677f",
+      "size": 104137
+    },
+    {
+      "git_blob_sha1": "9fa2a35ff607529a34cbbee3ee2dbbd297251c56",
+      "mode": "100644",
+      "path": "docs/workbench/ESTER-GAPS-0.12.0.dev7.json",
+      "sha256": "d31fc04aa0adad96c9ee616fd0c5eca7e7b93ddd35ffe3b1aa8c7fe88f942340",
+      "size": 106639
+    },
+    {
+      "git_blob_sha1": "5b7f1322498e2d11eb1c65fea666809c0b4eb967",
+      "mode": "100644",
+      "path": "docs/workbench/ESTER-GAPS-0.12.0.dev8.json",
+      "sha256": "fc7366c2f8bc88b3b36adf4ee221e2e1aaf874a15ee471de36f7ba83b45abaad",
+      "size": 109530
+    },
+    {
+      "git_blob_sha1": "712639a0c3edb9bce2147db6c0f14f3946519b10",
+      "mode": "100644",
+      "path": "docs/workbench/FEATURE-MATRIX-0.11.0.json",
+      "sha256": "a1419682ba803be2665cd62a5838cef21099923c222b558d427d07ca88b6cac8",
+      "size": 112127
+    },
+    {
+      "git_blob_sha1": "1efa6c8ac6d5594368e1781e43d3bfa3064a5ecd",
+      "mode": "100644",
+      "path": "docs/workbench/FEATURE-MATRIX-0.12.0.dev3.json",
+      "sha256": "bef32258c3ef4134237f6abe12ae0a2362ecbe29ffddd7d7c0f0d992cbd90b59",
+      "size": 135351
+    },
+    {
+      "git_blob_sha1": "076dcfb0803a7cb7f433977c6fb2f8fd722fcf5b",
+      "mode": "100644",
+      "path": "docs/workbench/FEATURE-MATRIX-0.12.0.dev4.json",
+      "sha256": "599220cccd9e657cb5e8b0fbf8338661a2aea7318c1304fc61e0aef0cb8b3db4",
+      "size": 200526
+    },
+    {
+      "git_blob_sha1": "7eccfd98294465a903864dbdeb793dff03f02d27",
+      "mode": "100644",
+      "path": "docs/workbench/FEATURE-MATRIX-0.12.0.dev5.json",
+      "sha256": "99d3034e850d952f5ec1c488fbd39360045b2978351b50d0f110810ef66a128b",
+      "size": 253709
+    },
+    {
+      "git_blob_sha1": "1739cfd81c243710e50b03269104aa547a2ff04d",
+      "mode": "100644",
+      "path": "docs/workbench/FEATURE-MATRIX-0.12.0.dev6.json",
+      "sha256": "e72b838621034093d0aa5770bbc95dca374b98003d154458041e429901bb6251",
+      "size": 270505
+    },
+    {
+      "git_blob_sha1": "ea344fd05090f72cbb6ed92016955376d41cf4ce",
+      "mode": "100644",
+      "path": "docs/workbench/FEATURE-MATRIX-0.12.0.dev7.json",
+      "sha256": "7792286fbbbeaf9150561b673f7004d68cdb5feab824df0e9fdace2f5edc3976",
+      "size": 281654
+    },
+    {
+      "git_blob_sha1": "3a18347f22f5baf5e45c415134be779bfb3a34ec",
+      "mode": "100644",
+      "path": "docs/workbench/FEATURE-MATRIX-0.12.0.dev8.json",
+      "sha256": "f62506c771fecb3797ac669a056fef55b7b513f9037ee8f912d9e7d63fee19f2",
+      "size": 292776
+    },
+    {
+      "git_blob_sha1": "e63b369a162a7caa9165c958ed0b79ac0c802218",
+      "mode": "100644",
+      "path": "docs/workbench/INTERFACES-0.11.0.md",
+      "sha256": "d8e70184ceb03fabe45a86431192b9a51dba535a3b844b0624802c1ff26c667d",
+      "size": 2659
+    },
+    {
+      "git_blob_sha1": "200b2eeb1d2f6a7f52411f2b9d52a99e63602cb7",
+      "mode": "100644",
+      "path": "docs/workbench/MANUAL-BUILDING-0.12.txt",
+      "sha256": "9e36721992114b15d242ca80dd15da43c434cd6f269c5c9d23b9a6ba4d5f837a",
+      "size": 21216
+    },
+    {
+      "git_blob_sha1": "cf87ce71de48abd668a36db5261ef7e417950c44",
+      "mode": "100644",
+      "path": "docs/workbench/MOLECULAR-FUSION-0.12.txt",
+      "sha256": "5da5c8fb88c049801a7f0bdb81b80d795343dd443154e3a2857f2329e4824852",
+      "size": 5977
+    },
+    {
+      "git_blob_sha1": "05a1a908b75f90e0e6a836c66aaef60d4ae66ae2",
+      "mode": "100644",
+      "path": "docs/workbench/ORIGINAL-PLAN-AUDIT-0.10.0.json",
+      "sha256": "412c50380bfd25d1a05036c781c92b4f17239120781db535a49a66ad6f308a5a",
+      "size": 9002
+    },
+    {
+      "git_blob_sha1": "abfe4d92497c89161318cbf126e68cf368bb468d",
+      "mode": "100644",
+      "path": "docs/workbench/PLAN-ACCEPTANCE-0.10.0.json",
+      "sha256": "fda742c0bc6ef6e28b08d29c77acae15feade98b6945f96891e7ef187ebfb538",
+      "size": 20169
+    },
+    {
+      "git_blob_sha1": "490d80ba518e23053ecde43136a8e7cc73a8300e",
+      "mode": "100644",
+      "path": "docs/workbench/PLAN-ACCEPTANCE-0.11.0.json",
+      "sha256": "9e7bddabbb9a410cdd3b7dcdc4bf92e3b9198619c1036468ac5f02fdaf33f397",
+      "size": 32636
+    },
+    {
+      "git_blob_sha1": "a97072f96766cabe6253d4d73d761277f028674d",
+      "mode": "100644",
+      "path": "docs/workbench/README-historical-0.10.0.md",
+      "sha256": "1ee00e43ea83669a7c43b73bdad07fcb27ce6ef3e9ec49131d0ad219b4a04c47",
+      "size": 9997
+    },
+    {
+      "git_blob_sha1": "550d7118453b74fc2bc6bf97a58b082c0db81067",
+      "mode": "100644",
+      "path": "docs/workbench/README.en-historical-0.10.0.md",
+      "sha256": "94a29ea9a2d0b2789abe35cbb8bde16d29eee5157277d8aa7048a5fdadbad052",
+      "size": 9644
+    },
+    {
+      "git_blob_sha1": "316f34145204c606d58f06bfce7035a1ae9c93e2",
+      "mode": "100644",
+      "path": "docs/workbench/README.en.md",
+      "sha256": "d0eb061a6b6e23177d4431e6849d8667fc6dfdd79b79ae4b27be3cad499e9ef7",
+      "size": 2413
+    },
+    {
+      "git_blob_sha1": "5281e2aceff90c4d5f87d487b7e93789b3c21232",
+      "mode": "100644",
+      "path": "docs/workbench/README.md",
+      "sha256": "b72f331d80cfb0dbecf08dea5402a760f4e0da615313dd3a090968194a3bc8a9",
+      "size": 2332
+    },
+    {
+      "git_blob_sha1": "6d5e77ca532dd1191ed1d6093432dc48bffe918a",
+      "mode": "100644",
+      "path": "docs/workbench/RELEASE-0.10.0.md",
+      "sha256": "240bb0942fff6f58984b2542777ffd2a26b1e94386404400b73e11cc831a5a2d",
+      "size": 8021
+    },
+    {
+      "git_blob_sha1": "101ac437f37f18e1341f2c152814cc45cb3ee232",
+      "mode": "100644",
+      "path": "docs/workbench/RELEASE-0.11.0.md",
+      "sha256": "85b20496889e783d863c63c86e8c42fc6aad6501b14feb65c6ab976a252271f7",
+      "size": 6165
+    },
+    {
+      "git_blob_sha1": "8ef9422e5d6a1ce36b110bad85ead66ed1b4275b",
+      "mode": "100644",
+      "path": "docs/workbench/RELEASE-0.9.0.md",
+      "sha256": "4ed90fc9356165063c1373d14724d9991713cd100851df1628b1060497f8249a",
+      "size": 6719
+    },
+    {
+      "git_blob_sha1": "25391dd84c229c53ba02999672027f920c256c7c",
+      "mode": "100644",
+      "path": "docs/workbench/RESEARCH-SCOPE-0.12.0.dev4.json",
+      "sha256": "e8da6d39e3b8b12063c7910d31cdc57cef6dadcc0cd5a2a0cef53ee79a23250c",
+      "size": 6815
+    },
+    {
+      "git_blob_sha1": "33215481ee3e86a72f63d4fe14b5f147bb99f199",
+      "mode": "100644",
+      "path": "docs/workbench/RESEARCH-SCOPE-0.12.0.dev5.json",
+      "sha256": "c88528951c00a8ad1df1a069d607e8bc83a45e39a37917925afee7a5a1c70c9a",
+      "size": 7052
+    },
+    {
+      "git_blob_sha1": "1335e0718ea8a7b0b4e5ff58857e475a02370c9c",
+      "mode": "100644",
+      "path": "docs/workbench/RESEARCH-SCOPE-0.12.0.dev6.json",
+      "sha256": "65e1c1cab25b573db3badd1e754825ac0465b47404ebaad37f84687eac26761c",
+      "size": 7955
+    },
+    {
+      "git_blob_sha1": "94a24962942ebed80cf35170043fc3fb387dde80",
+      "mode": "100644",
+      "path": "docs/workbench/RESEARCH-SCOPE-0.12.0.dev7.json",
+      "sha256": "ba8d84947594fd2152427c15b13bf8e6ce5e4d5f86a175c8eadf54dbbaf22041",
+      "size": 8943
+    },
+    {
+      "git_blob_sha1": "ad1d9513c73350a017e01888779586bd1bdd2894",
+      "mode": "100644",
+      "path": "docs/workbench/RESEARCH-SCOPE-0.12.0.dev8.json",
+      "sha256": "04bef44ba2ad4026009ae1e3cd77d93bb5d2c60b83c35cc480565110659b3158",
+      "size": 10724
+    },
+    {
+      "git_blob_sha1": "48f304a0deb836653ed33e1441913e41912e57be",
+      "mode": "100644",
+      "path": "docs/workbench/RESEARCH-WORKFLOWS-0.12.0.dev4.en.txt",
+      "sha256": "a25a10b57564774eb8693c038e0513e08ad7691452f0092028824c70e1506a3f",
+      "size": 5763
+    },
+    {
+      "git_blob_sha1": "7738dc7ed6a94d722953cf0924b9c7bd4c4a3cf1",
+      "mode": "100644",
+      "path": "docs/workbench/RESEARCH-WORKFLOWS-0.12.0.dev4.txt",
+      "sha256": "fa94a468c4c5b6f5ed16bd354372c4499a1744b5601fac7f6de4252bd75ed1c2",
+      "size": 7904
+    },
+    {
+      "git_blob_sha1": "f5bd29938b369d513cb012a697a1f875b51157b6",
+      "mode": "100644",
+      "path": "docs/workbench/RESEARCH-WORKFLOWS-0.12.0.dev5.en.txt",
+      "sha256": "2dd6b9a9dc72bd8b6610519d56d4e6a1914fd256dc87a777bdde39982f340c63",
+      "size": 9802
+    },
+    {
+      "git_blob_sha1": "1045ac8e65a392c6c5b3161243e7ab9568e32eac",
+      "mode": "100644",
+      "path": "docs/workbench/RESEARCH-WORKFLOWS-0.12.0.dev5.txt",
+      "sha256": "2616f00cdaff8f8e5d98a9d203ca6b8914d3e2f35c541ad8c7af5d25bb165e5e",
+      "size": 11314
+    },
+    {
+      "git_blob_sha1": "e0558aa53184c6744d4faefcb587341c8e5f1a09",
+      "mode": "100644",
+      "path": "docs/workbench/RESEARCH-WORKFLOWS-0.12.0.dev6.en.txt",
+      "sha256": "9cc173027a7434691f745331f8a3099fc1e380c5f083f71aa7369a2925f9e0f9",
+      "size": 3152
+    },
+    {
+      "git_blob_sha1": "be2feca3d949de69ce95309732f9a7b2b82a7b3d",
+      "mode": "100644",
+      "path": "docs/workbench/RESEARCH-WORKFLOWS-0.12.0.dev6.txt",
+      "sha256": "7b471909fc2b5cf294e2e99cf04553096c3b236323776e72bdc85c6862e957d3",
+      "size": 3742
+    },
+    {
+      "git_blob_sha1": "53987fdbd6fdeea187694b7f9fe3f5a67b0464c7",
+      "mode": "100644",
+      "path": "docs/workbench/RESEARCH-WORKFLOWS-0.12.0.dev7.en.txt",
+      "sha256": "229eab4d7e79cff7422053722ec9b7108a56afd300de7648daaa37462540abb4",
+      "size": 6159
+    },
+    {
+      "git_blob_sha1": "cb49971006fb0e438314a0993096687c9e960955",
+      "mode": "100644",
+      "path": "docs/workbench/RESEARCH-WORKFLOWS-0.12.0.dev7.txt",
+      "sha256": "41a0f03fb8bb959015eb6d15220da6d98ee14019118ae38b35330888e6455f3f",
+      "size": 6858
+    },
+    {
+      "git_blob_sha1": "f9751505d10817b8016c8b0430542a428ae5ee2f",
+      "mode": "100644",
+      "path": "docs/workbench/RESEARCH-WORKFLOWS-0.12.0.dev8.en.txt",
+      "sha256": "8e5237f2ba1a7a9d0c43335a1dafe461e518fa3fbb99e466815a864b51e356be",
+      "size": 8767
+    },
+    {
+      "git_blob_sha1": "280d7bb4d1efa993680f8c512d48060b98e1c1b4",
+      "mode": "100644",
+      "path": "docs/workbench/RESEARCH-WORKFLOWS-0.12.0.dev8.txt",
+      "sha256": "b5356f25b21dbcac5a081d5783404344718da4e2df9a027dd330357199d449cf",
+      "size": 10172
+    },
+    {
+      "git_blob_sha1": "5d6def4bd6255c5b5d9ae988a2cc9e24274cfd94",
+      "mode": "100644",
+      "path": "docs/workbench/ROLLBACK-historical-0.10.0.md",
+      "sha256": "3814dcd4429f7998e7901e99d26b65de248de90c1345939e119aae1847ec6c82",
+      "size": 966
+    },
+    {
+      "git_blob_sha1": "9f3c7df3817e3c754c9fd94709aaae01c416e75b",
+      "mode": "100644",
+      "path": "docs/workbench/ROLLBACK.md",
+      "sha256": "b3f29adc47511290876256d238c63893e55bc5ad86a515549e0c0d0fe473ca73",
+      "size": 2381
+    },
+    {
+      "git_blob_sha1": "a6cd6975d072f9d0c8773e13662ca04ac12997bf",
+      "mode": "100644",
+      "path": "docs/workbench/SCIENTIFIC-DEPTH-0.12.txt",
+      "sha256": "5af4a1fcf8f6d25611b4acdbad269f3b4d37de4b2878bd61d044ac6c38dbdd75",
+      "size": 6628
+    },
+    {
+      "git_blob_sha1": "326e6da1a484bdd4f19dedca35f121b2c6665584",
+      "mode": "100644",
+      "path": "docs/workbench/SCIENTIFIC-ROADMAP.json",
+      "sha256": "ae78bf48d3517ea3f0cff2c0342b49d5c7a43a767cca219ff7886d3ba54554c2",
+      "size": 129070
+    },
+    {
+      "git_blob_sha1": "9806a3e1fbcb177a4593a681142bf2da59f55309",
+      "mode": "100644",
+      "path": "docs/workbench/SCIENTIFIC-ROADMAP.txt",
+      "sha256": "d82a634a0fc2966ea9d4c8dc5115826dba4195e3e892b3bdb6fa430d57b9e0d2",
+      "size": 17715
+    },
+    {
+      "git_blob_sha1": "1402d02f70c755c36181d390c42e1591f6c0f271",
+      "mode": "100644",
+      "path": "docs/workbench/SHARED-MIGRATION.json",
+      "sha256": "6893b123b7e2a4881f5b7bf24e3df75b704de20224319350f0e252de12b1ba21",
+      "size": 6168
+    },
+    {
+      "git_blob_sha1": "775bd692dec1c77a496a3b640303429543e8e7e1",
+      "mode": "100644",
+      "path": "docs/workbench/THIRD_PARTY_NOTICES.en.md",
+      "sha256": "31becdb3cca8482ddbb41bdcabe503343ea235f4d3d54a838e6b354e0bd3e119",
+      "size": 3215
+    },
+    {
+      "git_blob_sha1": "424dbb374621f09ac190c898e6953823e60e49cc",
+      "mode": "100644",
+      "path": "docs/workbench/THIRD_PARTY_NOTICES.md",
+      "sha256": "12953a0e2295d1d572a70089b140d96065e206a1a8b4f50b565c050e220ac4e3",
+      "size": 3254
+    },
+    {
+      "git_blob_sha1": "8e425d2e390e9bd13030dfde9a3034b6be34422d",
+      "mode": "100644",
+      "path": "docs/workbench/VALIDATION-historical-0.10.0.md",
+      "sha256": "4ff1a26eb9407844a826787e5a710246f0785028b01109c17e2078d44ba74bfe",
+      "size": 4106
+    },
+    {
+      "git_blob_sha1": "941ef4a1b20b765606d30ce7ce22e7ee42a78f7b",
+      "mode": "100644",
+      "path": "docs/workbench/VALIDATION.md",
+      "sha256": "fd28599a20618d9c841d8d4c0669e74b1141382a7b4e7272830bade201df6f1b",
+      "size": 2441
+    },
+    {
+      "git_blob_sha1": "7596ff79458d526c2b0cd851a7f73c4a7825d0a1",
+      "mode": "100644",
+      "path": "docs/workbench/WORK-HANDOFF-0.11.0.txt",
+      "sha256": "ae1293de4fdbdfaa03ca70e51345c5e3a27e9daaffbd930b9058ce6741576d9e",
+      "size": 2404
+    },
+    {
+      "git_blob_sha1": "cba42cffc2901212c539e558950c6f6ed985d628",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/_openmp_mutex-4.5-8_kmp_llvm/LICENSE",
+      "sha256": "344c439ba60e5db75f0c894fdd22e3445db089b3bd936806bdf128c0016c12c7",
+      "size": 1508
+    },
+    {
+      "git_blob_sha1": "d5ba276d41cb742ce2290f8122fd1cbdade96c18",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/_python_abi3_support-1.0-hd8ed1ab_3/LICENSE.txt",
+      "sha256": "0cf2e684551adc3ab366fa08eb78c211ddd309cd560ccf9d459bdf3290396b12",
+      "size": 1487
+    },
+    {
+      "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/aws-c-auth-1.0.0-h7648d90_2/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358
+    },
+    {
+      "git_blob_sha1": "67db8588217f266eb561f75fae738656325deac9",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/aws-c-cal-1.0.0-hcf7459e_1/LICENSE",
+      "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "size": 10142
+    },
+    {
+      "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/aws-c-common-1.0.5-hebe6cf0_0/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358
+    },
+    {
+      "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/aws-c-compression-1.0.0-ha404f16_1/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358
+    },
+    {
+      "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/aws-c-http-1.0.0-h392d1a3_1/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358
+    },
+    {
+      "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/aws-c-io-1.0.0-h07ba609_0/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358
+    },
+    {
+      "git_blob_sha1": "67db8588217f266eb561f75fae738656325deac9",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/aws-c-s3-1.0.0-hfe03eda_1/LICENSE",
+      "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "size": 10142
+    },
+    {
+      "git_blob_sha1": "67db8588217f266eb561f75fae738656325deac9",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/aws-c-sdkutils-1.0.1-ha404f16_0/LICENSE",
+      "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "size": 10142
+    },
+    {
+      "git_blob_sha1": "8dada3edaf50dbc082c9a125058f25def75e625a",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/aws-checksums-1.0.1-ha404f16_0/LICENSE",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "size": 11357
+    },
+    {
+      "git_blob_sha1": "33b7cdd2dbaeddce1e35aa1a13f63d71154dc42f",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/brotli-1.2.1-h505cf86_0/LICENSE",
+      "sha256": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94",
+      "size": 1084
+    },
+    {
+      "git_blob_sha1": "33b7cdd2dbaeddce1e35aa1a13f63d71154dc42f",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/brotli-bin-1.2.1-h9908984_0/LICENSE",
+      "sha256": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94",
+      "size": 1084
+    },
+    {
+      "git_blob_sha1": "81a37eab7a5be1a34456f38adb74928cc9073e9b",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/bzip2-1.0.8-hda65f42_10/LICENSE",
+      "sha256": "c6dbbf828498be844a89eaa3b84adbab3199e342eb5cb2ed2f0d4ba7ec0f38a3",
+      "size": 1896
+    },
+    {
+      "git_blob_sha1": "910ddded5c7a698cbf42c4819d24850aff72d744",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/c-ares-1.34.9-hebe6cf0_0/LICENSE.md",
+      "sha256": "460f5e768fda3752ca2169a95df062578a10fb126bfd65f3b9b1a1bed2f84807",
+      "size": 1211
+    },
+    {
+      "git_blob_sha1": "62b076cdee58ec8f34034141ba0befd9015b0c7e",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/ca-certificates-2026.10.23-hbd8a1cb_0/LICENSE",
+      "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+      "size": 989
+    },
+    {
+      "git_blob_sha1": "9725772c7967075d97dc78d60f3735435eccba63",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/charset-normalizer-3.5.2-h1114479_0/LICENSE",
+      "sha256": "6d0d41bfe170ac6c7dc248c9a63e254d0fb45a60d50a8257d0af92c6e249b887",
+      "size": 1071
+    },
+    {
+      "git_blob_sha1": "4154617cac3cec807c2adb51f297266faeb5abc1",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/charset-normalizer-3.5.2-h1114479_0/data/NOTICE.md",
+      "sha256": "0cb3efcfd8f7a02a337e98dc3de4b0b57424d7208a332b26e7deb8cb94c13922",
+      "size": 490
+    },
+    {
+      "git_blob_sha1": "93e41fb6965a930641ba181a3ae4e1008246d9d5",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/contourpy-1.3.3-py311h724c32c_4/LICENSE",
+      "sha256": "34170979fc64f4f5e6dfa66ef27dec314ffffc5852000c60f4836ec1dfbf156e",
+      "size": 1534
+    },
+    {
+      "git_blob_sha1": "c3427542be4025e6e99204faea672038b01e0c83",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/cosma-scalapack-2.8.4-mpi_mpich_h83d8579_2/LICENSE",
+      "sha256": "f228ceeffb314165b08ab57cc6a65bd977b0862937f1e9b7ec1065520fdf8b2c",
+      "size": 1607
+    },
+    {
+      "git_blob_sha1": "c6ab4a0014e3dd2030fecdd2e8fb8a0e1b59bf17",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/costa-2.3.3-mpi_mpich_h0f5d42d_0/LICENSE",
+      "sha256": "b12704f8533853f7929395750667243c80f54bdb8b790ba876119ee0f3238003",
+      "size": 1520
+    },
+    {
+      "git_blob_sha1": "c6ab4a0014e3dd2030fecdd2e8fb8a0e1b59bf17",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/costa-scalapack-2.3.3-mpi_mpich_h0f5d42d_0/LICENSE",
+      "sha256": "b12704f8533853f7929395750667243c80f54bdb8b790ba876119ee0f3238003",
+      "size": 1520
+    },
+    {
+      "git_blob_sha1": "d159169d1050894d3ea3b98e1c965c4058208fe1",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/cp2k-2026.2-mpi_mpich_h9d9d674_110/LICENSE",
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "size": 18092
+    },
+    {
+      "git_blob_sha1": "f26bcf4d2de6eb136e31006ca3ab447d5e488adf",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/cpython-3.11.18-py311hd8ed1ab_0/LICENSE",
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+      "size": 13936
+    },
+    {
+      "git_blob_sha1": "d41d808995af2d59db2496a3ae772ca3d849cab2",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/cycler-0.12.1-pyhcf101f3_2/LICENSE",
+      "sha256": "f1218143d766da3fea66f13396b7f15df46a83303f29bf96ba6e98eb4d42f408",
+      "size": 1497
+    },
+    {
+      "git_blob_sha1": "e648aa5950319db83c993931b2621cfe8b8c2f0b",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/dbcsr-2.10.0-mpi_mpich_h27fd2e0_1/LICENSE",
+      "sha256": "5d5b6c13be0a23c635486b73275308e91985d13f5c5096bed4aa447605f87acd",
+      "size": 18109
+    },
+    {
+      "git_blob_sha1": "94a9ed024d3859793618152ea559a168bbcbb5e2",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/elpa-2026.02.002-mpi_mpich_h49e544b_2/COPYING/gpl.txt",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "size": 35147
+    },
+    {
+      "git_blob_sha1": "65c5ca88a67c30becee01c5a8816d964b03862f9",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/elpa-2026.02.002-mpi_mpich_h49e544b_2/COPYING/lgpl.txt",
+      "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+      "size": 7651
+    },
+    {
+      "git_blob_sha1": "859cab465df3424fad293b41858224166c317c4c",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/elpa-2026.02.002-mpi_mpich_h49e544b_2/LICENSE",
+      "sha256": "fc4be8d6cf2082e1469b1deba316cf133fbf9527b845a463e94c2a1ab5e11ded",
+      "size": 1269
+    },
+    {
+      "git_blob_sha1": "1cd1ef92696b65b2ecb0e560e622f0a0e869dcf3",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/fmt-12.1.0-h76c4fd7_1/LICENSE",
+      "sha256": "07580f2a3b35709ce703d523f447b242f6dfec7582a8c0df102c7fa2849375f8",
+      "size": 1431
+    },
+    {
+      "git_blob_sha1": "df52c1709bea171104d41bf084313ea434858423",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/font-ttf-dejavu-sans-mono-2.37-hab24e00_0/LICENSE",
+      "sha256": "7a083b136e64d064794c3419751e5c7dd10d2f64c108fe5ba161eae5e5958a93",
+      "size": 8816
+    },
+    {
+      "git_blob_sha1": "edd95a173bb6eb874d1640e3dba2a77878ca9f9f",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/font-ttf-inconsolata-3.000-h77eed37_0/OFL.txt",
+      "sha256": "5d362a6f8690517fd9a5573128a081d8bbbb2f92714cf00556e08fbbe9600426",
+      "size": 4394
+    },
+    {
+      "git_blob_sha1": "9f9886d387574d5e34c03d38e970225a5fc2f1cc",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/font-ttf-source-code-pro-2.038-h77eed37_0/LICENSE.md",
+      "sha256": "1036668c56392d012c81aa1c84cd8aacea3e767c52190f789d14857b3d0a5765",
+      "size": 4578
+    },
+    {
+      "git_blob_sha1": "ae78a8f94eae372cb1ca4e14b67244342fce604e",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/font-ttf-ubuntu-0.83-h77eed37_3/LICENCE.txt",
+      "sha256": "2f0015108d68627bd788d313f529c21ff4da2c2c42a5e1f3883acc83480f9002",
+      "size": 4673
+    },
+    {
+      "git_blob_sha1": "4da0ff7b7b79927d123bb865984f4d07445d4bef",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/fonts-conda-ecosystem-1-0/LICENSE.txt",
+      "sha256": "e7e41b9bdcc1e5a3b3f897a084ae48ac2a1a50172edf1a9a29ad482e0c5e8341",
+      "size": 1488
+    },
+    {
+      "git_blob_sha1": "4da0ff7b7b79927d123bb865984f4d07445d4bef",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/fonts-conda-forge-1-hc364b38_1/LICENSE.txt",
+      "sha256": "e7e41b9bdcc1e5a3b3f897a084ae48ac2a1a50172edf1a9a29ad482e0c5e8341",
+      "size": 1488
+    },
+    {
+      "git_blob_sha1": "cc633905d333c4b42c1a0c8b34e9f734adeb6e1e",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/fonttools-4.68.0-py311h92159aa_0/LICENSE",
+      "sha256": "6787208f83f659ccbc2223b2fde952ffa6f7e8aca62f1a8a2bf5bc51bb1b2383",
+      "size": 1072
+    },
+    {
+      "git_blob_sha1": "b9e8cbd66ffff526113350953f4a2f4252a92f49",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/freetype-2.14.3-ha770c72_2/docs/FTL.TXT",
+      "sha256": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f",
+      "size": 6743
+    },
+    {
+      "git_blob_sha1": "b2fe7b6af3535ebc1e018dd2fe6c993330c031fa",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/freetype-2.14.3-ha770c72_2/docs/GPLv2.TXT",
+      "sha256": "c4120c6752c910c299e3bd9cb3a46ff262c268303ca2069b61f92f10a5656c18",
+      "size": 17994
+    },
+    {
+      "git_blob_sha1": "e3d4181a9cadb3c0831f23723d9e4225c2f33d39",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/freetype-py-2.3.0-pyhd8ed1ab_0/LICENSE.txt",
+      "sha256": "60386caf4d85fb57b5cc5470f1a00de1692fb28e8b731f7f9187f64451dbe641",
+      "size": 1585
+    },
+    {
+      "git_blob_sha1": "358fffa89993c7a9f255d4c81b0bd0adcd2728d8",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/gpu-backend/cuda-cccl_linux-64/LICENSE",
+      "sha256": "f176e5fd245a4ff1d7aee743e345e14b29c4b724f150e4858c4c6a313966d1fb",
+      "size": 67875
+    },
+    {
+      "git_blob_sha1": "358fffa89993c7a9f255d4c81b0bd0adcd2728d8",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/gpu-backend/cuda-crt-dev_linux-64/crt/LICENSE",
+      "sha256": "f176e5fd245a4ff1d7aee743e345e14b29c4b724f150e4858c4c6a313966d1fb",
+      "size": 67875
+    },
+    {
+      "git_blob_sha1": "358fffa89993c7a9f255d4c81b0bd0adcd2728d8",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/gpu-backend/cuda-crt-tools/crt/LICENSE",
+      "sha256": "f176e5fd245a4ff1d7aee743e345e14b29c4b724f150e4858c4c6a313966d1fb",
+      "size": 67875
+    },
+    {
+      "git_blob_sha1": "358fffa89993c7a9f255d4c81b0bd0adcd2728d8",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/gpu-backend/cuda-cudart-dev/LICENSE",
+      "sha256": "f176e5fd245a4ff1d7aee743e345e14b29c4b724f150e4858c4c6a313966d1fb",
+      "size": 67875
+    },
+    {
+      "git_blob_sha1": "358fffa89993c7a9f255d4c81b0bd0adcd2728d8",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/gpu-backend/cuda-cudart-dev_linux-64/LICENSE",
+      "sha256": "f176e5fd245a4ff1d7aee743e345e14b29c4b724f150e4858c4c6a313966d1fb",
+      "size": 67875
+    },
+    {
+      "git_blob_sha1": "358fffa89993c7a9f255d4c81b0bd0adcd2728d8",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/gpu-backend/cuda-cudart-static/LICENSE",
+      "sha256": "f176e5fd245a4ff1d7aee743e345e14b29c4b724f150e4858c4c6a313966d1fb",
+      "size": 67875
+    },
+    {
+      "git_blob_sha1": "358fffa89993c7a9f255d4c81b0bd0adcd2728d8",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/gpu-backend/cuda-cudart-static_linux-64/LICENSE",
+      "sha256": "f176e5fd245a4ff1d7aee743e345e14b29c4b724f150e4858c4c6a313966d1fb",
+      "size": 67875
+    },
+    {
+      "git_blob_sha1": "358fffa89993c7a9f255d4c81b0bd0adcd2728d8",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/gpu-backend/cuda-cudart/LICENSE",
+      "sha256": "f176e5fd245a4ff1d7aee743e345e14b29c4b724f150e4858c4c6a313966d1fb",
+      "size": 67875
+    },
+    {
+      "git_blob_sha1": "358fffa89993c7a9f255d4c81b0bd0adcd2728d8",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/gpu-backend/cuda-cudart_linux-64/LICENSE",
+      "sha256": "f176e5fd245a4ff1d7aee743e345e14b29c4b724f150e4858c4c6a313966d1fb",
+      "size": 67875
+    },
+    {
+      "git_blob_sha1": "358fffa89993c7a9f255d4c81b0bd0adcd2728d8",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/gpu-backend/cuda-driver-dev_linux-64/LICENSE",
+      "sha256": "f176e5fd245a4ff1d7aee743e345e14b29c4b724f150e4858c4c6a313966d1fb",
+      "size": 67875
+    },
+    {
+      "git_blob_sha1": "358fffa89993c7a9f255d4c81b0bd0adcd2728d8",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/gpu-backend/cuda-nvcc-dev_linux-64/nvcc/LICENSE",
+      "sha256": "f176e5fd245a4ff1d7aee743e345e14b29c4b724f150e4858c4c6a313966d1fb",
+      "size": 67875
+    },
+    {
+      "git_blob_sha1": "358fffa89993c7a9f255d4c81b0bd0adcd2728d8",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/gpu-backend/cuda-nvcc-impl/nvcc/LICENSE",
+      "sha256": "f176e5fd245a4ff1d7aee743e345e14b29c4b724f150e4858c4c6a313966d1fb",
+      "size": 67875
+    },
+    {
+      "git_blob_sha1": "358fffa89993c7a9f255d4c81b0bd0adcd2728d8",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/gpu-backend/cuda-nvcc-tools/nvcc/LICENSE",
+      "sha256": "f176e5fd245a4ff1d7aee743e345e14b29c4b724f150e4858c4c6a313966d1fb",
+      "size": 67875
+    },
+    {
+      "git_blob_sha1": "6622367aff6567f25c18f500137a36caf101ea50",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/gpu-backend/cuda-nvcc/LICENSE.txt",
+      "sha256": "e2c71babfd18a8e69542dd7e9ca018f9caa438094001a58e6bc4d8c999bf0d07",
+      "size": 63021
+    },
+    {
+      "git_blob_sha1": "6622367aff6567f25c18f500137a36caf101ea50",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/gpu-backend/cuda-nvcc_linux-64/LICENSE.txt",
+      "sha256": "e2c71babfd18a8e69542dd7e9ca018f9caa438094001a58e6bc4d8c999bf0d07",
+      "size": 63021
+    },
+    {
+      "git_blob_sha1": "358fffa89993c7a9f255d4c81b0bd0adcd2728d8",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/gpu-backend/cuda-nvrtc-dev/LICENSE",
+      "sha256": "f176e5fd245a4ff1d7aee743e345e14b29c4b724f150e4858c4c6a313966d1fb",
+      "size": 67875
+    },
+    {
+      "git_blob_sha1": "358fffa89993c7a9f255d4c81b0bd0adcd2728d8",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/gpu-backend/cuda-nvrtc/LICENSE",
+      "sha256": "f176e5fd245a4ff1d7aee743e345e14b29c4b724f150e4858c4c6a313966d1fb",
+      "size": 67875
+    },
+    {
+      "git_blob_sha1": "358fffa89993c7a9f255d4c81b0bd0adcd2728d8",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/gpu-backend/cuda-nvvm-dev_linux-64/nvvm/LICENSE",
+      "sha256": "f176e5fd245a4ff1d7aee743e345e14b29c4b724f150e4858c4c6a313966d1fb",
+      "size": 67875
+    },
+    {
+      "git_blob_sha1": "358fffa89993c7a9f255d4c81b0bd0adcd2728d8",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/gpu-backend/cuda-nvvm-impl/nvvm/LICENSE",
+      "sha256": "f176e5fd245a4ff1d7aee743e345e14b29c4b724f150e4858c4c6a313966d1fb",
+      "size": 67875
+    },
+    {
+      "git_blob_sha1": "358fffa89993c7a9f255d4c81b0bd0adcd2728d8",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/gpu-backend/cuda-nvvm-tools/nvvm/LICENSE",
+      "sha256": "f176e5fd245a4ff1d7aee743e345e14b29c4b724f150e4858c4c6a313966d1fb",
+      "size": 67875
+    },
+    {
+      "git_blob_sha1": "6622367aff6567f25c18f500137a36caf101ea50",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/gpu-backend/cuda-version/LICENSE.txt",
+      "sha256": "e2c71babfd18a8e69542dd7e9ca018f9caa438094001a58e6bc4d8c999bf0d07",
+      "size": 63021
+    },
+    {
+      "git_blob_sha1": "358fffa89993c7a9f255d4c81b0bd0adcd2728d8",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/gpu-backend/libcublas/LICENSE",
+      "sha256": "f176e5fd245a4ff1d7aee743e345e14b29c4b724f150e4858c4c6a313966d1fb",
+      "size": 67875
+    },
+    {
+      "git_blob_sha1": "358fffa89993c7a9f255d4c81b0bd0adcd2728d8",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/gpu-backend/libcufft/LICENSE",
+      "sha256": "f176e5fd245a4ff1d7aee743e345e14b29c4b724f150e4858c4c6a313966d1fb",
+      "size": 67875
+    },
+    {
+      "git_blob_sha1": "358fffa89993c7a9f255d4c81b0bd0adcd2728d8",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/gpu-backend/libnvjitlink/LICENSE",
+      "sha256": "f176e5fd245a4ff1d7aee743e345e14b29c4b724f150e4858c4c6a313966d1fb",
+      "size": 67875
+    },
+    {
+      "git_blob_sha1": "60abcc29ca67d24cee34ae67e045c041f3692b47",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/hdf5-2.2.0-mpi_mpich_h581622d_1/LICENSE",
+      "sha256": "b384492d25c6e4a49f371b646d9a81bc0a4b97cf0c66c2f3ed1b35f78a148732",
+      "size": 5848
+    },
+    {
+      "git_blob_sha1": "5a2eda629500c36c75377c1d693d8b584fcf40e6",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/icu-78.3-py310h44b86e0_2/LICENSE",
+      "sha256": "e55522d81edc687a341a4411e0776e54ca654e90147f354a90458aaced4116af",
+      "size": 27718
+    },
+    {
+      "git_blob_sha1": "7b25cfb85f10bb21140ba18e5df5087d75406dd5",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/importlib-resources-7.1.0-pyhd8ed1ab_0/LICENSE",
+      "sha256": "e2f7bb0557e7a381499f15baa7c1d776d83d6616599179d71d3109b8e39f7b25",
+      "size": 10278
+    },
+    {
+      "git_blob_sha1": "7b25cfb85f10bb21140ba18e5df5087d75406dd5",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/importlib_resources-7.1.0-pyhd8ed1ab_0/LICENSE",
+      "sha256": "e2f7bb0557e7a381499f15baa7c1d776d83d6616599179d71d3109b8e39f7b25",
+      "size": 10278
+    },
+    {
+      "git_blob_sha1": "8df6bac4d072d6def8cb74fb20488099ea8c8266",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/kiwisolver-1.5.1-py311h4c6fd42_3/LICENSE",
+      "sha256": "529c40e5f67f2f88904657a9f7879ae2f8dc76bc9bfef9cb10d988b48804ed61",
+      "size": 3289
+    },
+    {
+      "git_blob_sha1": "c1b8164c3b59dbdb38461f82ce19f54099c1f71e",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/krb5-1.22.2-hbc21106_2/doc/notice.rst",
+      "sha256": "35a540e57bd0c22f1a5c8262dac9f80b1b440ce249db8d2d02604c800149b52e",
+      "size": 62479
+    },
+    {
+      "git_blob_sha1": "85480b50b0c5860b541dc3b0032084c55ca91dcd",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/lcms2-2.19.1-h9073bf1_3/LICENSE",
+      "sha256": "6dbd60437f8ef91d8de1f08ad75882547fd4931bfcc3566a0735f28db1484d31",
+      "size": 1080
+    },
+    {
+      "git_blob_sha1": "863d15091ebca6473a211f9d99a0051502f63d8b",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/lerc-4.2.0-hdb68285_0/LICENSE",
+      "sha256": "77a8b761727c75e2167b15bfdf61b2c0bcf8792271228bebe80779106ad00671",
+      "size": 9198
+    },
+    {
+      "git_blob_sha1": "ccd61dcfe3dbcdf77a72794d7794b1e112a39e0b",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/libabseil-20260817.0-cxx17_hbb87c76_2/LICENSE",
+      "sha256": "c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747",
+      "size": 11361
+    },
+    {
+      "git_blob_sha1": "485acdae3bc9f5bc7f4b5cb77844da57b30a5ea0",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/libaec-1.1.7-h659bb9a_0/LICENSE.txt",
+      "sha256": "9fdabba96fbc46af0ca018f86329f1e06e873b25801732001128d5afca265e36",
+      "size": 1346
+    },
+    {
+      "git_blob_sha1": "cba42cffc2901212c539e558950c6f6ed985d628",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/libblas-3.11.0-11_h4a7cf45_openblas/LICENSE.txt",
+      "sha256": "344c439ba60e5db75f0c894fdd22e3445db089b3bd936806bdf128c0016c12c7",
+      "size": 1508
+    },
+    {
+      "git_blob_sha1": "36b7cd93cdfbac762f5be4c6ce276df2ea6305c2",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/libboost-1.90.0-h1101c1b_3/LICENSE_1_0.txt",
+      "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566",
+      "size": 1338
+    },
+    {
+      "git_blob_sha1": "36b7cd93cdfbac762f5be4c6ce276df2ea6305c2",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/libboost-python-1.90.0-py311hffe79c6_3/LICENSE_1_0.txt",
+      "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566",
+      "size": 1338
+    },
+    {
+      "git_blob_sha1": "33b7cdd2dbaeddce1e35aa1a13f63d71154dc42f",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/libbrotlicommon-1.2.1-h39a168f_0/LICENSE",
+      "sha256": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94",
+      "size": 1084
+    },
+    {
+      "git_blob_sha1": "33b7cdd2dbaeddce1e35aa1a13f63d71154dc42f",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/libbrotlidec-1.2.1-ha411449_0/LICENSE",
+      "sha256": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94",
+      "size": 1084
+    },
+    {
+      "git_blob_sha1": "33b7cdd2dbaeddce1e35aa1a13f63d71154dc42f",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/libbrotlienc-1.2.1-h018ffa1_0/LICENSE",
+      "sha256": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94",
+      "size": 1084
+    },
+    {
+      "git_blob_sha1": "cba42cffc2901212c539e558950c6f6ed985d628",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/libcblas-3.11.0-11_h0358290_openblas/LICENSE.txt",
+      "sha256": "344c439ba60e5db75f0c894fdd22e3445db089b3bd936806bdf128c0016c12c7",
+      "size": 1508
+    },
+    {
+      "git_blob_sha1": "2fdabd48afad852a0ba6b3cbd388d579e06e6fc1",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/libev-4.33-h280c20c_3/LICENSE",
+      "sha256": "c4dd1a5bc38b041a320b93c5d6c08f5c41a63f2ce718ee16cfcb757fad448199",
+      "size": 2055
+    },
+    {
+      "git_blob_sha1": "90a8b230284e5cfbf02cbed3431116922bd84663",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/libffi-3.7.0-h81df57d_1/LICENSE",
+      "sha256": "17b64dc60f3b6897a60f971e288b973f655c2edcdf08b25f3c3dd5549857881c",
+      "size": 1132
+    },
+    {
+      "git_blob_sha1": "c9aa53018e7609d2481f8c617a23276cbdfd81ee",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/libglib-2.90.0-h569388d_0/LICENSES/LGPL-2.1-or-later.txt",
+      "sha256": "fa6f36630bb1e0c571d34b2bbdf188d08495c9dbf58f28cac112f303fc1f58fb",
+      "size": 25967
+    },
+    {
+      "git_blob_sha1": "5e7b1d71503f158a57068a2241cd80cce2afbd69",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/libint-2.13.1-hf69fcad_1/LICENSE",
+      "sha256": "6962298db47a864730db13ffc3db627e6e0524de08ec2ead983efa02fd0736fa",
+      "size": 733
+    },
+    {
+      "git_blob_sha1": "5e7b1d71503f158a57068a2241cd80cce2afbd69",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/libint-fortran-devel-2.13.1-he82626a_1/LICENSE",
+      "sha256": "6962298db47a864730db13ffc3db627e6e0524de08ec2ead983efa02fd0736fa",
+      "size": 733
+    },
+    {
+      "git_blob_sha1": "37a489b245eeb16c9ad8fae217b54f07ca00a65c",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/libjpeg-turbo-3.2.1-h7cc23a3_0/LICENSE.md",
+      "sha256": "ba6bceebcba0fdd35488477c2cca8c4632ce82c74dbfbc87d886ce6fc4433579",
+      "size": 6077
+    },
+    {
+      "git_blob_sha1": "cba42cffc2901212c539e558950c6f6ed985d628",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/liblapack-3.11.0-11_h47877c9_openblas/LICENSE.txt",
+      "sha256": "344c439ba60e5db75f0c894fdd22e3445db089b3bd936806bdf128c0016c12c7",
+      "size": 1508
+    },
+    {
+      "git_blob_sha1": "22745000fc9132da66655b83e0a1659155db4f51",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/libopenblas-0.3.34-openmp_h156ec52_2/LICENSE",
+      "sha256": "190b5a9c8d9723fe958ad33916bd7346d96fab3c5ea90832bb02d854f620fcff",
+      "size": 1548
+    },
+    {
+      "git_blob_sha1": "96b04c9885751071d9513ee9871b400d75379ea8",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/libopenblas-0.3.34-openmp_h156ec52_2/lapack-netlib/LICENSE",
+      "sha256": "978539245c405775bf347b1256c36df4daf8b69a64b099e94b1d53742201621e",
+      "size": 2266
+    },
+    {
+      "git_blob_sha1": "1b765ae9f96abea77d3d9a88c543e3b5f4725813",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/libpng-1.6.59-h922cc85_0/LICENSE",
+      "sha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526",
+      "size": 5345
+    },
+    {
+      "git_blob_sha1": "19b305b00060a774a9180fb916c14b49edb2008f",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/libprotobuf-7.35.1-h8a00109_4/LICENSE",
+      "sha256": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d",
+      "size": 1732
+    },
+    {
+      "git_blob_sha1": "6207b50428429fc4f101e280cb63d9e1c2b17b67",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/libpsl-0.23.1-hd9e3e90_1/LICENSE",
+      "sha256": "e7c9f0d8498d28a360a7e8293ea70fd7bd952955b636938322c13d60a03b5a45",
+      "size": 1126
+    },
+    {
+      "git_blob_sha1": "f26bcf4d2de6eb136e31006ca3ab447d5e488adf",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/libpython-3.11.18-ha57cdbe_0_cpython/LICENSE",
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+      "size": 13936
+    },
+    {
+      "git_blob_sha1": "a44b4f5514d036de96f06f3cded34f634fd14cde",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/librdkit-2026.09.1-h61648e3_1/license.txt",
+      "sha256": "daeb8d194502cbcf34c05c39541a0d02be65bc9bada5b891c1974cd24e9fca30",
+      "size": 1580
+    },
+    {
+      "git_blob_sha1": "12d5ef231021c5da19f3b5af44192fb6f4184542",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/libtiff-4.7.2-hcc2c06a_1/LICENSE.md",
+      "sha256": "0e27c2382d7b8147972bbb746e04059a1152c8d0fda9d03ef1399d1a433c4ade",
+      "size": 2416
+    },
+    {
+      "git_blob_sha1": "c23172f7aff0254e4f0f163fb2e6e355cbaec5f4",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/libtorch-2.14.1-cpu_generic_hcc3cf58_2/LICENSE",
+      "sha256": "bd018feef8825e88181c84eb7e3aa4eafb8f08a20d9fd6ef948569610c4a3e43",
+      "size": 3464
+    },
+    {
+      "git_blob_sha1": "f32a818aada706cb91d75eaea22eeda40b2f0ab7",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/libtorch-2.14.1-cpu_generic_hcc3cf58_2/third_party/CMake/Copyright.txt",
+      "sha256": "49180074bc4e7fb3d5680e902c27e74e5d072989754dbda149e4413f02249c17",
+      "size": 5477
+    },
+    {
+      "git_blob_sha1": "6566365d4f238005a3358710e20b2acde266b594",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/libuv-1.52.1-h280c20c_1/LICENSE",
+      "sha256": "16de0c32b265cb7d46a6d3bd614f259dd4d693a5e26b3407b04aae8d73041f0c",
+      "size": 1079
+    },
+    {
+      "git_blob_sha1": "7c1dd7a3547e05d420eea2577358e805e56f81f9",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/libxs-1.0.0-h7a2f2b3_1/LICENSE.md",
+      "sha256": "1d4e61f9f88dbe6ea07dc7464bca070ff328f98bab54ad192be28986410ce97b",
+      "size": 1526
+    },
+    {
+      "git_blob_sha1": "db940bfb1f8aaf598167a2f34683929bfe5338fb",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/libxsmm-2.0.0-h7a2f2b3_0/LICENSE.md",
+      "sha256": "e60bc806cb48bb16fe29f5b03f5e33384f13063aa1c217dad62d983e318fba46",
+      "size": 1685
+    },
+    {
+      "git_blob_sha1": "b7a69d058e616651eae27b3f90c0b7fd36c099b2",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/libzlib-1.3.2-h25fd6f3_3/LICENSE",
+      "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2",
+      "size": 1002
+    },
+    {
+      "git_blob_sha1": "9907566382922012bef0c339f7b2b757c0f43e92",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/llvm-openmp-23.1.4-h7148c6a_0/openmp/LICENSE.TXT",
+      "sha256": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4",
+      "size": 19741
+    },
+    {
+      "git_blob_sha1": "ec51537db27dd4d9c9ed3cd39fd96485f3cfddea",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/matplotlib-base-3.11.2-py311hfea5af0_1/LICENSE/LICENSE",
+      "sha256": "5a1a81ea301728c8bba2933da832c0cd62229daf20893a024ab3d53244468dbc",
+      "size": 4830
+    },
+    {
+      "git_blob_sha1": "04ad21b5aef538119c307195f1b76dcfbb404878",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/mpi-1.0.1-mpich/LICENSE0.txt",
+      "sha256": "f8c925402b90f74566f71e64eea7bb9d83daac69cde71408ffd6c043be6a4991",
+      "size": 1497
+    },
+    {
+      "git_blob_sha1": "3aad37b8a0a3d589f6fc87be34925a604e5534ae",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/munkres-1.1.4-pyhd8ed1ab_1/LICENSE.md",
+      "sha256": "5e146a6732ad1351686c5eca491bf569065462a0cdd44157bb2e65cd4eadb75d",
+      "size": 565
+    },
+    {
+      "git_blob_sha1": "f37a12cc4cccf83af4517809791777e71c1df2a9",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/numpy-2.4.6-py311h2e04523_0/LICENSE.txt",
+      "sha256": "1be1df33863f97a7bc1c4d67980bd6c69c9a6fef0a5ee76e6ad6cb91e56e8491",
+      "size": 1543
+    },
+    {
+      "git_blob_sha1": "4de7f5cf14b3c9f8fbb74f6935ba826dd77cc8c1",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/onednn-3.14-omp_h64ed1e9_0/LICENSE",
+      "sha256": "e9fc874fc09801b9acf3411ba72394098473704d832d713404b6c4861a086318",
+      "size": 11607
+    },
+    {
+      "git_blob_sha1": "22745000fc9132da66655b83e0a1659155db4f51",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/openblas-0.3.34-openmp_hd0bf9d2_2/LICENSE",
+      "sha256": "190b5a9c8d9723fe958ad33916bd7346d96fab3c5ea90832bb02d854f620fcff",
+      "size": 1548
+    },
+    {
+      "git_blob_sha1": "96b04c9885751071d9513ee9871b400d75379ea8",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/openblas-0.3.34-openmp_hd0bf9d2_2/lapack-netlib/LICENSE",
+      "sha256": "978539245c405775bf347b1256c36df4daf8b69a64b099e94b1d53742201621e",
+      "size": 2266
+    },
+    {
+      "git_blob_sha1": "e8fa41040dfbe8be524cac5b1bb19d60c6eb0320",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/openjpeg-2.5.4-heb1ab33_2/LICENSE",
+      "sha256": "a6af136f3e15038a666b61f376612a07d9a4e48cb7c01adbf3e33b3f14ab49b6",
+      "size": 2112
+    },
+    {
+      "git_blob_sha1": "05ad7571e448b9d83ead5d4691274d9484574714",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/openldap-2.6.13-hbde042b_0/LICENSE",
+      "sha256": "310fe25c858a9515fc8c8d7d1f24a67c9496f84a91e0a0e41ea9975b1371e569",
+      "size": 2214
+    },
+    {
+      "git_blob_sha1": "49cc83d2ee29d13453188217f0e4edd70c7f842f",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/openssl-3.6.5-h781a0a9_0/LICENSE.txt",
+      "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+      "size": 10175
+    },
+    {
+      "git_blob_sha1": "6f62d44e4ef733c0e713afcd2371fed7f2b3de67",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/packaging-26.3-pyhc364b38_0/LICENSE",
+      "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+      "size": 197
+    },
+    {
+      "git_blob_sha1": "bd1cc2a30c626d0bbe43ab6ec1c4744c2e2df831",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/pandas-3.1.0-np2py311h1e9b377_0/LICENSE",
+      "sha256": "9850f6b5bdef7346503065807b878deb8058b976c5c329f4c4d23bf4796ce9ae",
+      "size": 1634
+    },
+    {
+      "git_blob_sha1": "c011511a4ab6bd2bc901608e6b4c0fad95fc410f",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/pillow-13.0.0-py311hf303fd3_0/LICENSE",
+      "sha256": "15181e7363dca9aed78b79bebebc7fde7f1814b8bd311ea3b87ae8ccadfc185b",
+      "size": 1457
+    },
+    {
+      "git_blob_sha1": "8e7b65eaf628360e6f32f4140fcdd7ec7c2b7077",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/pip-26.2.2-pyh8b19718_0/LICENSE.txt",
+      "sha256": "634300a669d49aeae65b12c6c48c924c51a4cdf3d1ff086dc3456dc8bcaa2104",
+      "size": 1093
+    },
+    {
+      "git_blob_sha1": "1d49def009e19e7b19370d994f6118cf482dada7",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/pugixml-1.15-h3f63f65_0/README.md",
+      "sha256": "667553d89e287203ca6ed690fa8cfc0ba24b3d7e624724bf14e6c63aab44911e",
+      "size": 3062
+    },
+    {
+      "git_blob_sha1": "e466b0dfda14f3a7c8ece512937eb99c8b7b6d68",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/pybind11-abi-11-hc364b38_1/LICENSE",
+      "sha256": "83965b843b98f670d3a85bd041ed4b372c8ec50d7b4a5995a83ac697ba675dcb",
+      "size": 1684
+    },
+    {
+      "git_blob_sha1": "f9f48d0619a386cd812261b41b04016207b72d5b",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/pyparsing-3.3.3-pyh5ded981_0/LICENSE",
+      "sha256": "a5425f9dc14ac74d4c5f0b679e941f2442e32cca7452a4418d5b1a49893ebe4e",
+      "size": 1062
+    },
+    {
+      "git_blob_sha1": "f26bcf4d2de6eb136e31006ca3ab447d5e488adf",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/python-3.11.18-h5f976f7_0_cpython/LICENSE",
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+      "size": 13936
+    },
+    {
+      "git_blob_sha1": "1e65815cf0b3132689485874a93034ede7206bf4",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/python-dateutil-3.0.0-pyh5ded981_0/LICENSE",
+      "sha256": "ba00f51a0d92823b5a1cde27d8b5b9d2321e67ed8da9bc163eff96d5e17e577e",
+      "size": 2889
+    },
+    {
+      "git_blob_sha1": "f26bcf4d2de6eb136e31006ca3ab447d5e488adf",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/python-gil-3.11.18-hd8ed1ab_0/LICENSE",
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+      "size": 13936
+    },
+    {
+      "git_blob_sha1": "a62e827c2862dda1a509f3998a42dbe48ddd0251",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/python-tzdata-2026.6-pyh5ded981_0/LICENSE",
+      "sha256": "df58f69ea88683035d720b5375bcef0cf5aeaa98a1d098d572e0992c378deb46",
+      "size": 625
+    },
+    {
+      "git_blob_sha1": "bc9189c759dd6b737cebb9cb2bd3cfcea6b427e5",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/python_abi-3.11-9_cp311/LICENSE",
+      "sha256": "44ef42d743263ebacf7f3d175a940c62959d75af9afd05ef016861e9b4bf2859",
+      "size": 1488
+    },
+    {
+      "git_blob_sha1": "122a00a4fa9933794601dca8bff713b4ea1459dc",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/qhull-2020.2-h434a139_5/COPYING.txt",
+      "sha256": "106d55c931fd6a84822e5345d900273d059f1c27310d02567ccb313c5d18c55d",
+      "size": 1720
+    },
+    {
+      "git_blob_sha1": "a44b4f5514d036de96f06f3cded34f634fd14cde",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/rdkit-2026.09.1-py311hc027fe1_1/license.txt",
+      "sha256": "daeb8d194502cbcf34c05c39541a0d02be65bc9bada5b891c1974cd24e9fca30",
+      "size": 1580
+    },
+    {
+      "git_blob_sha1": "44237612faa3af85200c32e9ce6971fdd9c09914",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/rdma-core-65.0-h7b4f2e6_0/LICENSE.txt",
+      "sha256": "f08d6a4befc1824cc6b88074477d75168a915803ad7f5502f76ab3081dd82ab0",
+      "size": 1296
+    },
+    {
+      "git_blob_sha1": "0ff4a17617915da75cff14d17c67538a957011ce",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/reportlab-5.1.0-pyh5ded981_0/LICENSE",
+      "sha256": "ef831761646313921375fc2cb888e8eeaf7da213d0b92852c10c42f3a0b4d138",
+      "size": 1707
+    },
+    {
+      "git_blob_sha1": "7bc3b2286998631bb47eb0a59d4612a761064c95",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/rlpycairo-0.4.0-pyh6c17108_0/LICENSE.txt",
+      "sha256": "e6f4275a29c690096fc19a00dbbe1c027e785a3c4895f28dd956eef0b945ea71",
+      "size": 1707
+    },
+    {
+      "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/s2n-1.7.7-ha5dc4ae_0/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358
+    },
+    {
+      "git_blob_sha1": "1b96ccc53b0085941b1de509576d6a339ab6c457",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/scalapack-2.2.0-h13b89aa_6/LICENSE",
+      "sha256": "5154d40910f242d2744854559c7c9a190522cc3e304b712cbfef7112631737fb",
+      "size": 2266
+    },
+    {
+      "git_blob_sha1": "1bb5a44356f00884a71ceeefd24ded6caaba2418",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/setuptools-84.2.1-pyhe730653_0/LICENSE",
+      "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+      "size": 1023
+    },
+    {
+      "git_blob_sha1": "087e434306fa254d9661b00f27af8145e21cd5e2",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/sirius-7.11.1-mpi_mpich_hefc7756_7/LICENSE",
+      "sha256": "d2b9e545831c1677faafb73915d4a8119f84c3e10738694a4842b5ce98931cef",
+      "size": 1497
+    },
+    {
+      "git_blob_sha1": "1cc22a5aa7679ebaa10934212f356823931bdc3e",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/six-1.17.0-pyhe01879c_1/LICENSE",
+      "sha256": "4375ba20e2b9c6c4e7cad2940a628fd90e95cc3d50ee92aae755715d8ba1fbd0",
+      "size": 1066
+    },
+    {
+      "git_blob_sha1": "36b7cd93cdfbac762f5be4c6ce276df2ea6305c2",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/sleef-3.9.0-ha0421bc_0/LICENSE.txt",
+      "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566",
+      "size": 1338
+    },
+    {
+      "git_blob_sha1": "ab852165e1180aaf904a73cce7f8efece324cb99",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/spfft-1.1.1-mpi_mpich_hec894e8_3/LICENSE",
+      "sha256": "a24ebd92b45308df02baa7b8127c27307e477d992e82581df735b557b713228b",
+      "size": 1485
+    },
+    {
+      "git_blob_sha1": "9ca40dd00f60c6cd650d5e88784d2a713ce6d2f7",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/spla-1.6.1-mpi_mpich_h878ccb2_4/LICENSE",
+      "sha256": "1515b4ae051dd8fd46a4a6a1330383070a4918d09228871e6994323034f7f2b2",
+      "size": 1485
+    },
+    {
+      "git_blob_sha1": "903d67495fc6c2017713c754cf16b8f179122ed2",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/sqlalchemy-2.1.6-py311h194be0f_0/LICENSE",
+      "sha256": "e862bb5b904fb5513c3e14288d7a25a12eb0ecc7847a0a965d310e9a955e7cb9",
+      "size": 1100
+    },
+    {
+      "git_blob_sha1": "f26bcf4d2de6eb136e31006ca3ab447d5e488adf",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/typing-extensions-4.16.0-h69aa097_0/LICENSE",
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+      "size": 13936
+    },
+    {
+      "git_blob_sha1": "f26bcf4d2de6eb136e31006ca3ab447d5e488adf",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/typing_extensions-4.16.0-pyhcf101f3_0/LICENSE",
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+      "size": 13936
+    },
+    {
+      "git_blob_sha1": "8ba4399c622d3a1a3175865c39c3469e82539795",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/tzdata-2026e-h5d301ff_0/LICENSE",
+      "sha256": "0613408568889f5739e5ae252b722a2659c02002839ad970a63dc5e9174b27cf",
+      "size": 252
+    },
+    {
+      "git_blob_sha1": "d54b2f749a61f83582bbc1c4b0dc366d1739aa75",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/ucx-1.22.0-h6cc3e34_1/LICENSE",
+      "sha256": "ebb5c7fa3d2e20fbee5431a975c7196779647490324dc2346cc561f0f044048d",
+      "size": 2291
+    },
+    {
+      "git_blob_sha1": "e06d2081865a766a8668acc12878f98b27fc9ea0",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/unicodedata2-18.0.0-py311h0d48ccd_0/LICENSE",
+      "sha256": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14",
+      "size": 11325
+    },
+    {
+      "git_blob_sha1": "a31470f14c5978d5fcc3bc173b8399b6c9a6443f",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/wheel-0.48.0-pyhd8ed1ab_0/LICENSE.txt",
+      "sha256": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654",
+      "size": 1107
+    },
+    {
+      "git_blob_sha1": "c891f411dc44c70ff121531af2ee189d3da4c871",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/zipp-4.1.2-pyh5ded981_0/LICENSE",
+      "sha256": "9755a18519666e5f0f4cae3daad3d7012bcae48a600b31237d75e9fe134e6683",
+      "size": 1076
+    },
+    {
+      "git_blob_sha1": "e866d7ac18620a2229727e3a0512ab688176cbd8",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/zlib-ng-2.3.3-hce19668_1/LICENSE.md",
+      "sha256": "6c9f0d975b41afaa34d22f55bb8986ce69e5cb7ad327cb2b28820cd425edf5ee",
+      "size": 867
+    },
+    {
+      "git_blob_sha1": "75800288cc243f164b9d130f125e2ffae28f8e39",
+      "mode": "100644",
+      "path": "docs/workbench/licenses/zstd-1.5.7-hb78ec9c_7/LICENSE",
+      "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8",
+      "size": 1549
+    },
+    {
+      "git_blob_sha1": "43a69b480a60640c13320e1be47e2a8271378c83",
+      "mode": "100644",
+      "path": "docs/workbench/preparation-runtime.lock.txt",
+      "sha256": "9718cef3386f22033b959387f7ffc3810bfc5fa2abedcf629c5030db39cf1cf7",
+      "size": 422
+    },
+    {
+      "git_blob_sha1": "b97ae1ef40a0a8a3bc0e560f77a3f32f6ca2f6ac",
+      "mode": "100644",
+      "path": "docs/workbench/pymol-existing-package.json",
+      "sha256": "6aed79653bd61a96875f353c1403d1fb6e39f9035de6dc80b69ae54df5515ff0",
+      "size": 304
+    },
+    {
+      "git_blob_sha1": "935a0a40c73981d8eccb19c43902aa8ac4cca72a",
+      "mode": "100644",
+      "path": "docs/workbench/runtime-inventory.json",
+      "sha256": "76bf0004a010836dbf88ed77454af7f666374c196a765beae6c6d30466317010",
+      "size": 55587
+    },
+    {
+      "git_blob_sha1": "81021fb4909cd9e53be2aca336bc01d44f730a38",
+      "mode": "100755",
+      "path": "get_ngl_js.sh",
+      "sha256": "29e25be27b6660cc4102f6b2fe2179a0bfe6304e8562e896f2594a354e1cb512",
+      "size": 695
+    },
+    {
+      "git_blob_sha1": "318f426942497e15668909bd537fba2d4bb1fd6e",
+      "mode": "100755",
+      "path": "icon.png",
+      "sha256": "05cb614c7927a1e74823f5cfef83741b7d95a9f858b56f82520525076bcc6368",
+      "size": 433754
+    },
+    {
+      "git_blob_sha1": "d70cf6bde3be699d7485941dc69346f1cb3d8579",
+      "mode": "100644",
+      "path": "packaging/maintenance/apply_cleanup.py",
+      "sha256": "1e21e21a1e9b057ddb00e2927a350b07ba65e87560cee13b44c37d30143eeb27",
+      "size": 3745
+    },
+    {
+      "git_blob_sha1": "5ddb7600369389c0d53a4d289ac6f4deb3bceb2c",
+      "mode": "100644",
+      "path": "packaging/maintenance/build_acceptance_evidence.py",
+      "sha256": "1237ab305bd6ee107ab47aa24e8212eaf3463c47020b487014ab3687cf1ca86d",
+      "size": 17887
+    },
+    {
+      "git_blob_sha1": "b53ad3b2e2a8cd09cbc71803f26cf10f8db3c36f",
+      "mode": "100644",
+      "path": "packaging/maintenance/build_acceptance_manifest.py",
+      "sha256": "6b21719df066286abc1abc69997e971d9a26146555267f79b338997881bef41c",
+      "size": 3084
+    },
+    {
+      "git_blob_sha1": "03d2eff37b3c29fedb473fd868e163fd4e90c240",
+      "mode": "100644",
+      "path": "packaging/maintenance/build_continuation_evidence.py",
+      "sha256": "ba45a05a46a2ec5cbe735ca10fd8f0b8f2fd7b5c76df7aea3acd0e076bdab115",
+      "size": 18741
+    },
+    {
+      "git_blob_sha1": "520b68bbbb052e4af919ee141fc8b5c87faa55fd",
+      "mode": "100644",
+      "path": "packaging/maintenance/build_continuation_manifest.py",
+      "sha256": "eff250acd9d19fbfcd9650eeb81641231cf705e8739473ae2708023759b3efea",
+      "size": 2366
+    },
+    {
+      "git_blob_sha1": "e0ca8d674a6dc237470aa60b244914177c8bb100",
+      "mode": "100644",
+      "path": "packaging/maintenance/build_correlated_evidence.py",
+      "sha256": "fcd154d0919b6da59d4deaaf261d7b181e7d50b178b5caec5dadfdf16cb0c5f0",
+      "size": 17079
+    },
+    {
+      "git_blob_sha1": "af072d01883fa342eeb2ff3c1a361cc99c19bae0",
+      "mode": "100644",
+      "path": "packaging/maintenance/build_correlated_manifest.py",
+      "sha256": "ccf1b6b9728af43dc6ea40801da19f1db4dab4efdbf10e963614902cf6c58ce6",
+      "size": 2360
+    },
+    {
+      "git_blob_sha1": "fe93873ef32475aaba2023d18c42c034dea1178c",
+      "mode": "100644",
+      "path": "packaging/maintenance/build_excited_evidence.py",
+      "sha256": "698364b7d8e21676e48e0036456c2d8a40fd11de12f613a88476d2ef7ce3dad0",
+      "size": 17171
+    },
+    {
+      "git_blob_sha1": "6965c52562a3f63dd0982b376fcf7511cd18c5c7",
+      "mode": "100644",
+      "path": "packaging/maintenance/build_excited_manifest.py",
+      "sha256": "73e0a61e1af785b06fe9e42323dd54adfb2a8bd4cd9f222c74b767d03c4e9dc0",
+      "size": 2351
+    },
+    {
+      "git_blob_sha1": "f20d39e54bc0740bd8a9e5545d441b72aa2382c6",
+      "mode": "100644",
+      "path": "packaging/maintenance/build_research_evidence.py",
+      "sha256": "8198cebd82837614bea0f2b933a90aca89a5eea9f3323241ff70725930880c08",
+      "size": 14808
+    },
+    {
+      "git_blob_sha1": "ea03472c38ecdb1cd605a34fb448d0b863778e6e",
+      "mode": "100644",
+      "path": "packaging/maintenance/build_research_manifest.py",
+      "sha256": "baae9b082b8e27ee09045dd01cdda29e360926e25de75a983ee162be5d2d4597",
+      "size": 3521
+    },
+    {
+      "git_blob_sha1": "ab8f8d2e47e1ab4868d0f1f0e9e6ba0a4a37a027",
+      "mode": "100644",
+      "path": "packaging/maintenance/build_research_receipts.py",
+      "sha256": "ca14f44bac9a585bc232f0af187b5dfc5fd250a9e940188c2b299255e95ad2ce",
+      "size": 9428
+    },
+    {
+      "git_blob_sha1": "4f8f16ec5afaa1e71e2a44b615169a4798f2e88a",
+      "mode": "100644",
+      "path": "packaging/maintenance/build_scientific_depth_evidence.py",
+      "sha256": "298091247a99fb90e4dc947979eed1b34e4070976d61ba3a147c6835c46b18b4",
+      "size": 14734
+    },
+    {
+      "git_blob_sha1": "fe1eedbf874d47b581e89ecaa1622e06b2c933a1",
+      "mode": "100644",
+      "path": "packaging/maintenance/build_scientific_depth_manifest.py",
+      "sha256": "9a14ffc85c8a981cd1cd43d6e83616f496b20832626f8c54ec1505464dfbd4ce",
+      "size": 3121
+    },
+    {
+      "git_blob_sha1": "7ce937ef97d1001d3fe6123621f0563d1d2b3ad0",
+      "mode": "100644",
+      "path": "packaging/maintenance/compare_md_precision.py",
+      "sha256": "0abd9209feddf01f275c244f1951c3945fb8b0525fdb0f69fa6c189a69b29bd4",
+      "size": 3463
+    },
+    {
+      "git_blob_sha1": "041b07e60e61a72fecf5f3aac00170d2c7850721",
+      "mode": "100644",
+      "path": "packaging/maintenance/finalize_acceptance_review.py",
+      "sha256": "1a2f50d039153af0a20cc5c824539e6a1f61a7e14ef25f9621f626bed16463c7",
+      "size": 14189
+    },
+    {
+      "git_blob_sha1": "7438e203b5ed98c9620ddc14264efc466d601acf",
+      "mode": "100644",
+      "path": "packaging/maintenance/finalize_continuation.py",
+      "sha256": "7f8bbe692d07344dafd3591f15c632dcc73c1bf951579e641b1f9ed9c8d9fe5e",
+      "size": 11460
+    },
+    {
+      "git_blob_sha1": "dd547f5a5aa861e004bbd759899026b90332bf8e",
+      "mode": "100644",
+      "path": "packaging/maintenance/finalize_correlated.py",
+      "sha256": "e549ccaf9fcae71693d0d654f5f54ef5683ece3c5352879d135f98243e96d357",
+      "size": 12464
+    },
+    {
+      "git_blob_sha1": "6f892ecd554c8323e6f3c52047428236949c16e5",
+      "mode": "100644",
+      "path": "packaging/maintenance/finalize_excited.py",
+      "sha256": "a232851b67e5972534df9129f9ad96fa27f7899cef1b3baaaa3969982ac73be6",
+      "size": 13760
+    },
+    {
+      "git_blob_sha1": "1a01a1462b05e98505fd5f69cbb6966386f979d7",
+      "mode": "100644",
+      "path": "packaging/maintenance/inspect_cleanup.py",
+      "sha256": "172e22aefc44320b582ee60939abc979fb4e217943f9c761f19bb3a89222d4d5",
+      "size": 6946
+    },
+    {
+      "git_blob_sha1": "625d36a22d857a1b3fc0098999e5063b59b18b5b",
+      "mode": "100644",
+      "path": "packaging/maintenance/rollback_011.py",
+      "sha256": "f34f97d90153dcbe6f6e81ddec8888d273407d9468aa144a0e0867bb9c7f9805",
+      "size": 3163
+    },
+    {
+      "git_blob_sha1": "0a8ca7981ce09dab9c13fc87de899dfbcff8ae79",
+      "mode": "100644",
+      "path": "packaging/maintenance/rollback_desktop_0111.py",
+      "sha256": "3c9d413f8c41a2bf9cdb27617ceda9b05dd07d5e9ffe726fe250cd2fd626d670",
+      "size": 4075
+    },
+    {
+      "git_blob_sha1": "617f741c5956150e3f245e6866d07140a58bb8e6",
+      "mode": "100644",
+      "path": "packaging/maintenance/rollback_manual_builder.py",
+      "sha256": "e8a21aab58ff5798cdddcb03e8d3e5bbb6a411f143acc29cad12497f864fb07d",
+      "size": 4164
+    },
+    {
+      "git_blob_sha1": "e9f7181cc76b283525fdf754818775f72aa64a81",
+      "mode": "100644",
+      "path": "packaging/maintenance/rollback_molecular_012.py",
+      "sha256": "bd7d374cf4e206aab4821d67b4b2bf6c1938befbd3c32ea98dbee42542361cbc",
+      "size": 4137
+    },
+    {
+      "git_blob_sha1": "f5b2857f7d24b684a7edcf897b0bfc526952459d",
+      "mode": "100644",
+      "path": "packaging/maintenance/rollback_research_acceptance.py",
+      "sha256": "6ec20afe4c26cd1ce33062d9a7ee94e89042ac5b56fec31969023c8662b73666",
+      "size": 4188
+    },
+    {
+      "git_blob_sha1": "dc9204242f735cae89d3ee891a04a6bb40e217b2",
+      "mode": "100644",
+      "path": "packaging/maintenance/rollback_research_continuation.py",
+      "sha256": "e2ad014c1c760c750ab1598c7a3af18bf93409effd47ff6bb419a46337c4cd69",
+      "size": 4247
+    },
+    {
+      "git_blob_sha1": "2dd63e8918e497cad87fe5c603f264ab30dda11c",
+      "mode": "100644",
+      "path": "packaging/maintenance/rollback_research_correlated.py",
+      "sha256": "06205fad332473b45bb540703267ced45ba207ce164c48599f3f78145a7c2d61",
+      "size": 4296
+    },
+    {
+      "git_blob_sha1": "7ba69e2665a9135b315dec70bd349a21947f52d0",
+      "mode": "100644",
+      "path": "packaging/maintenance/rollback_research_excited.py",
+      "sha256": "6c6bfc05bdb6c1158369ea01ebcfb63de605ac99390ddf24c9f98d5ea52426f3",
+      "size": 4373
+    },
+    {
+      "git_blob_sha1": "e5a9b80fa1ddb66ef6550465b9a5c5bfa2d5c9e0",
+      "mode": "100644",
+      "path": "packaging/maintenance/rollback_research_extensions.py",
+      "sha256": "5bdc55ebe794097eab14b7663c41b6a3f2c1ecae038d4c94ae54803a706fa11d",
+      "size": 4188
+    },
+    {
+      "git_blob_sha1": "cd51b5aeef065195d52c538772a07021041c5891",
+      "mode": "100644",
+      "path": "packaging/maintenance/rollback_scientific_depth.py",
+      "sha256": "93d2f77ae5f737daf5f32deefedfcce2d3283a99cfc09c1d6112f4f4f3bb4283",
+      "size": 4176
+    },
+    {
+      "git_blob_sha1": "5466754a8bd4b8bb58afa8b6913320c474da4228",
+      "mode": "100644",
+      "path": "packaging/maintenance/run_acceptance_regressions.py",
+      "sha256": "ee44e15f23026531b9d91464aaf6b4edd01de090157cb271a4cf1cda9add0937",
+      "size": 2261
+    },
+    {
+      "git_blob_sha1": "ad21600fb7abd979749e08322ce6211540de89f9",
+      "mode": "100644",
+      "path": "packaging/maintenance/run_continuation_followup.py",
+      "sha256": "fbbf59a54f5c3136cdf91780df3350f455d51bc7903261aed496630fa7a160ba",
+      "size": 1443
+    },
+    {
+      "git_blob_sha1": "9991c6563352aeef52de17f322b58a3b7f872159",
+      "mode": "100644",
+      "path": "packaging/maintenance/run_continuation_regressions.py",
+      "sha256": "0ca7c5068e9e50ff9775c9bf47392a220b7cb26543ced2c1cde9e3c8e7c737bd",
+      "size": 2315
+    },
+    {
+      "git_blob_sha1": "634e4f8c8cab9e68a7d9a77309d1f8ab20659064",
+      "mode": "100644",
+      "path": "packaging/maintenance/run_correlated_regressions.py",
+      "sha256": "ad640b0d707628671203f09169560c846572891da3e712482c7f76d135202dd5",
+      "size": 2462
+    },
+    {
+      "git_blob_sha1": "5ddebe15e4c4016918a585b7304e2136b103bf29",
+      "mode": "100644",
+      "path": "packaging/maintenance/run_excited_regressions.py",
+      "sha256": "6d9ca22a15ef880a8ac37da02bd5f936f4e2b19648df06847c5d17b65ac0c0e6",
+      "size": 2487
+    },
+    {
+      "git_blob_sha1": "f2f480e70329a9035ac950be9587bd81029afd82",
+      "mode": "100644",
+      "path": "packaging/maintenance/run_research_regressions.py",
+      "sha256": "f76dca1464890997479084cafd6808b865cebbf70ca614d45c0fe12221f7efe5",
+      "size": 2221
+    },
+    {
+      "git_blob_sha1": "23bddc856f69dc80e5a2c1c18eadee054f41d504",
+      "mode": "100644",
+      "path": "packaging/maintenance/validate_acceptance_snapshot.py",
+      "sha256": "8336b2935b54d71ff7a4b2e177ec6c0da4fc9c2001bdb43cbba5d4b1141dba23",
+      "size": 2493
+    },
+    {
+      "git_blob_sha1": "65ac9ae2afc7da0b1f83c845687da272926b723b",
+      "mode": "100644",
+      "path": "packaging/maintenance/validate_continuation_snapshot.py",
+      "sha256": "4c4111c4b3ee918098a588d49a65500090822a404f73c766edd24d661c891389",
+      "size": 2503
+    },
+    {
+      "git_blob_sha1": "bfef4d118075c8eb68e4f347f81e1281ec0efbaa",
+      "mode": "100644",
+      "path": "packaging/maintenance/validate_correlated_snapshot.py",
+      "sha256": "5c28544f2fc2942746403553795601b84f67325e8123803940ba81d7972dff32",
+      "size": 2493
+    },
+    {
+      "git_blob_sha1": "8975564fb8be87442845b453ee52c510e312b0d8",
+      "mode": "100644",
+      "path": "packaging/maintenance/validate_excited_snapshot.py",
+      "sha256": "9428f256c4c59870a00ca1773b6607c48af18cbaae4ec1bdfbc7e7de3545fe77",
+      "size": 2478
+    },
+    {
+      "git_blob_sha1": "4e06ec2edb1407b17766f74008e882185a9a5740",
+      "mode": "100644",
+      "path": "packaging/maintenance/validate_research_snapshot.py",
+      "sha256": "fe5d5d621f5116f5d86fe0f0a03a5857fbe35d90220892bddc0e24a8ca4ee0d9",
+      "size": 2493
+    },
+    {
+      "git_blob_sha1": "46405a4b3e024baa9b14f6ab3a880e79df2f9539",
+      "mode": "100755",
+      "path": "packaging/workbench/build-qmmm-gpu.sh",
+      "sha256": "92654c34099b286773661c90eed2e92012fa71767d62560b51264e3a3ef505c4",
+      "size": 4203
+    },
+    {
+      "git_blob_sha1": "cb6db4fab9355ca9b1ca1685f63c9426fa8b18a0",
+      "mode": "100755",
+      "path": "packaging/workbench/build-qmmm.sh",
+      "sha256": "16586a82588eb97b46da603279f3eca89f936ffd7f7ff9bdf64f19488800613f",
+      "size": 1534
+    },
+    {
+      "git_blob_sha1": "086d6642067a4a695377996c5bf899519e316958",
+      "mode": "100644",
+      "path": "packaging/workbench/environment-explicit.txt",
+      "sha256": "305520f99fb50307044cf09c8f4b600aff94f97c78c4c817618ec9829910efcc",
+      "size": 15676
+    },
+    {
+      "git_blob_sha1": "3707e796eb24fcdb04dc0070e813512980ce3b4d",
+      "mode": "100644",
+      "path": "packaging/workbench/examples/property_format_example.json",
+      "sha256": "0cddff258c40b0cbbe99eca7b7c743e62253599850a0c338c7291390ae726c01",
+      "size": 353
+    },
+    {
+      "git_blob_sha1": "1fc16ccb3063c34dc4d9bf9978d5055679197aeb",
+      "mode": "100644",
+      "path": "packaging/workbench/research-extensions-requirements.txt",
+      "sha256": "ade6f989bf98e032f6498085cf5eaa57c3fde74feff38cc3778bc63a53f61bba",
+      "size": 171
+    },
+    {
+      "git_blob_sha1": "fe90ddd5ad19e5aed56ac8ba52cc46650493e058",
+      "mode": "100644",
+      "path": "packaging/workbench/scientific-depth-requirements.txt",
+      "sha256": "4c2f5c06446800122e5c7217a29e034216e19664531a2ac2292b5dc0eb670da2",
+      "size": 372
+    },
+    {
+      "git_blob_sha1": "ffe212e10c6cc4908a498c6ee1b0e84346063d27",
+      "mode": "100755",
+      "path": "run-czy-gromacs-view.sh",
+      "sha256": "77fc8dc795c4058bc2eeccf27b362bb66aaf3ba12ad23ea28efe7ac2bff476f2",
+      "size": 66
+    },
+    {
+      "git_blob_sha1": "afa3911bc0f7aa25a61ea81d9873dbe01b42006a",
+      "mode": "100644",
+      "path": "tests/shared/test_molecular_workbench.py",
+      "sha256": "1f706579bfc38e8d622f7f1f02fd09504ebf4658f3cf108c4918a33e9a418d0b",
+      "size": 5736
+    },
+    {
+      "git_blob_sha1": "78c92128c7a9001238276f9caae1d6785d1472f3",
+      "mode": "100644",
+      "path": "tests/shared/test_report_export_options.py",
+      "sha256": "8883ac6d0b3a0135a49775bfa07198750ce2c5b79dfc6196f22ee78f644c35c5",
+      "size": 7270
+    },
+    {
+      "git_blob_sha1": "d780b219141944794e3e5fb2e9d00820543dd86f",
+      "mode": "100644",
+      "path": "tests/shared/test_result_report.py",
+      "sha256": "df9ba9aebd2ca651b5652f45e5ac5333694fdb2b0000383c4ca912896456b716",
+      "size": 8452
+    },
+    {
+      "git_blob_sha1": "d0a67c25a2308e8b2a91e1eafd22cea524180020",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_090.py",
+      "sha256": "e9266a1a018355ad06f6b0d294c4c944ddb846674b0fef062ab6614e775eaf34",
+      "size": 7257
+    },
+    {
+      "git_blob_sha1": "4a4a6e437d00f2e4806d4117b711a3de8af1454f",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_analysis_011.py",
+      "sha256": "b3108fd3a36ad13f6c2966eeef52eb189c53f39dc19d8b56aca84ff23d21b5b8",
+      "size": 4327
+    },
+    {
+      "git_blob_sha1": "1c04b46330799bd1dc81ce51a07802f3e3bb6161",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_charge_010.py",
+      "sha256": "1919e728b7c65cd132df1f09b35256e8004d594668642068e56ecfdf942b0915",
+      "size": 1478
+    },
+    {
+      "git_blob_sha1": "09dd719050c09e307c754487c7f5951a089158a0",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_closure_011.py",
+      "sha256": "37c98fad1e0f6fa4552e1df4247ffc8b161b2ccd07398aeafc8f2956e59fba1f",
+      "size": 13593
+    },
+    {
+      "git_blob_sha1": "60ba11c56a1eb93c482cab9ae2054d9711c11fee",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_continuation_release.py",
+      "sha256": "aea8533ac7ec2f748edeb1ccef94e6790f9462d63791f79cc9402630520671ee",
+      "size": 3689
+    },
+    {
+      "git_blob_sha1": "889d7d7b7ff37d62d76401eb347e8e61975554e7",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_coordinate_table.py",
+      "sha256": "cf6296a12272bb9354136ba04c873c20356dd13d86506fa0a7b713178c3a4c24",
+      "size": 19516
+    },
+    {
+      "git_blob_sha1": "496dc3d1854246fbcd8f27b1bf36df9aae460eb0",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_coordination.py",
+      "sha256": "1752415411247ac06f7d9e4916cf0dae1ca139a1ed3e4cb9309da0e3089e1155",
+      "size": 34671
+    },
+    {
+      "git_blob_sha1": "f0daa8ecee980be6abf1c8616b031cbd019ff36d",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_correlated.py",
+      "sha256": "27208061a0c2bd2991d66404aae0320a3868cc23c4b9d5fcc5e72810466299dd",
+      "size": 7903
+    },
+    {
+      "git_blob_sha1": "255cf71cd8244bbba4a6e4726c33da1c5fab967d",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_correlated_input.py",
+      "sha256": "6ec4b1657283ec8a843b194eb67dffb536e765251d424e93fcbcfc1511787db9",
+      "size": 2891
+    },
+    {
+      "git_blob_sha1": "60d1f7f6b3c4701919dc3fde152a4d0b92c8f8e8",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_correlated_release.py",
+      "sha256": "35fa32186f525ee3f295208e55345e900338c8508fc81c67069dac6dcb3d1210",
+      "size": 4612
+    },
+    {
+      "git_blob_sha1": "f612cf858da637718016e6053db15a25ae71b14a",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_desktop_0111.py",
+      "sha256": "78d3ca18f0311c7fad267f8fa15dadcb9bb8f0c80197c0d594a25af09ff23537",
+      "size": 15305
+    },
+    {
+      "git_blob_sha1": "8408d183f4b6bf84dfa8e7373d366e14932b6b47",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_excited_release.py",
+      "sha256": "05c43135a190c93e7954951f828edb7af4f347ad29aefef242d091827a460071",
+      "size": 4956
+    },
+    {
+      "git_blob_sha1": "fb31835fa1304e648f00d0c507c4311a4d5b4856",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_fragment_graft.py",
+      "sha256": "d74098d9dda492935ea965e06304c1a9a27eae1c0c8e91d6a0676497a14a6f6e",
+      "size": 24158
+    },
+    {
+      "git_blob_sha1": "07aadb4162bacacd434ea832e2cfe5e0b721a1d1",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_fragment_library.py",
+      "sha256": "4e785f8422711b37feb566f43815ce093263a7e036c7483ed93759a6b231b3f3",
+      "size": 40694
+    },
+    {
+      "git_blob_sha1": "6573b5a9f1615f71aa03ffbe238d88f49e85ef1a",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_fragment_transfer.py",
+      "sha256": "e0c05b6375d827722f28be70b076f612b7141afe9487dee8c241d80ccf72e124",
+      "size": 19134
+    },
+    {
+      "git_blob_sha1": "4bed0506d06d3c504e21feae02dcbe00eff5c68e",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_integrations_011.py",
+      "sha256": "1cbcce04c5afd5680cc8d178b9979a52006d213f9f245f9044917c113093f2c5",
+      "size": 4169
+    },
+    {
+      "git_blob_sha1": "52492c801eae989257fd25c7041311eef34a9fab",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_local_optimization.py",
+      "sha256": "9cb47818ed4fafc95a16805506941c3e58e89e9da23c0ac720a77af4caf25a5e",
+      "size": 60689
+    },
+    {
+      "git_blob_sha1": "edfe61d2f1534ebcd3ffc9db456739a31ae9cda4",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_manual_builder.py",
+      "sha256": "58530651650dab9d6764cbfefd461c2c83927a95f192015f1cfc01a1223af947",
+      "size": 28204
+    },
+    {
+      "git_blob_sha1": "a4f42f1b3f049323b062dba4c41213b7167fff98",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_materials.py",
+      "sha256": "506b457e07abb60f6829fa1e7c67c5eef1bc914b41608078295da63baaf3bd59",
+      "size": 10156
+    },
+    {
+      "git_blob_sha1": "bc396e2338ac5eecad4189750a5aa81c09e6f007",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_materials_focus.py",
+      "sha256": "34d1585839ea70da2064032d045470ca168e7166a1bbf361e0f2c52917b96237",
+      "size": 11270
+    },
+    {
+      "git_blob_sha1": "d4c156aa01e0d1ac39a1dbe24382d78ae5996268",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_matrix_011.py",
+      "sha256": "9ede81c36fd9bdb9cbc9e46ffc3ae03ebb4a12081d63e3263ad1338daa6e84d4",
+      "size": 2723
+    },
+    {
+      "git_blob_sha1": "2794a36713c8c3b61ee4120bebc24fd5a5fce1bd",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_md_kinetics.py",
+      "sha256": "578f2adbc5bed2259e0a1244693b589355e3068e1e5e9be606f7eb5f8629373c",
+      "size": 3890
+    },
+    {
+      "git_blob_sha1": "62b499da6c7628947308bb1e4a988e172e70bb65",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_mdp_roundtrip.py",
+      "sha256": "06ba1b4f8169d4262aa3ab85bdd5b7bd7c87f35eca9a16822987b00e98785805",
+      "size": 6112
+    },
+    {
+      "git_blob_sha1": "e7f8c18447f0fde040c674bcc868714c3f4daba7",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_methods_010.py",
+      "sha256": "1d757ece44749b31c337d40da8f57934961210255f8126437f26b2a197f728ab",
+      "size": 3059
+    },
+    {
+      "git_blob_sha1": "e18370c4e1b2ce141b1d088075306753e2372965",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_molecular_canvas.py",
+      "sha256": "dd6d79b13f5f1e91933e6f2777b768368def0186975c3c4ccc9c7687d74706ec",
+      "size": 100639
+    },
+    {
+      "git_blob_sha1": "c0f05858e0c3cd0bb590b5b1e87f46c62022080b",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_molecular_fusion.py",
+      "sha256": "8908eae1e15e5ce77d8027f4f3f88a3921bdfea419acc8c034f9a5256b3bdc4e",
+      "size": 16252
+    },
+    {
+      "git_blob_sha1": "4d9eac4ea547fe1ec1bafbcdd79739c2bea5d259",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_neb.py",
+      "sha256": "458e47bbf9857331e028c6e312f6cf82889879a9963cb796ec130386d8608d43",
+      "size": 4855
+    },
+    {
+      "git_blob_sha1": "a0791b9b692639b8fc9e6228a2ec1489b794f7f5",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_nto.py",
+      "sha256": "9d95911df3d011a21912ef26dfd2a28f864533327537233586fbe361f7d2973f",
+      "size": 9668
+    },
+    {
+      "git_blob_sha1": "4089c67ff04048e0ebe4d8b3775931f195e0ac2f",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_open_quantum.py",
+      "sha256": "f65d66c52c6ef51dbe4f06307c408b5c1ca793c58db9312a6e2f4156e8570c33",
+      "size": 6442
+    },
+    {
+      "git_blob_sha1": "ed5329f5272e4eea15e926192ffeeea11717682e",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_qmmm_conditions.py",
+      "sha256": "766666206f6c25a759de496a75195e0612d868c9298437b807443944ccd05138",
+      "size": 3120
+    },
+    {
+      "git_blob_sha1": "db2134757705beb28924f96d5c18511506de05eb",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_quantum_settings.py",
+      "sha256": "529904b5979d7fd526b5ff32ea9f5a5029d6bdbb30669cc9a76b952b41fecf74",
+      "size": 25292
+    },
+    {
+      "git_blob_sha1": "01a787bd2c01e8a9226a6bd39c64885764413bb6",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_recovery_010.py",
+      "sha256": "7e8adf22f62c35523ab5ab8134eab4e4a6d3fbd12989d0de516501993babb6fc",
+      "size": 3877
+    },
+    {
+      "git_blob_sha1": "a169bfa9f780113b09f8261ee45dfb624fd91de2",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_research_extensions.py",
+      "sha256": "842010becf84b8e19f5d92c8f5a078150055efdccf9b7ce9f86e136356168c6e",
+      "size": 27627
+    },
+    {
+      "git_blob_sha1": "0dd5c621c6414b791f12bdc5202ee13852bd3844",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_research_validation.py",
+      "sha256": "042e91247b16e0b9d19ec5468636b4e074b4f3479b9df74230c42b5c633d7505",
+      "size": 7164
+    },
+    {
+      "git_blob_sha1": "50c635eabcae89fd7070c3d077928c5674121944",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_saddle.py",
+      "sha256": "f94109f8ac599a9f6d04ee3199a85ac55262bfef6c9eb39386162010c81af60e",
+      "size": 7486
+    },
+    {
+      "git_blob_sha1": "aec3e31042ea30bf5067b257e0a84e736d47a962",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_scientific_depth.py",
+      "sha256": "6c74499e26a001afe49df91df24c2d97f820973a3c22c588705d7ec396b9f605",
+      "size": 19687
+    },
+    {
+      "git_blob_sha1": "aaed306d9a377b5c764acf90822b6c47dcea596c",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_scientific_properties.py",
+      "sha256": "150419bfaf87212a261f7517a01ffdbd306398a102fdf9b1e8c02c09901c5eae",
+      "size": 7643
+    },
+    {
+      "git_blob_sha1": "cf0f6cd0ac42e8660e33a1f3344f5c5b7aafe1dc",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_shared_010.py",
+      "sha256": "f3b8481df2aee82d11139fcea13048e882ec6598e26a0444b5dd49ee3571e061",
+      "size": 3754
+    },
+    {
+      "git_blob_sha1": "9a0d76fb22427e994520dd4b002e686c7c0ca760",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_stability_and_fes.py",
+      "sha256": "941a051837bbcc9f8d3c8cc0689716510777a55873ee9b90d4dc74a744ac946a",
+      "size": 7279
+    },
+    {
+      "git_blob_sha1": "fe20fe2e49a4a6e99c71a596fcbc205bdf71bb60",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_stereo.py",
+      "sha256": "fb0a04f0fb6be97ff8e17d3b749cb8adccb636064e50af6b76cab31936588600",
+      "size": 25109
+    },
+    {
+      "git_blob_sha1": "502e7eb9097d220ec960bd259598a3aac60dd38e",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_ui_010.py",
+      "sha256": "72a92d573abf086c92a96767a7af0d01ccef78828430f6dcf5b465c83232cf6a",
+      "size": 7852
+    },
+    {
+      "git_blob_sha1": "7c5cc6b3e57939d4093e652b63f49449eec9c08c",
+      "mode": "100644",
+      "path": "tests/workbench/benchmark_ammonia_inversion.py",
+      "sha256": "c789628de7c52b8f12e3d4ac786da424fe08ed150172effe5b87089c799ea101",
+      "size": 8258
+    },
+    {
+      "git_blob_sha1": "9488fcd8ba7e2b601de090440ed7df0b2a19af5d",
+      "mode": "100644",
+      "path": "tests/workbench/benchmark_constraints.py",
+      "sha256": "ea5ac26e4b0c0b7d0250eaec202656256e9fa9b191d4d03509f33d13b521113d",
+      "size": 3180
+    },
+    {
+      "git_blob_sha1": "07bf52fba38ebb4f34ed15469e577772fb695a37",
+      "mode": "100644",
+      "path": "tests/workbench/benchmark_correlated.py",
+      "sha256": "3d3daad8b098ce5d2f4bc43ebf3eecfe24c3cca7205ca2de2718ad0970814a9e",
+      "size": 9432
+    },
+    {
+      "git_blob_sha1": "2e2c212a5a397563ab96faad99e948879c6c578e",
+      "mode": "100644",
+      "path": "tests/workbench/benchmark_correlated_failures.py",
+      "sha256": "aca3693cffee4b8ee0ccec8a7c18112b10419661d4c6e8d5d49b5367368b6d45",
+      "size": 1521
+    },
+    {
+      "git_blob_sha1": "1a37a35e2117ca44b5762c39aff09521c856558f",
+      "mode": "100644",
+      "path": "tests/workbench/benchmark_correlated_large_reference.py",
+      "sha256": "0ce79264b38ff51cd16b0e3895de651c05b9deb1123a6555ed1fe3973c05cd1d",
+      "size": 6515
+    },
+    {
+      "git_blob_sha1": "a7e7be41771ead707ebee5d99b9c67dc0a5673b5",
+      "mode": "100644",
+      "path": "tests/workbench/benchmark_counterpoise.py",
+      "sha256": "dfb13b3802539ed2c484723073aecf83ad0e59e7dff9f45b6f98876a8719d9ce",
+      "size": 5266
+    },
+    {
+      "git_blob_sha1": "46ef5aca1934d6a52bab0aa833ebb058bcb6d102",
+      "mode": "100644",
+      "path": "tests/workbench/benchmark_docking_research.py",
+      "sha256": "a921d92ce5454024d94d65d5c312b038224ca7c4fbc6f97624c645814e62c317",
+      "size": 4319
+    },
+    {
+      "git_blob_sha1": "108a9163c7677ae75b151dc97f3e1b4642d8d52c",
+      "mode": "100644",
+      "path": "tests/workbench/benchmark_excited_quest.py",
+      "sha256": "d6f5590920bbe37e14b8b27be924bfe28e08e07afb6acec8c08bdb4d2d924a6e",
+      "size": 5310
+    },
+    {
+      "git_blob_sha1": "e80b4cd4f956df11a1685035c561272ebc39ba2c",
+      "mode": "100644",
+      "path": "tests/workbench/benchmark_fragment_dft_records.py",
+      "sha256": "4f3cbcdd6f11488cf88d5f402401fe639891df15281b9c7d03e6ed9a3b8d7bc1",
+      "size": 2481
+    },
+    {
+      "git_blob_sha1": "50d1c1e05bcd29cc43e3937e1e4e39faa96d95c5",
+      "mode": "100644",
+      "path": "tests/workbench/benchmark_materials_research.py",
+      "sha256": "1c03fa40c0e08e9dcd5733c53d8b6a3d37a0d51fdc93c814947e136b58cff5d1",
+      "size": 5865
+    },
+    {
+      "git_blob_sha1": "afdd26653708eea720d9ded598d55f7e2f5ec589",
+      "mode": "100644",
+      "path": "tests/workbench/benchmark_md_ensembles.py",
+      "sha256": "582b8a80730c569ab40dd97b41b30bc72c05fc082704a8efadef8230fa44d2df",
+      "size": 9020
+    },
+    {
+      "git_blob_sha1": "9aab3eacf09787e2919bfbc332ae33759a99707b",
+      "mode": "100644",
+      "path": "tests/workbench/benchmark_md_research.py",
+      "sha256": "2b6b52d7dcbb003a5b116b38d9f75c31012c82f20cb58d6c3de35388f221efc5",
+      "size": 6047
+    },
+    {
+      "git_blob_sha1": "729e86d9d41a37b4698a2c948221b1576bb1bc81",
+      "mode": "100644",
+      "path": "tests/workbench/benchmark_md_time_step_refinement.py",
+      "sha256": "f974efa09cd144c9a0058a40e2497e2cb21c52263722b1f4b9c5dc3b07147a29",
+      "size": 4947
+    },
+    {
+      "git_blob_sha1": "25a3ec6fa994c149c2cc051c9b7914ea22ecc1cc",
+      "mode": "100644",
+      "path": "tests/workbench/benchmark_nto_response.py",
+      "sha256": "901c5f61ffec6768e1e1fa2c61b31c6fb5a997e36bc30c610c9b6d33e7ad144a",
+      "size": 6708
+    },
+    {
+      "git_blob_sha1": "1e0655dc041a979fe309fd779bb951ced86d2c02",
+      "mode": "100644",
+      "path": "tests/workbench/benchmark_open_quantum.py",
+      "sha256": "dd99edade8779f975d077cebd6503cc9bdf81368e0b201d4e19eac9b3d625fff",
+      "size": 44433
+    },
+    {
+      "git_blob_sha1": "088d2c56eb5fca483c055f3e9e75bc03fa400269",
+      "mode": "100644",
+      "path": "tests/workbench/benchmark_pbe0.py",
+      "sha256": "017f74534f03287a8f0696b56708740aac86a6e5aeaa4f724f5b79bfda7782cd",
+      "size": 6965
+    },
+    {
+      "git_blob_sha1": "d2346e1d498e18dbe812f271e4cbebf202a2b5cf",
+      "mode": "100644",
+      "path": "tests/workbench/benchmark_plumed_landscape.py",
+      "sha256": "66ffe9eb01197faba36aa7f478118467a6fae7ce237cab6578d08afcd4405ee5",
+      "size": 5071
+    },
+    {
+      "git_blob_sha1": "7faf48ff6ca0928c1a1d0b718889fdfaa592b076",
+      "mode": "100644",
+      "path": "tests/workbench/benchmark_public_research.py",
+      "sha256": "d4baaec7ec1283cac7b97ad2bc9393083917902e66ed45f3cf9d302811796005",
+      "size": 13926
+    },
+    {
+      "git_blob_sha1": "0feeff3661c3ace82d520885bedfa31dccf8e011",
+      "mode": "100644",
+      "path": "tests/workbench/benchmark_qmmm_boundary.py",
+      "sha256": "377e41049bd3644845a12c9261287aa506f5207c2d4e36029953116308862d07",
+      "size": 7476
+    },
+    {
+      "git_blob_sha1": "e108c157ddef7f56ef15c5a75da7be71f8f98096",
+      "mode": "100644",
+      "path": "tests/workbench/benchmark_qmmm_derivative.py",
+      "sha256": "f8dfb1d9fa514c98d947935a83a614191865b6d617e62af7097526bc7718f0ff",
+      "size": 4882
+    },
+    {
+      "git_blob_sha1": "35a4240d78b3a75e700aea0a2f714fece11f0303",
+      "mode": "100644",
+      "path": "tests/workbench/benchmark_range_separated.py",
+      "sha256": "d3e51e84aa0d31426db70027d987c9e4ecb1488b579dec2a0e823ee6d4985e95",
+      "size": 3679
+    },
+    {
+      "git_blob_sha1": "592c268fce676887d1f153c1f756e3a887bda70a",
+      "mode": "100644",
+      "path": "tests/workbench/benchmark_research_extensions.py",
+      "sha256": "f0fb1ac8a4224400f491baadb16aa4684f1f43f55a5ac38656d223e3e03ff561",
+      "size": 15066
+    },
+    {
+      "git_blob_sha1": "5f13db6cac615d60c313c604b563a1a8a969ade1",
+      "mode": "100644",
+      "path": "tests/workbench/benchmark_response_resources.py",
+      "sha256": "f2a818e65cf072ae24b257181d29ef6343c988c34e0e735d0278e79f4f27986d",
+      "size": 12539
+    },
+    {
+      "git_blob_sha1": "41384c65ff26d914b87945616b16e1e989bad931",
+      "mode": "100644",
+      "path": "tests/workbench/benchmark_saddle_grid_refinement.py",
+      "sha256": "218221067b8a34135ef12b38a3c73b04b0a0444a5e01d1208b1c3c076f8f4971",
+      "size": 6888
+    },
+    {
+      "git_blob_sha1": "1fb58724945aa866fc35932d6b5b5790e717fc3d",
+      "mode": "100644",
+      "path": "tests/workbench/benchmark_saddle_optimizer.py",
+      "sha256": "3a24bb07898b4f3aca3b8854d9aaeebc8f6d2b4ddee1dbfb2b07e71fe0a2075e",
+      "size": 5956
+    },
+    {
+      "git_blob_sha1": "8b6f027c2e1b5c09d75ceef66440845c84071ce9",
+      "mode": "100644",
+      "path": "tests/workbench/benchmark_scf_stability.py",
+      "sha256": "522fe85cabeed0842485984867a56e9db3268712fa95047050c9ae32b557a1cb",
+      "size": 4873
+    },
+    {
+      "git_blob_sha1": "b8c1bdd81423e814c8db27b3226469d3b0d77158",
+      "mode": "100644",
+      "path": "tests/workbench/benchmark_thermochemistry.py",
+      "sha256": "b701b99f6f602026ef3c63b22708b57551c70c85e3b4cad95d14cb37af63700b",
+      "size": 9888
+    },
+    {
+      "git_blob_sha1": "d790b21337be06eb72b01d68e969c6d699284897",
+      "mode": "100644",
+      "path": "tests/workbench/benchmark_weighted_fes.py",
+      "sha256": "edef9870283e19f3781dabe9eeebf93a809f71a6bace254e21228c6137ae14ba",
+      "size": 2495
+    },
+    {
+      "git_blob_sha1": "7f34a86734610485e534b8e10a298ef51cfca0d3",
+      "mode": "100644",
+      "path": "tests/workbench/constraint_reference.py",
+      "sha256": "d613e16aae036366cb16c41bfde5ff51d45cea8c8ada6716ec73f47ae7146c82",
+      "size": 7414
+    },
+    {
+      "git_blob_sha1": "8cace1307db3680c11a52407be2614cbe854ab5d",
+      "mode": "100644",
+      "path": "tests/workbench/desktop_090.py",
+      "sha256": "fb00d439db46bfeb0b2fe4f549c960dee07ebe2cf2e1cc64b2beea529b875c54",
+      "size": 4652
+    },
+    {
+      "git_blob_sha1": "a4b1d39eca4e9e341decfb0fd72688c721c8255c",
+      "mode": "100644",
+      "path": "tests/workbench/fixtures/cp2k-h2-equality-2026.2.json",
+      "sha256": "537866d9d48d2a82d365f3f01f2a9e4c1d83cf7141999d8939729f6a130f0540",
+      "size": 4432
+    },
+    {
+      "git_blob_sha1": "d5eb35c73f8463150a1652d717fd29ad9a906ea6",
+      "mode": "100644",
+      "path": "tests/workbench/fixtures/cp2k-h2-equality-2026.2.provenance.json",
+      "sha256": "f96723e28dd105ac9f824bc79d19cb61ad1e8b6fa301df323b9d526d084999cd",
+      "size": 313
+    },
+    {
+      "git_blob_sha1": "00344da422a07dc0b9eed9d12c0de251e9585cda",
+      "mode": "100644",
+      "path": "tests/workbench/fixtures/cp2k-h2-scan-2026.2.json",
+      "sha256": "98f9fab524163f723f609761eeaa4309905010d97c53801a13fb5d48c7ae6046",
+      "size": 14702
+    },
+    {
+      "git_blob_sha1": "2769bded0ed611df21648bbaffc4a9ff5c5253e4",
+      "mode": "100644",
+      "path": "tests/workbench/fixtures/cp2k-h2-scan-2026.2.provenance.json",
+      "sha256": "22ab4a689598a1fc5ca74aa8c397d7a6778993c92ac8d6aa6f57777b18a3ef87",
+      "size": 313
+    },
+    {
+      "git_blob_sha1": "5e9559f30b8431bf8dc6ffb165486d516d6a8c8e",
+      "mode": "100644",
+      "path": "tests/workbench/fixtures/mirror-pseudo-decalin.json",
+      "sha256": "a6be7155b714635cbb19a4b406bd309009e47cbd7db32d8bca6afb35f62b9f04",
+      "size": 7408
+    },
+    {
+      "git_blob_sha1": "a16c8e17b4ad61569304eabb033561646b87879d",
+      "mode": "100644",
+      "path": "tests/workbench/fixtures/pyscf-h2-scan-source.json",
+      "sha256": "93c3ffde5ef3f6f2fdf7e5dd7bb52382f22e00bf5ed42f720d01f26cdab107e6",
+      "size": 15948
+    },
+    {
+      "git_blob_sha1": "4c3d4a156f034fe946df487378156c92b2b18f4d",
+      "mode": "100644",
+      "path": "tests/workbench/fixtures/pyscf-h2-scan-source.provenance.json",
+      "sha256": "1d53fcdbd7d0dfd49503d25db20fbec0ecc88e3b0c75666e3d64a35ee2da5e68",
+      "size": 949
+    },
+    {
+      "git_blob_sha1": "a0d32143b2c0db9c8358d23563dccc0b45273cad",
+      "mode": "100644",
+      "path": "tests/workbench/fixtures/pyscf-h2-scan-source.request.json",
+      "sha256": "7a9fe169525eb1db5e745eb7db7e3fcff6411dace4569ef1f64cb693ec36524e",
+      "size": 1272
+    },
+    {
+      "git_blob_sha1": "952a7783db751577ee49bdc19c3ce41e8f78fcfd",
+      "mode": "100644",
+      "path": "tests/workbench/gpu_backend_validation.py",
+      "sha256": "6ba50351e199154735c257999b641ff538361b13d34271ecc97005a8d60dfa32",
+      "size": 9443
+    },
+    {
+      "git_blob_sha1": "bc5ac1358cb3bc08b6c7f982b768915f6706e06f",
+      "mode": "100644",
+      "path": "tests/workbench/gpu_ui_acceptance.py",
+      "sha256": "7ca105811d7becf021b129e79de1e5aaf53fd660f5c3cc7c9f05ee253a2c4e95",
+      "size": 5228
+    },
+    {
+      "git_blob_sha1": "c837d843c9831c578264f360e5c58293d63b0c80",
+      "mode": "100644",
+      "path": "tests/workbench/migration_probe.py",
+      "sha256": "16d12f6a27608b33a7325b167ad39cb3057bc6d4be1b5373cbed44253086f2aa",
+      "size": 1606
+    },
+    {
+      "git_blob_sha1": "74927e6e5a4ea80d84c9cc387e7c4441c53c64a0",
+      "mode": "100644",
+      "path": "tests/workbench/molcpmpass_ui_acceptance.py",
+      "sha256": "f8ba6c5b221f5a425c8ba0f32201b632aea7479e34c3b55e087459be03554ba7",
+      "size": 4105
+    },
+    {
+      "git_blob_sha1": "aba3efbaad9f43df9436351f95436b79b210c1bd",
+      "mode": "100644",
+      "path": "tests/workbench/prepare_public_references.py",
+      "sha256": "ae39a0620c63496c138f6979921fc810ede843029750166534bb0e572b148023",
+      "size": 6663
+    },
+    {
+      "git_blob_sha1": "6aaf3669aadbc52cab95394a7b9e4a9468b4ec59",
+      "mode": "100644",
+      "path": "tests/workbench/register_gpu_validation.py",
+      "sha256": "fda451c28a7312ef04b5627c6a7ff3f96b99742b79a34f9ca572bb9a92001670",
+      "size": 2204
+    },
+    {
+      "git_blob_sha1": "2d24166d3fcd43f7b104903584c84975fb68d9dd",
+      "mode": "100644",
+      "path": "tests/workbench/release_audit_010.py",
+      "sha256": "dd869843dc201c903f19a72a90436b7098240aa1eb32af94570e7d7eacedf7e9",
+      "size": 2405
+    },
+    {
+      "git_blob_sha1": "3d312394c69991fbaeca69c2810f9d8307c49066",
+      "mode": "100644",
+      "path": "tests/workbench/release_audit_011.py",
+      "sha256": "b0609b0aab36c4c3a4e565a3310852feaf4e67d464f2c6a2a22a4a3b977652c8",
+      "size": 7044
+    },
+    {
+      "git_blob_sha1": "44b20ad87747572d87b33341cb5c8ee22bf348d3",
+      "mode": "100644",
+      "path": "tests/workbench/test_bond_semantics.py",
+      "sha256": "765efc2f616e9cd031563ff094b6a6bc3ea82368b95d6bc15987a60f44f3dff8",
+      "size": 10620
+    },
+    {
+      "git_blob_sha1": "4671d6f1381beea5baf177ee7871f7375ffca04a",
+      "mode": "100644",
+      "path": "tests/workbench/test_canonical_kinetics.py",
+      "sha256": "c5c41c7cc55733e51e531593f1e88553bc04ca5f13624afd5049be0eb891dd6a",
+      "size": 1540
+    },
+    {
+      "git_blob_sha1": "2c451634d7b94a40fac9ff0f686b1680908f122a",
+      "mode": "100644",
+      "path": "tests/workbench/test_cleanup_guards.py",
+      "sha256": "95af388f3ad22e956dfe46c1048a1d818bc9a550ec8a05100401b4d3467c5210",
+      "size": 4218
+    },
+    {
+      "git_blob_sha1": "5d8a45e57eca129c97db2d4dbf727193781231df",
+      "mode": "100644",
+      "path": "tests/workbench/test_closure_011.py",
+      "sha256": "c71a13daf5f0348f671bc78df15461bc86204662f94a87d3f6c758d772cfebf3",
+      "size": 18836
+    },
+    {
+      "git_blob_sha1": "ed71255bb5f5d8031a246d92ec2c270d809e6e62",
+      "mode": "100644",
+      "path": "tests/workbench/test_completion_010.py",
+      "sha256": "60c2950b1d93ff7aec9685516549e7ed913ef6d5e0925e914243262e22f67197",
+      "size": 11036
+    },
+    {
+      "git_blob_sha1": "cfe4b020b244e06b30b3776da7c1cb4e1f804fce",
+      "mode": "100644",
+      "path": "tests/workbench/test_contracts.py",
+      "sha256": "54a89a14741308d7fb8864a425808424249b89260b02d04c4e0c3c633f3a55b4",
+      "size": 7492
+    },
+    {
+      "git_blob_sha1": "87d71c6b9baf04b19e7d55c9b6f66596376acecb",
+      "mode": "100644",
+      "path": "tests/workbench/test_correlated.py",
+      "sha256": "b7339cda2878806ed2df6ddafcf02df2b25b804233c5d5ee7cb8d9eb93837aeb",
+      "size": 12129
+    },
+    {
+      "git_blob_sha1": "16d49a13bd6855ae98880e180b5a6e1c708f0b18",
+      "mode": "100644",
+      "path": "tests/workbench/test_cp2k_adapter.py",
+      "sha256": "eceda015f02cb5149031e270b68d31c03fe6831f72395b3e2784d921af22b656",
+      "size": 50509
+    },
+    {
+      "git_blob_sha1": "3653f3e0e070d6afdd432f04221901019c8fb20d",
+      "mode": "100644",
+      "path": "tests/workbench/test_excited_options.py",
+      "sha256": "b5a267598ebc9af4a31f0e6f53b66e73617e5e5be0694dc9aa09ac5d0273890f",
+      "size": 2629
+    },
+    {
+      "git_blob_sha1": "084934acac341e00bdd8443f66882fce010993a8",
+      "mode": "100644",
+      "path": "tests/workbench/test_fragment_graft.py",
+      "sha256": "51cef91095e941b9c987828f79378f20b9203888df0d5dbd4315c3b422da1202",
+      "size": 17996
+    },
+    {
+      "git_blob_sha1": "b32e38b25e6d42b6cc3b801d97f1a00822044722",
+      "mode": "100644",
+      "path": "tests/workbench/test_fragment_library.py",
+      "sha256": "d089637f746a9d6552f9c4785034c9ebe04307734f7a316169d59abf6696f086",
+      "size": 16643
+    },
+    {
+      "git_blob_sha1": "fdd8df31dd606d2136cea8c5b79fdfe5a5567aa1",
+      "mode": "100644",
+      "path": "tests/workbench/test_fragment_templates.py",
+      "sha256": "63295866a327cc6e46c61f42a46df59a7349d695e442e4881685d2972d9f3a12",
+      "size": 25051
+    },
+    {
+      "git_blob_sha1": "609970242f63fcc2332fe3452297649555416aa1",
+      "mode": "100644",
+      "path": "tests/workbench/test_fragment_transfer.py",
+      "sha256": "5fb3f69ae086edfb23fa3ad82913c83bc1eef3d45b9279dc54e52f62e6e3dba5",
+      "size": 17229
+    },
+    {
+      "git_blob_sha1": "f75db2c79b3b7be3125c9626e54cc567d73b1874",
+      "mode": "100644",
+      "path": "tests/workbench/test_geometry_sites.py",
+      "sha256": "709968f445517ba0e49adc47f452ed773052279f98b408491077a94d5085a55c",
+      "size": 125982
+    },
+    {
+      "git_blob_sha1": "a103d1db7f34b0f9888a216c5c5e02b39e535ca0",
+      "mode": "100644",
+      "path": "tests/workbench/test_interactions.py",
+      "sha256": "8348f71924487196fbb12baebbe247fb43f12bb0a7707241aa6ad60764bdac1b",
+      "size": 4993
+    },
+    {
+      "git_blob_sha1": "103ba4c1c25bc5c73647876b6559b360e0932e07",
+      "mode": "100644",
+      "path": "tests/workbench/test_manual_builder.py",
+      "sha256": "5c19f5853b2503dcd8e131b7224f9bcd3b221e0fac031ddc7e1d225ecac35246",
+      "size": 27621
+    },
+    {
+      "git_blob_sha1": "51e28eb95c6d6a2a51622f4c70efe0ee65a9e055",
+      "mode": "100644",
+      "path": "tests/workbench/test_mdp_parameters.py",
+      "sha256": "77fa6eb3efea0d5dc5f99caa2e553d72e2318b5ed1701e2947201c4bd5d80a34",
+      "size": 1753
+    },
+    {
+      "git_blob_sha1": "fb8464bddb0ef14ac3a8d0fd52279b48d6769605",
+      "mode": "100644",
+      "path": "tests/workbench/test_molecular_fusion.py",
+      "sha256": "a8f70e6542e6217d9e3705b7973a73fd0c32c143a149f8f3e105a164b921b826",
+      "size": 46690
+    },
+    {
+      "git_blob_sha1": "928a1ff0880e47bdef77d456e11d3b9651b1d792",
+      "mode": "100644",
+      "path": "tests/workbench/test_neb.py",
+      "sha256": "588cba60cc3e36551b50daa1c5803c26535f8fee849b1d71788106fba8c20db8",
+      "size": 3457
+    },
+    {
+      "git_blob_sha1": "37311fe4162dda3202061ddbad99370968e07c5c",
+      "mode": "100644",
+      "path": "tests/workbench/test_nto.py",
+      "sha256": "d0645d132d76516657e6eeb916701c3c8db9f1fdd6ff15b91c79b2270dba1e01",
+      "size": 5082
+    },
+    {
+      "git_blob_sha1": "1f03207c44df2527b645032df41b4dc4fe0a6da3",
+      "mode": "100644",
+      "path": "tests/workbench/test_nto_sources.py",
+      "sha256": "e66758116e746a6f7d839c7fbffcfdfaeef652e36cb61d6592999b4154bcaa5e",
+      "size": 4045
+    },
+    {
+      "git_blob_sha1": "85e0f952e8feeb4ace526469a8a8650e3984d500",
+      "mode": "100644",
+      "path": "tests/workbench/test_qmmm_conditions.py",
+      "sha256": "563296903d95a5da232868f36f4b858cfb26a9a62630ef0b6c0d6ef4e9fb211a",
+      "size": 1928
+    },
+    {
+      "git_blob_sha1": "5d27ff399fb948d1329edea6c5bc4812f1cf9a96",
+      "mode": "100644",
+      "path": "tests/workbench/test_reliability_090.py",
+      "sha256": "4f113f28cbf655f20f1b92ca75a5e837984a7a9b644703e3b21792d402c8a4bd",
+      "size": 16561
+    },
+    {
+      "git_blob_sha1": "9d86fbd4f1ec1206972e71e45e5a2cc1de039a5e",
+      "mode": "100644",
+      "path": "tests/workbench/test_research_extensions.py",
+      "sha256": "3801f3141a005117795711f4dda718da0092d5faac691d1b4f71cd106da55e51",
+      "size": 8841
+    },
+    {
+      "git_blob_sha1": "827a6f737eaba277ac568eb679fc8ba4ee175e9e",
+      "mode": "100644",
+      "path": "tests/workbench/test_research_validation.py",
+      "sha256": "3f3e746d5cd51df039e507f7db46ac8c17227ff2c78999a4bcc8d8f034238fe2",
+      "size": 11439
+    },
+    {
+      "git_blob_sha1": "3ec975d4e930ed346036fc21ad5b8af315d3ad6f",
+      "mode": "100644",
+      "path": "tests/workbench/test_response.py",
+      "sha256": "2aec276438a9edf5d80705172fe03642f580aeda3c4e74256b1f284749a9f918",
+      "size": 4174
+    },
+    {
+      "git_blob_sha1": "b24da1082a68adc8adaf1e683a7c537cd37d2a1a",
+      "mode": "100644",
+      "path": "tests/workbench/test_saddle_optimizer.py",
+      "sha256": "5ea1a3c591fc2abebfd1aad82cb82d7a516c5ac8ac4dea96026261d2d4df9eda",
+      "size": 5185
+    },
+    {
+      "git_blob_sha1": "67fd89d46296347d9d75136bb43ea21b939443ef",
+      "mode": "100644",
+      "path": "tests/workbench/test_scf_stability.py",
+      "sha256": "52edd5881501d25ed672ed86cc83216520bd7ce345f262b24c79cfbce4350a36",
+      "size": 3573
+    },
+    {
+      "git_blob_sha1": "0c3af9064f681c9ff5254caeb548a1bdfcb274f6",
+      "mode": "100644",
+      "path": "tests/workbench/test_scientific_depth.py",
+      "sha256": "f6b9e2d4b7c9cd621dc283e6edc8412ad79deaed48a50849ac3531c53e493de8",
+      "size": 25598
+    },
+    {
+      "git_blob_sha1": "562033289ddfdd375776de84bb57eb85f95bebb4",
+      "mode": "100644",
+      "path": "tests/workbench/test_selection_transform.py",
+      "sha256": "3169168179edf14d8d23f8e723857136b34ba476ff60f0edf94eafb2c6513481",
+      "size": 85101
+    },
+    {
+      "git_blob_sha1": "ea8545c3aa7b4b01a058e304cd8e56a260a9c137",
+      "mode": "100644",
+      "path": "tests/workbench/test_stereo.py",
+      "sha256": "df87dfd9ceec302d51244b8143779b89b4e29a93e904bd1e6d5dad65f8979b62",
+      "size": 27453
+    },
+    {
+      "git_blob_sha1": "41669c66071ba551cd18299ba4cf6d55c961058f",
+      "mode": "100644",
+      "path": "tests/workbench/test_thermochemistry.py",
+      "sha256": "65a69351de5eec30141bc967f0d236b9c8ea8e09fff6960a2ce3caf70cb4a9e6",
+      "size": 4713
+    },
+    {
+      "git_blob_sha1": "277da62119eebe3f881d7be9094dca88ee5c7539",
+      "mode": "100644",
+      "path": "tests/workbench/test_weighted_fes.py",
+      "sha256": "4e447072f7244e521b897b8276e347612f98fc83ba5f9bff28b68d293bd84389",
+      "size": 3923
+    },
+    {
+      "git_blob_sha1": "36af15ef28a1e519d2ec94a33661befd7aa4096e",
+      "mode": "100644",
+      "path": "tests/workbench/theme_regression.py",
+      "sha256": "b7df3cb5fc24d0dc4572d22e27ef4e25b016149c77bd2cda70846209c6df3983",
+      "size": 9271
+    },
+    {
+      "git_blob_sha1": "cd167bb39c95a33b48753b2a46df532f773cf1ff",
+      "mode": "100644",
+      "path": "tests/workbench/ui_smoke.py",
+      "sha256": "46272feb7dff96b3264a89b549d8cce973b97accb079f625b5ace7025a40ba49",
+      "size": 7756
+    },
+    {
+      "git_blob_sha1": "2bdb19814dd86ef8e89ba96907ad8a77e285262e",
+      "mode": "100644",
+      "path": "tests/workbench/validate_electronic_mass_contracts.py",
+      "sha256": "917303557ec9650a9e3b204db9a7f5124bc0772f33e37181adfb18549d84e73b",
+      "size": 1793
+    },
+    {
+      "git_blob_sha1": "e52cb930d38f65c27aabad4e5f31e1be13b8b354",
+      "mode": "100644",
+      "path": "tests/workbench/validate_materials_contracts.py",
+      "sha256": "844808070cc79703596f48bcc7393d3e360a28aa8c334b78b84e83726c620cc8",
+      "size": 5642
+    }
+  ],
+  "local_sources_modified": false,
+  "omitted": [
+    {
+      "path": "czy_gromacs_extensions/.venv",
+      "reason": "environment_cache_or_packaged_runtime_requires_separate_archive"
+    },
+    {
+      "path": "czy_gromacs_extensions/apbs",
+      "reason": "environment_cache_or_packaged_runtime_requires_separate_archive"
+    },
+    {
+      "path": "czy_gromacs_extensions/conda_env",
+      "reason": "environment_cache_or_packaged_runtime_requires_separate_archive"
+    },
+    {
+      "path": "czy_gromacs_extensions/venv",
+      "reason": "environment_cache_or_packaged_runtime_requires_separate_archive"
+    },
+    {
+      "path": "czy_science/services/__pycache__",
+      "reason": "environment_cache_or_packaged_runtime_requires_separate_archive"
+    },
+    {
+      "path": "czy_science/ui/__pycache__",
+      "reason": "environment_cache_or_packaged_runtime_requires_separate_archive"
+    },
+    {
+      "path": "czy_workbench/__pycache__",
+      "reason": "environment_cache_or_packaged_runtime_requires_separate_archive"
+    },
+    {
+      "path": "packaging/workbench/gpu-20261029",
+      "reason": "environment_cache_or_packaged_runtime_requires_separate_archive"
+    },
+    {
+      "path": "packaging/workbench/gromacs-2026.1",
+      "reason": "environment_cache_or_packaged_runtime_requires_separate_archive"
+    },
+    {
+      "path": "czy_gromacs_extensions/.install_python_tools.safe.sh.swp",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "czy_gromacs_extensions/bin/antechamber",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "czy_gromacs_extensions/bin/apbs",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "czy_gromacs_extensions/bin/cpptraj",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "czy_gromacs_extensions/bin/gmx_MMPBSA",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "czy_gromacs_extensions/bin/gmx_MMPBSA_ana",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "czy_gromacs_extensions/bin/parmchk2",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "czy_gromacs_extensions/bin/pdb2pqr",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "czy_gromacs_extensions/bin/pdb2pqr30",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "czy_gromacs_extensions/bin/plip",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "czy_gromacs_extensions/bin/pymol",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "czy_gromacs_extensions/bin/tleap",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "czy_gromacs_extensions/gmx_MMPBSA.log",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "czy_gromacs_extensions/io.mc",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "czy_viewer_assets/water/opc_6c757c00bbd265ed02a93f8a.gro",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "czy_workbench/translations_en.tsv",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/FEATURE-MATRIX-0.11.0.csv",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/Avogadro-installed-LICENSE",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/Avogadro-installed-copyright",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/GROMACS-COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/NGL-LICENSE",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/PyMOL-open-source-LICENSE",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/PyMOL-system-copyright",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/cairo-1.18.6-h3c89d7e_0/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/cairo-1.18.6-h3c89d7e_0/COPYING-LGPL-2.1",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/cairo-1.18.6-h3c89d7e_0/COPYING-MPL-1.1",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/cyrus-sasl-2.1.28-hac629b4_1/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/eigen-abi-5.0.1.80-hf414acd_3/COPYING.MPL2",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/elpa-2026.02.002-mpi_mpich_h49e544b_2/COPYING/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/fftw-3.3.11-mpi_mpich_h084ba78_0/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/fontconfig-2.18.3-h4db4eae_1/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/fribidi-1.0.17-h7cc23a3_0/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/gawk-5.4.1-h0a3468a_0/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/gmp-6.3.0-hfd2156b_3/COPYING.LESSERv3",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/gpu-backend/DBCSR-LICENSE",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/graphite2-1.3.15-h54a6638_1/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/gsl-2.8-h3cd6761_2/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/keyutils-1.6.3-h7cc23a3_1/LICENCE.LGPL",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/ld_impl_linux-64-2.46.1-default_hbd61a6d_103/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/ld_impl_linux-64-2.46.1-default_hbd61a6d_103/COPYING.LIB",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/ld_impl_linux-64-2.46.1-default_hbd61a6d_103/COPYING3",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/ld_impl_linux-64-2.46.1-default_hbd61a6d_103/COPYING3.LIB",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libasprintf-0.25.1-h0e23cf9_2/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libcap-2.78-h084b8d7_1/License",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libcurl-8.23.0-ha042cf0_0/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libdeflate-1.25-hd45a770_1/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libedit-3.1.20260512-pl5321h373387f_0/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libexpat-2.9.0-hd2095e1_0/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libfabric-2.7.0-ha770c72_0/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libfabric1-2.7.0-hf0f7150_0/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libgettextpo-0.25.1-h0e23cf9_2/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libharfbuzz-15.0.0-h23af247_0/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libhwloc-2.15.0-default_hd7c4d0c_1001/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libiconv-1.18-h0cb94f2_3/COPYING.LIB",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libint-2.13.1-hf69fcad_1/COPYING.LESSER",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libint-fortran-devel-2.13.1-he82626a_1/COPYING.LESSER",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/liblzma-5.8.3-hb03c661_1/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/liblzma-5.8.3-hb03c661_1/COPYING.0BSD",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libnghttp2-1.70.0-hc5e5977_0/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libnl-3.11.0-hb03c661_1/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libnsl-2.0.1-hb9d3cd8_1/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libntlm-1.8-hb9d3cd8_0/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libpq-18.6-h3883810_3/COPYRIGHT",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libraqm-0.11.0-h6406941_0/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libssh2-1.11.1-h6154650_1/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libsystemd0-262.1-h26e0ef7_0/LICENSE.LGPL2.1",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libtorch-2.14.1-cpu_generic_hcc3cf58_2/NOTICE",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libudev1-262.1-h26e0ef7_0/LICENSE.LGPL2.1",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libuuid-2.42.4-hcfc3c73_0/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libwebp-base-1.6.0-hd42ef1d_1/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libxc-7.1.2-cpu_h10981c3_2/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libxc-c-7.1.2-cpu_hed2233d_2/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libxcb-1.17.0-hb83e432_2/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libxcrypt-4.4.38-h280c20c_0/COPYING.LIB",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libxcrypt-4.4.38-h280c20c_0/LICENSING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libxml2-16-2.15.4-hf3af7cc_1/Copyright",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/libxml2-2.15.4-h7df9aa5_1/Copyright",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/matplotlib-base-3.11.2-py311hfea5af0_1/LICENSE/LICENSE_AMSFONTS",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/matplotlib-base-3.11.2-py311hfea5af0_1/LICENSE/LICENSE_BAKOMA",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/matplotlib-base-3.11.2-py311hfea5af0_1/LICENSE/LICENSE_COLORBREWER",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/matplotlib-base-3.11.2-py311hfea5af0_1/LICENSE/LICENSE_COURIERTEN",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/matplotlib-base-3.11.2-py311hfea5af0_1/LICENSE/LICENSE_LAST_RESORT_FONT",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/matplotlib-base-3.11.2-py311hfea5af0_1/LICENSE/LICENSE_QT4_EDITOR",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/matplotlib-base-3.11.2-py311hfea5af0_1/LICENSE/LICENSE_SOLARIZED",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/matplotlib-base-3.11.2-py311hfea5af0_1/LICENSE/LICENSE_STIX",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/matplotlib-base-3.11.2-py311hfea5af0_1/LICENSE/LICENSE_YORICK",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/mpfr-4.2.2-ha2cb11d_1/COPYING.LESSER",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/mpich-5.0.2-h76636b3_0/COPYRIGHT",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/ncurses-6.6-hdb14827_1/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/onednn-3.14-omp_h64ed1e9_0/THIRD-PARTY-PROGRAMS",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/pcre2-10.47-h8b3dc9c_1/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/pixman-0.46.4-h54a6638_3/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/pkg-config-0.29.2-h1114479_1013/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/plumed-2.10.2-mpi_mpich_h1230445_0/COPYING.LESSER",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/pthread-stubs-0.4-h7cc23a3_1004/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/pycairo-1.29.2-py311h616d719_0/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/pymatgen-ChemEnv-LICENSE",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/readline-8.3-hd6e31c0_1/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/spglib-2.8.0-py311he651238_0/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/tk-8.6.13-noxft_h1df4ec4_4/tcl8.6.13/license.terms",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/trexio-2.6.1-mpi_nompi_h0014489_104/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/xorg-libice-1.1.2-h280c20c_0/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/xorg-libsm-1.2.6-h0d788c3_1/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/xorg-libx11-1.8.14-hb83e432_0/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/xorg-libxau-1.0.12-h7cc23a3_2/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/xorg-libxdmcp-1.1.5-h7cc23a3_2/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/xorg-libxext-1.3.7-h7cc23a3_1/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "docs/workbench/licenses/xorg-libxrender-0.9.13-h7cc23a3_0/COPYING",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "packaging/workbench/examples/two_water.gro",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "packaging/workbench/examples/two_water.mdp",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "packaging/workbench/examples/two_water.ndx",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "packaging/workbench/examples/two_water.top",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "packaging/workbench/examples/water_energy.inp",
+      "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "packaging/workbench/gromacs-2026.1.tar.gz",
+      "reason": "data_binary_or_unreviewed_extension"
+    }
+  ],
+  "original_root": "/home/rog/.local/opt/czy-molcpmpass",
+  "project": "molcpmpass",
+  "recorded_utc": "2026-11-08T00:26:39.194503+00:00",
+  "repository": "Hulu-king/CZY-MolCpmpass",
+  "schema": "czy-source-snapshot-v1",
+  "scientific_acceptance": false,
+  "total_bytes": 11669850,
+  "version": "snapshot-20261108T002639Z-77463dd08f09"
+}

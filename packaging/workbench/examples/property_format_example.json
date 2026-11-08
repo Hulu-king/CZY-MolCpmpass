@@ -1,0 +1,12 @@
+[
+  {
+    "substance": "示例物质 仅作格式演示",
+    "property": "示例量",
+    "value": 1.0,
+    "unit": "arbitrary unit",
+    "source": "合成格式样例 不是测量值或数据库认证值",
+    "temperature_K": 298.15,
+    "pressure_Pa": 101325,
+    "validity": "仅用于软件导入格式测试 不得用于实际研究计算"
+  }
+]

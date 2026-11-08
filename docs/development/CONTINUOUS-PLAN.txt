@@ -1,0 +1,266 @@
+CZY MolCpmpass 持续开发执行计划
+工作模式：进行中的目标（原生Goal）；不设置定时任务。
+2026-11-05T01:09:23.037731+00:00
+
+锁定：16领域、56功能、65项Ester对比、原30工作流；24个有依赖的工作项、48条原领域要求。
+本计划不是版本/阶段汇报。原义务不因暂未支持而删除。
+源码基线：f26175532999e6c7361bd85dc2634bf592810ee1
+
+完成标准：真实输入→实际计算→可核对结果→数值→模型精度→完整原生流程→独立科学审核及适用实验。
+按实际证据分别标记；入口、测试数或单个示例不能代表科研验收。
+
+F01 源码基线与修改边界
+依赖：无
+模块：.gitignore, packaging/maintenance, czy_workbench
+执行：建立源码/测试/文档本地Git基线；环境、数据、导出、备份不入库，不设置远端。
+执行：核验dev8全部38个增改文件；明确最近清理记录取代旧报告中的历史暂停状态。
+执行：修改前查已有模块/调用者，不另造控制框架或按轮复制维护脚本。
+验收：源算法与dev8清单一致，改动可审阅、提交、回退。
+验收：16领域/56功能/65对比/30原工作流全部有任务归属。
+参考：当前实际安装源码；已有实际计算和清理复验
+
+F02 响应计算内存复现与受控优化
+依赖：F01
+模块：czy_workbench/electronic_response.py, tests/workbench/test_response.py
+执行：对实际方法/基组做新子进程实测，分开SCF、A/B构造、求解的RSS和时间，先验证瓶颈。
+执行：证据支持后仅优化矩阵构造，不更换物理模型、放大适用范围或放宽阈值。
+执行：比较原实现、候选实现、独立响应API，覆盖HF、纯/全局/长程DFT与TDA/TD，再做原生与取消回归。
+验收：同参考/基组/网格/态数的能量差<=1e-7 Eh、振子强度绝对差<=1e-6；维持默认残差<=1e-8 Eh和归一化误差<=1e-8。
+验收：同环境/线程/体系有实际最大RSS和时间对照，不能把PySCF软设置写成OS硬限制。
+验收：未同时证明数值等价和改善时不采用候选实现。
+参考：当前PySCF 2.14.0源码；QUEST原始几何；旧RSS观察仅用于提出假设
+
+M01 立体化学、复杂环与配位建模
+依赖：F01
+模块：czy_workbench/molecular_backend.py, czy_workbench/molecular_canvas.py, czy_workbench/molecular_ui.py, czy_workbench/molecular_stereo.py, czy_workbench/desktop.py, czy_workbench/ui.py, czy_workbench/translations_en.json, czy_workbench/molecular_drawing.py, czy_workbench/molecular_bonds.py, czy_workbench/chemistry.py, czy_workbench/core.py, czy_workbench/research.py, czy_workbench/molecular_coordination.py, czy_workbench/molecular_coordination_ui.py, czy_workbench/coordination_geometries.json, czy_workbench/i18n.py, czy_workbench/molecular_stereo_ui.py, czy_workbench/electronic_masses.py, czy_workbench/translations_en.tsv
+执行：可编辑楔线、E/Z、三维立体检查；共点/共边并环及明确配位几何/端口。
+执行：分开形式电荷、价态、配位连接与显示用键，保护可靠连接表。
+验收：空白画布建模、编辑、撤销、保存/重开，连接与立体往返一致。
+验收：对映体、E/Z、杂/稠环和配位反例；模板不冒称金属量化验收。
+持续证据：exports/continuous_development_20261105/M01-geometry-ports.json。21 种明确初始几何、真实配体端口与顺反重排、空位/档案/撤销及有机 MMFF94→HF 流程已核验；M01 未整体完成。
+持续证据：exports/continuous_development_20261105/M01-coupled-stereochemistry.json。明确的非刚体环/笼重建与多目标 R/S/r/s、环内 E/Z 已核验，原局部编辑门槛不变。
+持续证据：exports/continuous_development_20261105/M01-isotope-edit.json。已有原子的核素编辑、真实质量、CIP 与 H2/HD/D2 数值/原生流程已核验。
+持续证据：exports/continuous_development_20261105/M01-cyclopentadiene.json。明确的 C5H6 非芳香环、共享边键级、受保护氢、1H/2H-茚身份及真实原生优化已核验。
+持续证据：exports/continuous_development_20261105/M01-aromatic-sites.json。真实芳香角色、连接读回、几何来源保留及 13C 芳香环取代→MMFF94→HF 原生链路已核验。
+工程条款逐项核对：exports/continuous_development_20261105/M01-engineering-acceptance.json；工程门通过，独立科学、模型/实验与领域门仍待通过。继续原定 M02，多端口/螯合及芳香闭环义务保留，不据此宣称全领域完成。
+D01 保留核素向 MD 拓扑质量的全入口投影/读回义务；当前分子交接入口明确拒绝未经核验的带标签交接。
+参考：RDKit官方API；公开有明确定义的小分子
+
+M02 选区变换、个人片段和约束交互
+依赖：M01
+模块：czy_workbench/molecular_geometry.py, czy_workbench/molecular_constraints.py, czy_workbench/molecular_ui.py, czy_workbench/molecular_backend.py, czy_workbench/molecular_canvas.py, czy_workbench/molecular_geometry_ui.py, czy_workbench/i18n.py, czy_workbench/translations_en.json, czy_workbench/translations_en.tsv, czy_workbench/ui.py, czy_workbench/molecular_viewer_edit.js, czy_workbench/molecular_fragments.py, czy_workbench/molecular_fragments_ui.py, czy_workbench/molecular_fragment_library.py, czy_workbench/desktop.py, czy_workbench/electronic_options.py, czy_workbench/electronic_paths.py, czy_workbench/electronic_results.py, czy_workbench/molecular_quantum.py, czy_workbench/molecular_quantum_options.py, czy_workbench/molecular_spectra.py
+执行：框选、刚体变换、提取/复制、个人片段与多连接端口。
+执行：统一分支内坐标、冻结、约束和选区整理；镜像、主轴等实际结构操作维护立体信息。
+验收：距离/身份不变量，闭环/冲突反例；完整撤销、保存/重开及跨文档粘贴。
+参考：解析几何不变量；显式身份/连接的公开结构
+
+持续证据：exports/continuous_development_20261105/M02-rigid-selection.json。二维框选、明确范围的实际刚体/二维布局变换及 model_geometry 约束修复已核验。
+持续证据：exports/continuous_development_20261105/M02-viewer-selection.json。原三维拖动改经统一几何检查；真实三维框选、成组预览/平移、核素末端氢/旁观原子及撤销/档案已核验。392 单元、247 原生检查通过。
+持续证据：exports/continuous_development_20261105/M02-layout-preview.json。二维实际组图形、楔键/配位箭头/空位预览及取消/提交/档案已核验；392 单元、当前 237 原生检查通过，前次 CP2K 28 项不混计。
+持续证据：exports/continuous_development_20261105/M02-fragment-kernel.json。选区传递核心通过 13 项聚焦/405 完整单元及真实 13C 封端 MMFF94；原生操作尚未接入或验收，不按可用桌面功能结项。
+持续证据：exports/continuous_development_20261105/M02-fragment-native.json。原生复制/提取/独立粘贴、元数据/源状态/档案/剪贴板/撤销已核验；最终408单元及57原手动建模通过，原生传递33项和其余证据的前后修改范围单独记录。总控143来源保留待原W02核对。
+持续证据：exports/continuous_development_20261105/M02-graft-target-protection.json。原固定片段替换会消耗核素/冻结/QM/约束氢的4个反例已保留并修复；409单元及原融合32项通过，普通氢替换和实际MMFF94/CP2K仍可执行。任意片段接枝按同一 M02-fragment-graft-spec.json 继续。
+持续证据：exports/continuous_development_20261105/M02-fragment-graft.json。真实兼容多端口/芳香/螯合闭环、单/双/三键及明确构建价态、撤销/档案/取消/来源已核验；421单元、40新增原生及原5工作流272项通过，隔离父/子均0。保留非隔离143未明记录及全部反例；17份输入/8份提案可回放，剪贴板真实IO旧证据单列。
+持续证据：exports/continuous_development_20261105/M02-named-source-sites.json。个人目录及真实命名空位端口已接现有捕获/v2/完整图/历史；单/双/三键、受体/供体及真实芳香多端闭环、显式源最终状态、源H共存均核验。59聚焦、最终16模板、当前70原生/120实际请求及隔离父退出0；六新增图等于实际回复，坐标/局部框架/原约束独立核对。视觉关闭态/动态英文已修复，失败证据保留。
+持续证据：exports/continuous_development_20261105/M02-coordinate-table.json。原坐标表改为明确草稿/整组应用/取消；完整编辑精度、共享冻结/约束/立体检查、标记/源文件/档案/撤销以及实际计算中排队均核验。量化旧预览来源错配保留真实未执行反例，现执行核对已有stamp；合法新鲜NTO仍运行。456全单元、b043七原生340/父0；最终4e73表格46+NTO19/父0及关联18保持。解析旋转/原约束/实际回复与源文件SHA独立核对，产品重叠及夹具失败分别保留。
+持续证据：exports/continuous_development_20261105/M02-internal-coordinates.json。原M08两侧等几何变化、端点/选区/固定侧、真实冻结/轴/碰撞/连接/约束及精度/撤销/档案已核验；真实环内耦合B/A/D优化、配位选区几何及明确力场失败均有原始输入/回复。464全单元、当前52原生及画布73/表格46/配位60父子0；较早两次CP2K成功与后续旧ORCA采用入口失败分别保留，最终入口已修复并验证。独立变换最大差8.89e-16 Å，原科学阈值不变。
+持续证据：exports/continuous_development_20261105/M02-shared-scans.json。原M09 PySCF 一至三维真实网格、共享冻结/固定约束、跨180角路径、完整逐点数值复核、锁定定义/取消/来源保护、原生切片/CSV/档案/选点/撤销均核验。产品42fb全469单元、数值11及原生39/52/73/46/60父子0；后续仅测试采集增强，最终原生39、真正自由O-H松弛独立数值13及实际采用状态/单位/身份审计23通过。自由键长差3.805e-6 Å、能量差1.71e-11 Eh，预定门槛不变。固定几何基准与自由松弛证据分开保留，模型精度未据此通过。
+剩余：继续原M09其他开源后端的真实约束/扫描映射。先核对本机CP2K2026.2的GEO_OPT实际等式约束与单位，不能用MD关键字或谐势替代科学验收；随后M10/M11。M03精确格式标记、模型精度/独立科学/适用实验/平台条款保留，M02及全领域未完成。
+
+M03 格式、拖入和多文档
+已保留格式反例：exports/continuous_development_20261105/fragment-named-sites-format-observation/result.json。实际命名13C接入图经MOL重读，饱和碳no_implicit标记归一化；当前物理电荷/核素/自由基/H/芳香态相等不能代替精确标记往返。按原M03核对工作档案/格式/后续编辑策略，保持未通过。
+依赖：M02
+模块：czy_workbench/desktop.py, czy_workbench/molecular_results.py, czy_workbench/molecular_ui.py
+执行：多文件角色归组、独立文档；CDX/CDXML/KET等格式核对实际字段与可用解析器。
+执行：离线图片识别先审核模型许可和精度，加入人工校改；不猜测后直接计算。
+验收：乱序/重复/缺配套、双作业/双态、源变化、大文件取消反例。
+验收：原子/键/电荷/核素/立体格式往返；识别模型误差单独评价。
+参考：格式原始规格与官方样本；许可明确的离线识别测试集
+
+Q01 基态方法、基组和适用性
+依赖：F02
+模块：czy_workbench/electronic_backend.py, czy_workbench/electronic_options.py, czy_workbench/molecular_quantum.py
+执行：按真实后端补齐色散、分区基组/ECP、自旋和必要相对论约定；逐方法建立允许任务表。
+执行：采用可复核开源内核；保留G/O文件兼容核对，不调用Gaussian，也不把商业程序设为依赖。
+执行：xTB等新后端先核对安装/许可、数值、参数和输入，再复用现有任务协议。
+验收：新组合逐一验证能量/导数/稳定性及失败拒绝；SCF收敛不等于模型精度。
+参考：PySCF/CP2K/xTB/LibXC官方资料与原始基组/赝势、性质基准
+
+Q02 关联导数与复杂电子态
+依赖：Q01
+模块：czy_workbench/correlated.py, czy_workbench/electronic_backend.py
+执行：由闭壳层关联单点补齐有可靠后端支持的梯度、优化和Hessian。
+执行：开壳层、多参考/强关联、重元素逐项做可行性及诊断，不用单参考强行覆盖。
+验收：双步长差分、驻点、同态能差、冻结轨道与基组收敛；保留原失败基组门槛。
+参考：已有NH3证据；公开小体系精确解及原始方法参考
+
+Q05 振动、热化学和磁共振
+依赖：Q01
+模块：czy_workbench/thermochemistry.py, czy_workbench/molecular_spectra.py, czy_workbench/electronic_backend.py
+执行：真实IR/Raman强度、低频转子、非谐、构象布居；明确温压、质量、对称数。
+执行：NMR屏蔽/耦合按明确规范与参考物实现，保留张量和原数值。
+验收：偶极/极化率导数和单位独立核对；旋转/平移、温压律与参考约定。
+验收：扩展公开参考，区分谐频/基频、屏蔽/位移；不重标定同一集后冒称留出验证。
+参考：NIST原始热化学/光谱资料；公开磁共振参考
+
+Q03 完整反应路径与动力学
+依赖：Q02, Q05
+模块：czy_workbench/electronic_paths.py, czy_workbench/electronic_neb.py, czy_workbench/electronic_irc.py, czy_workbench/electronic_saddle.py
+执行：扫描、NEB、鞍点、双向IRC、独立端点与多路径/分叉。
+执行：标准态明确的活化自由能、速率与适用隧穿/变分修正。
+验收：图像/步长/端点/虚频/模型收敛，原子、电荷和自旋路径一致。
+验收：电子势垒、自由能、实验速率分开验收；不由能量猜转化率。
+参考：公开小分子原始反应与速率；独立端点Hessian及高阶参考
+
+Q04 溶剂化、标准态和自由能循环
+依赖：Q01, Q05
+模块：czy_workbench/electronic_options.py, czy_workbench/electronic_backend.py, czy_workbench/thermochemistry.py
+执行：非静电溶剂化、气液标准态及反应/pKa/氧化还原循环。
+执行：显式溶剂须有构型和采样、电荷、组成、温压、电极约定。
+验收：导数、循环闭合、单位/标准态反例；具体数据集计算前固定误差和划分。
+验收：PCM静电项不标作完整溶剂化自由能。
+参考：明确许可的FreeSolv等原始数据；条件明确的pKa/电化学参考
+
+Q06 激发态完整研究流程
+依赖：F02, Q01
+模块：czy_workbench/electronic_response.py, czy_workbench/electronic_nto.py, czy_workbench/electronic_analysis.py
+执行：先态对应/跟踪，再梯度和优化；完整TD/溶剂分析采用明确物理定义。
+执行：逐项处理振动耦合、发光、非绝热与周期光学所需方法/状态身份。
+验收：QUEST扩大并按分子划分开发/独立验证集；原三分子不充当留出证据。
+验收：导数差分、态交换/近简并、不稳定参考反例；能量/密度/NTO/转移量分别验证。
+参考：QUEST原始结构与TBE；原始态跟踪/激发态方法文献
+
+Q07 波函数、密度和分区分析
+依赖：Q01
+模块：czy_workbench/molecular_fields.py, czy_workbench/interactions.py, czy_workbench/electronic_analysis.py
+执行：自旋/电荷/键级/轨道组成及RDG/IGM/ALIE/Hirshfeld/Bader等逐方法实现。
+执行：波函数格式与配套源严格绑定；分开分子分区和晶体表面/指纹。
+验收：积分、网格/盒子收敛、守恒、独立方法对比；等值面不充当积分证明。
+验收：分片/BSSE/激发分析各有正确计算来源和物理量标签。
+参考：原始分区文献；公开波函数/体数据及独立结果
+
+D01 生物与药物MD准备
+依赖：M03
+模块：czy_workbench/core.py, czy_workbench/ui.py, czy_docking_pipeline_module.py
+执行：按蛋白/膜/核酸/糖/配体核对修复、质子化、力场组合、参数、拓扑与约束。
+执行：结构选择、参数来源和实际输入可追溯；不修改共享服务源码。
+验收：逐类结构到拓扑/组装/平衡；电荷、名称/次序、连接、参数和盒子身份一致。
+验收：缺参数/不兼容提交前拒绝，不静默更换力场。
+参考：GROMACS及力场官方测试；水、二肽、泛素、脂质膜、普通DNA/糖公开体系
+
+D02 MD系综、采样和分析
+依赖：D01
+模块：czy_workbench/md_diagnostics.py, czy_workbench/research.py, czy_analysis_support.py
+执行：平衡、守恒、独立重复、相关时间、分块误差及结构统计；分开精度/时间步长/截断。
+执行：保留默认混合精度失败；按体系评估采样长度。
+验收：适用重复统计的主张至少三独立重复；有效样本与区间考虑相关性。
+验收：具体物理量预声明平衡、误差和收敛条件；不能用曲线截图结项。
+参考：D01公开体系、可核对参考轨迹/实验量与官方控制算例
+
+D03 增强采样与统计力学
+依赖：D02
+模块：czy_workbench/weighted_fes.py, czy_workbench/research.py
+执行：真实CV/偏置、相关性、重加权、标准态和Jacobian。
+执行：由解析势/普通小分子扩展到生物/材料参考；动力学单独验证条件。
+验收：块长、重复、重叠/ESS、可重加权性与FES误差；偏置时间不直接当真实动力学。
+参考：原二维势记录；PLUMED官方例与原始参考
+
+D04 对接姿势、排序和敏感性
+依赖：D01
+模块：czy_workbench/docking_metrics.py, czy_docking_pipeline_module.py
+执行：由181L/BNZ扩到预固定多体系；受体坐标、对称性、未知位点/柔性和多种子。
+执行：质子化/水/辅因子敏感性，排序使用独立且条件明确的数据。
+验收：姿势、搜索成功、排序、亲和力分开；所有失败保留。
+验收：不把对接分数或短MD稳定性写成实验亲和力。
+参考：RCSB原始共晶；明确许可的普通配体/终点参考
+
+D05 端点能和药物性质实验终点
+依赖：D02, D04
+模块：czy_endpoint_analysis.py, czy_endpoint_runner.py, czy_endpoint_decomposition.py
+执行：深化端点/分解的采样、参数、熵和不确定度；性质模型先核定适用域。
+执行：Kd/Ki/IC50、溶解度、渗透性等原始终点分别准入和评价。
+验收：身份/单位/测量条件/独立划分/适用域完整；无真实模型或数据保持未实现/未验证。
+参考：许可和条件明确的公开理化/药物性质原始资料，不新增效力设计目标
+
+D06 真实体系QM/MM
+依赖：D01, Q03
+模块：czy_workbench/core.py, czy_workbench/execution.py, czy_workbench/ui.py
+执行：区域、共价边界、连接原子、嵌入、截断、电荷、自旋和MM参数。
+执行：普通公开体系核对区域大小/边界位置/模型/采样；保持无virial路线压力/FEP拒绝。
+验收：力差分和区域收敛；输入、方法、自由度、边界可复核。
+验收：合成八原子不替代真实体系结论。
+参考：CP2K/GROMACS官方QM/MM与普通公开溶剂/小分子/蛋白参考
+
+P01 周期建模、缺陷和界面
+依赖：M03
+模块：czy_workbench/materials.py, czy_workbench/materials_ui.py
+执行：晶胞、周期连接、对称、无序/磁性；超胞、缺陷、表面/吸附/界面。
+执行：带电缺陷明确电荷、参考势及有限尺寸处理。
+验收：周期/超胞身份、组分、质量、格式往返；显示复制与实际结构分开。
+验收：缺陷/表面性质有尺寸/边界收敛。
+参考：COD等可追溯结构；原始缺陷/界面方法文献
+
+P02 固体电子结构与周期模型
+依赖：P01, Q01
+模块：czy_workbench/periodic_backend.py, czy_workbench/periodic_convergence.py, czy_workbench/periodic_analysis.py
+执行：k/网格/基组/赝势/尺寸、自旋、金属占据和SOC逐路线。
+执行：DOS/投影/能带及输运/光学核对物理模型；周期xTB单独标记。
+验收：扩到预固定普通绝缘体/半导体/金属/磁性参考，逐性质收敛。
+验收：Kohn–Sham、准粒子、光学能隙不混称。
+参考：官方标准算例和公开原始固体资料，不用收费数据库
+
+P03 力学、声子与热物性
+依赖：P02
+模块：czy_workbench/materials.py, czy_workbench/periodic_backend.py
+执行：变胞/EOS、弹性、声子、热膨胀/输运及有限温度相稳定性按依赖实现。
+执行：具名势和第一性原理参考分开，核对势可迁移性。
+验收：力/应力/弹性独立差分，声学和规则、对称、超胞/位移收敛。
+验收：单个Cu EMT校验不能推出实验精度。
+参考：ASE/后端官方例和公开原始弹性/声子/热物性参考
+
+W01 原工作流、统计与交付一致性
+依赖：F01
+模块：czy_workbench/desktop.py, czy_workbench/execution.py, czy_workbench/records.py, czy_workbench/recovery.py
+执行：随各计算链检查原30工作流：守恒/单位、构象、统计、任务、日志、来源、报告和真实检查点。
+执行：快捷键、布局及普通名称；大文件分块/取消/重开/源变更维护文档与作业身份。
+执行：复用维护入口，按实际方法导出文献；不堆空报告和版本脚本。
+验收：真实取消/失败/重试/恢复/重开、双文档/双态错配及原文件不可覆盖反例。
+验收：便携包跨路径重读；原精度、缺字段、计算失败、科学未通过分开。
+参考：原30工作流实际操作与产物；真实所用方法/软件/数据文献
+
+W02 平台、安装与执行环境
+依赖：W01
+模块：czy_workbench/standalone.py, czy_workbench/integration.py, packaging
+执行：Linux安装/迁移/恢复和大文件性能；Windows/WSL/SSH/Slurm按真实可用环境验证。
+执行：本地计算单所有权；GPU/远端只在明确授权及环境具备后执行。
+验收：目标平台真实启动、迁移/回滚及科学小案例；输入模板不能当执行证据。
+验收：缺平台/访问保持未验收。
+参考：实际平台；官方安装与最小科研算例
+
+V01 公共基准与独立验收
+依赖：F01, F02, M01, M02, M03, Q01, Q02, Q05, Q03, Q04, Q06, Q07, D01, D02, D03, D04, D05, D06, P01, P02, P03, W01, W02
+模块：docs/workbench, docs/development
+执行：维护16域原要求、56功能、65对比、30工作流的逐条证据。
+执行：具体计算前固定数据/参考/许可/身份/开发与验证划分/误差/资源/反例。
+执行：集成原生验收、独立科学审核和适用真实实验；不可自己代签。
+验收：工程、数值、模型、完整研究流程、独立审核与适用实验分别通过。
+验收：未实现/失败/不确定/缺环境/缺审阅不得删除或改名后结项。
+参考：公开原始数据与独立参考；外部审阅时提出具体文件和结论请求
+
+代码质量规则：
+同一聊天单写者、只保留一条正在修改的功能链；未经明确要求不创建代理。
+修改前核对已有模块/调用者；输入文档、计算内核、执行、结果解析、界面职责分离。
+先记录可证伪问题和最小修复；不整体重写、不另造框架、不按轮复制维护脚本。
+新科学代码使用可读名称、显式单位与源/态身份，避免压缩多操作单行。
+先完成数值和失败处理，再接原生界面；入口/模板/模拟返回不能结项。
+先做有意义的数值及反例和聚焦原生流程；仅接口受影响、失败或集成时扩大回归。
+采用有明确版本/许可及原始文献的开源计算内核，不冒称Gaussian全算法自研替代。
+保留原数据和失败证据，不放宽既定标准、不把模型失败改名为通过。
+每项状态绑定实际原始输入和结果；测试/控制计数不能替代科学结论。
+独立人工科学审核和真实实验是独立门，不能自动代签。
+
+CPU、本地、单科学进程、2线程。先测内存/时间/输出，保留8GiB可用内存和10GiB磁盘余量。
+长采样预先固定种子/步数/指标/资源；不自动清理原数据或失败证据。
+最近清理已完成，不恢复旧“暂停”状态，也不由此扩大删除授权。
+不再分阶段汇报；仅范围变更、实质阻塞、需选择/访问/独立审核及最终完成时集中通知。
+具体任务/依赖/全部原条款见CONTINUOUS-PLAN.json；当前工作见CONTINUOUS-STATE.json。

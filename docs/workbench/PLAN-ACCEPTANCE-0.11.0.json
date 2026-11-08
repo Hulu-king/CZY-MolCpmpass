@@ -1,0 +1,830 @@
+{
+  "schema_version": 2,
+  "version": "0.11.0",
+  "engineering_scope": "Original desktop plan within its stated staged implementation and verification boundaries",
+  "verdict": "engineering_requirements_closed_with_explicit_scientific_boundaries",
+  "original_plan_final_claim_in_010_retracted": true,
+  "engineering_items": [
+    {
+      "id": "I-01",
+      "requirement": "重新核实版本、源码权威位置、安装副本、兼容入口和适用 AGENTS。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/standalone.py"
+      ],
+      "evidence": [
+        "backups/20261031_011_original_plan/manifest.json",
+        "exports/closure_011/launcher-version.log",
+        "exports/closure_011/integrations_final/result.json"
+      ],
+      "scope": "当前安装树从 0.10.0 更新至 0.11.0；0.8.1 是更早交接观察。安装树没有 Git/AGENTS；未据安装路径虚构开发仓库。"
+    },
+    {
+      "id": "I-02",
+      "requirement": "盘点并保留 GROMACS、Docking→MD、结构、RDKit、CP2K、QM/MM、GPU、PLUMED、轨迹、端点与报告既有能力。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/capabilities.py"
+      ],
+      "evidence": [
+        "exports/completion_010/ui_011_final/result.json",
+        "exports/closure_011/native_candidate/result.json"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "II-01",
+      "requirement": "每项能力分别记录发现代码、界面、依赖、真实执行、数值基准和科研适用性。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/capabilities.py"
+      ],
+      "evidence": [
+        "exports/closure_011/desktop_release/result.json"
+      ],
+      "scope": "完整逐功能矩阵见 FEATURE-MATRIX-0.11.0.json/CSV；六列独立，未验证项保持未验证。"
+    },
+    {
+      "id": "II-02",
+      "requirement": "保留研究输入、旧项目、历史日志、结果与兼容链接，不停止用户正在运行的任务。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/safety.py",
+        "czy_workbench/records.py"
+      ],
+      "evidence": [
+        "exports/closure_011/desktop_release/result.json",
+        "exports/closure_011/analysis_final/result.json",
+        "exports/completion_010/recovery_011_first/result.json"
+      ],
+      "scope": "本轮仅修改软件与新建 QA 目录。取消测试只操作本轮自行启动的教学/睡眠进程。"
+    },
+    {
+      "id": "II-03",
+      "requirement": "临时/独立工作区、普通教学输入，区分准备包/执行成功/科研有效性。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/core.py",
+        "czy_workbench/scientific_workflow.py"
+      ],
+      "evidence": [
+        "exports/closure_011/native_candidate/result.json",
+        "exports/closure_011/desktop_release/result.json",
+        "exports/closure_011/analysis_final/result.json"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "II-04",
+      "requirement": "独立使用，并为 CZY-AIDD 保留清晰共享接口，不复制两套服务源码。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_science/interfaces.py",
+        "czy_workbench/integration.py"
+      ],
+      "evidence": [
+        "exports/closure_011/integrations_final/result.json",
+        "exports/closure_011/provider_candidate/result.json",
+        "exports/completion_010/ui_011_final/result.json"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "II-05",
+      "requirement": "仅普通化学、材料与分子模拟；不加入网站、支付、GPT API、炸药/起爆/爆轰/毁伤模块。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/research.py"
+      ],
+      "evidence": [
+        "exports/closure_011/unit-final-105.log"
+      ],
+      "scope": "既有桌面研究工具范围保持；上述模块不属于本次交付。"
+    },
+    {
+      "id": "II-06",
+      "requirement": "检查历史测试副作用，选择性在新建目录验证，保留失败证据。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "tests/workbench/acceptance_closure_011.py",
+        "tests/workbench/acceptance_analysis_011.py"
+      ],
+      "evidence": [
+        "exports/closure_011/desktop_release/result.json",
+        "exports/closure_011/analysis_final/result.json"
+      ],
+      "scope": "失败尝试在 closure_011/*first/*second/*third 等日志中保留；未批量调用历史固定目录验收脚本。"
+    },
+    {
+      "id": "III-01",
+      "requirement": "盘点主程序、工作台、分析支持、端点、Docking→MD、报告、启动和运行环境。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/capabilities.py"
+      ],
+      "evidence": [
+        "exports/completion_010/ui_011_final/result.json",
+        "exports/closure_011/native_candidate/result.json"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "III-02",
+      "requirement": "功能矩阵包含入口、实现、依赖、输入输出、证据、限制与待补事项。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/capabilities.py"
+      ],
+      "evidence": [
+        "exports/completion_010/ui_011_final/result.json"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "III-03",
+      "requirement": "区分对接构象导入与实际对接搜索。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "CZY_MolCpmpass.py",
+        "czy_science/services/molecular_workbench.py"
+      ],
+      "evidence": [
+        "exports/completion_010/shared_actual/result.json",
+        "exports/completion_010/ui_011_final/result.json"
+      ],
+      "scope": "Docking→MD 导入已有构象；独立准备工作台的 Vina 提供实际搜索。Vina 2 姿势是教学功能验收。"
+    },
+    {
+      "id": "III-04",
+      "requirement": "报告和分子准备摆脱 AIDD 固定版本目录。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/integration.py",
+        "czy_science/ui/molecular_workbench.py",
+        "czy_science/ui/result_report.py"
+      ],
+      "evidence": [
+        "exports/closure_011/integrations_final/result.json",
+        "exports/completion_010/ui_011_final/result.json"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "III-05",
+      "requirement": "经典 MD、QM/MM、PLUMED、高级分析真实验证分别说明。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/quality.py"
+      ],
+      "evidence": [
+        "exports/closure_011/native_candidate/result.json",
+        "exports/closure_011/analysis_final/result.json",
+        "exports/closure_011/desktop_release/result.json"
+      ],
+      "scope": "未对所有端点/膜/PCA/FEL 等能力新做真实完整闭环；矩阵据实记录，不把入口可用算真实通过。"
+    },
+    {
+      "id": "III-06",
+      "requirement": "核对 GPU 历史身份，不承诺 GPU 一定更快。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/core.py"
+      ],
+      "evidence": [
+        "exports/closure_011/native_candidate/result.json"
+      ],
+      "scope": "当前/历史二进制身份由探测与发行审计记录；本轮没有重新做 GPU 性能或生产研究基准。"
+    },
+    {
+      "id": "III-07",
+      "requirement": "建立源码、关键配置、启动器与依赖的可恢复基线。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/settings.py"
+      ],
+      "evidence": [
+        "backups/20261031_011_original_plan/manifest.json",
+        "docs/workbench/runtime-inventory.json"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "III-08",
+      "requirement": "先复跑无副作用契约，确定小版本范围再实施。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "tests/workbench/test_closure_011.py"
+      ],
+      "evidence": [
+        "exports/closure_011/unit-first.log",
+        "exports/closure_011/unit-final-105.log"
+      ],
+      "scope": "基线 75 项先通过；本次范围对应原始复核确认的七项缺口。"
+    },
+    {
+      "id": "P0-01",
+      "requirement": "复现 CP2K 1e999 溢出与零退出被误判成功的问题。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/core.py",
+        "czy_workbench/quality.py"
+      ],
+      "evidence": [
+        "exports/closure_011/unit-final-105.log"
+      ],
+      "scope": "此前版本已修复；本版保留非有限/溢出/缺失/截断/明确失败回归。"
+    },
+    {
+      "id": "P0-02",
+      "requirement": "区分进程、输出完整性、方法收敛检查与人工科研审核。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/core.py",
+        "czy_workbench/scientific_workflow.py"
+      ],
+      "evidence": [
+        "exports/closure_011/desktop_release/result.json",
+        "exports/closure_011/native_candidate/result.json"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "P0-03",
+      "requirement": "按任务/步骤检查预期产物，不新增固定成功标志代替真实校验。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/outputs.py",
+        "czy_workbench/ui.py",
+        "CZY_MolCpmpass.py"
+      ],
+      "evidence": [
+        "exports/closure_011/analysis_final/result.json",
+        "exports/closure_011/desktop_release/result.json",
+        "exports/completion_010/ui_011_final/result.json"
+      ],
+      "scope": "既有生成命令逐步声明/推导产物。未知自定义程序须显式声明，否则标 not_configured。"
+    },
+    {
+      "id": "P0-04",
+      "requirement": "缺失、非有限、截断、陈旧、错误结构、路径逃逸不得通过对应检查，保留原因和原始证据。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/outputs.py"
+      ],
+      "evidence": [
+        "exports/closure_011/unit-final-105.log",
+        "exports/closure_011/desktop_release/result.json",
+        "exports/closure_011/analysis_final/result.json"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "P0-05",
+      "requirement": "共享组件归属明确，配置发现并真实核验接口版本。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_science/interfaces.py",
+        "czy_workbench/integration.py"
+      ],
+      "evidence": [
+        "exports/closure_011/unit-final-105.log",
+        "exports/closure_011/integrations_final/result.json",
+        "exports/closure_011/provider_candidate/result.json"
+      ],
+      "scope": "共享接口 1.x；可选桥登记实际代码哈希。错误版本在执行前拒绝并显示持续提示。"
+    },
+    {
+      "id": "P0-06",
+      "requirement": "独立启动、可选缺失提示与兼容入口同时验证。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/standalone.py"
+      ],
+      "evidence": [
+        "exports/closure_011/native_candidate/result.json",
+        "exports/closure_011/integrations_final/result.json",
+        "exports/closure_011/provider_candidate/result.json"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "P0-07",
+      "requirement": "电荷、警告、拓扑修改、输出覆盖和续跑审查，不默认放宽科学条件。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/safety.py",
+        "CZY_MolCpmpass.py",
+        "czy_science/services/molecular_workbench.py"
+      ],
+      "evidence": [
+        "exports/closure_011/unit-final-105.log",
+        "exports/completion_010/ui_011_final/result.json",
+        "exports/completion_010/charge_formats/result.json"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "P0-08",
+      "requirement": "必要修改保存原文件哈希、副本、差异、理由和显式用户操作。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/safety.py",
+        "czy_workbench/settings.py"
+      ],
+      "evidence": [
+        "exports/closure_011/desktop_release/result.json",
+        "exports/closure_011/unit-final-105.log"
+      ],
+      "scope": "编辑/保存、确认后可选电荷修正均有记录；普通原始输入不自动改写。"
+    },
+    {
+      "id": "P0-09",
+      "requirement": "重试核对输入/参数/工具/依赖，区分失败步骤重试与物理检查点续算。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/safety.py",
+        "czy_workbench/recovery.py"
+      ],
+      "evidence": [
+        "exports/closure_011/unit-final-105.log",
+        "exports/completion_010/recovery_011_first/result.json"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "P1-01",
+      "requirement": "逐步统一程序、参数、工作目录、stdin、环境、日志、超时、取消与产物契约。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/execution.py",
+        "czy_workbench/ui.py",
+        "CZY_MolCpmpass.py"
+      ],
+      "evidence": [
+        "exports/completion_010/ui_011_final/result.json",
+        "exports/closure_011/desktop_release/result.json",
+        "exports/closure_011/analysis_final/result.json"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "P1-02",
+      "requirement": "中文/空格路径、无效命令、启动失败、崩溃/超时、取消、子进程和窗口关闭保护。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/execution.py",
+        "czy_workbench/ui.py",
+        "czy_science/ui/molecular_workbench.py"
+      ],
+      "evidence": [
+        "exports/closure_011/unit-final-105.log",
+        "exports/completion_010/ui_011_final/result.json",
+        "exports/closure_011/desktop_release/result.json",
+        "exports/closure_011/native_candidate/result.json"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "P1-03",
+      "requirement": "桌面暂不强开并行，所有本地计算入口统一资源互斥和状态。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/execution.py",
+        "czy_science/ui/gromacs_trajectory.py",
+        "czy_science/ui/molecular_workbench.py"
+      ],
+      "evidence": [
+        "exports/closure_011/unit-final-105.log",
+        "exports/closure_011/desktop_release/result.json"
+      ],
+      "scope": "按用户的内核锁+项目锁；MD、工作台、准备、轨迹、分子编辑计算和项目打包相互排斥；版本探测/文件浏览除外。"
+    },
+    {
+      "id": "P1-04",
+      "requirement": "逐步分离领域、执行器、解析、绘图和报告，同时保留旧页面。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/research.py",
+        "czy_workbench/outputs.py",
+        "czy_workbench/records.py",
+        "czy_workbench/research_ui.py"
+      ],
+      "evidence": [
+        "exports/completion_010/ui_011_final/result.json",
+        "exports/closure_011/native_candidate/result.json"
+      ],
+      "scope": "保持原主程序与既有六页；按风险拆出契约模块，没有一次性重写。"
+    },
+    {
+      "id": "P1-05",
+      "requirement": "项目/工具/运行记录模式版本、只读旧迁移、未知字段保留和未来版本拒绝。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/settings.py",
+        "czy_workbench/schema.py"
+      ],
+      "evidence": [
+        "exports/closure_011/unit-final-105.log",
+        "exports/closure_011/desktop_release/result.json",
+        "exports/closure_011/integrations_final/result.json"
+      ],
+      "scope": "项目 v2、工具 v1、运行 v3；读取不改源，显式保存留修订；冲突字段明确拒绝以免丢失。"
+    },
+    {
+      "id": "A-01",
+      "requirement": "持久运行历史、搜索、筛选、失败原因和产物定位。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/records.py",
+        "czy_workbench/research_ui.py"
+      ],
+      "evidence": [
+        "exports/closure_011/native_candidate/result.json",
+        "exports/closure_011/desktop_release/result.json"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "A-02",
+      "requirement": "运行比较显示输入、参数、方法、版本和结果差异。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/records.py"
+      ],
+      "evidence": [
+        "exports/closure_011/unit-final-105.log",
+        "exports/closure_011/native_candidate/result.json"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "A-03",
+      "requirement": "重启识别未完成记录并核对进程，不盲目重提。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/recovery.py",
+        "czy_workbench/schema.py"
+      ],
+      "evidence": [
+        "exports/completion_010/recovery_011_first/result.json",
+        "exports/closure_011/unit-final-105.log"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "A-04",
+      "requirement": "可移植项目包、依赖清单和用户选择大型轨迹。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/records.py",
+        "czy_workbench/dependencies.py"
+      ],
+      "evidence": [
+        "exports/closure_011/unit-final-105.log",
+        "exports/closure_011/desktop_release/result.json"
+      ],
+      "scope": "哈希文件清单、排除项、25 MiB 选择/2 GiB 总限、外部文件映射；导入保留只读执行限制。"
+    },
+    {
+      "id": "A-05",
+      "requirement": "外部依赖明确标识、基线持久、缺失/变更核验与同哈希显式重定位。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/dependencies.py",
+        "czy_workbench/research_ui.py"
+      ],
+      "evidence": [
+        "exports/closure_011/unit-final-105.log",
+        "exports/closure_011/desktop_release/result.json"
+      ],
+      "scope": "静态配置、暂存输入、工具及字面 includes。动态宏、插件、系统库与许可不被猜测为已具备。"
+    },
+    {
+      "id": "B-01",
+      "requirement": "分析时间区间选择、多运行比较和明确统计摘要。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/research.py",
+        "czy_workbench/research_ui.py"
+      ],
+      "evidence": [
+        "exports/closure_011/unit-final-105.log",
+        "exports/closure_011/native_candidate/result.json"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "B-02",
+      "requirement": "区分帧波动、均值误差、独立重复差异；相关帧不当独立重复。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/research.py"
+      ],
+      "evidence": [
+        "exports/closure_011/unit-final-105.log",
+        "exports/completion_010/methods_actual/result.json"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "B-03",
+      "requirement": "适用分块、串行相关/ESS、收敛诊断与前提限制。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/research.py"
+      ],
+      "evidence": [
+        "exports/closure_011/unit-final-105.log",
+        "exports/completion_010/methods_actual/result.json"
+      ],
+      "scope": "探索性诊断，不自动宣告平衡或收敛；t 区间针对用户声明的独立运行均值。"
+    },
+    {
+      "id": "B-04",
+      "requirement": "PLUMED 区分重建、已诊断和人工审核；持久证据、身份、范围、失效和重新诊断。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/scientific_workflow.py",
+        "czy_workbench/research_ui.py"
+      ],
+      "evidence": [
+        "exports/closure_011/unit-final-105.log",
+        "exports/closure_011/desktop_release/result.json"
+      ],
+      "scope": "身份为本地自行声明，非认证签名；自动 UI 测试中的审核者明确是夹具，未批准真实研究结论。"
+    },
+    {
+      "id": "C-01",
+      "requirement": "反应配平、元素/电荷守恒。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/research.py",
+        "czy_workbench/research_ui.py"
+      ],
+      "evidence": [
+        "exports/closure_011/unit-final-105.log",
+        "exports/closure_011/native_candidate/result.json"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "C-02",
+      "requirement": "物料衡算、限量试剂与理论产量。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/research.py"
+      ],
+      "evidence": [
+        "exports/closure_011/unit-final-105.log",
+        "exports/closure_011/native_candidate/result.json"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "C-03",
+      "requirement": "明确适用范围与输入，配平不等于可发生反应。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/research.py",
+        "czy_workbench/research_ui.py"
+      ],
+      "evidence": [
+        "exports/closure_011/unit-final-105.log"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "C-04",
+      "requirement": "单位/量纲覆盖 nm/Å、时间、能量与温度。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/research.py"
+      ],
+      "evidence": [
+        "exports/closure_011/unit-final-105.log"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "C-05",
+      "requirement": "热物性数据保存来源、单位、温压与适用范围；没有数据不编造。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/research.py",
+        "czy_workbench/research_ui.py"
+      ],
+      "evidence": [
+        "exports/closure_011/unit-final-105.log"
+      ],
+      "scope": "来源校验/导入工具，不包含声称万能的热物性数据库或任意反应热预测。"
+    },
+    {
+      "id": "D-01",
+      "requirement": "完善现有 CP2K 自定义输入、配套引用、来源和输入变更说明。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/core.py",
+        "czy_workbench/ui.py"
+      ],
+      "evidence": [
+        "exports/closure_011/unit-final-105.log",
+        "exports/closure_011/native_candidate/result.json"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "D-02",
+      "requirement": "识别 RUN_TYPE 并提供相应能量/SCF/优化/MD 摘要与限制。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/quality.py"
+      ],
+      "evidence": [
+        "exports/closure_011/native_candidate/result.json",
+        "exports/completion_010/methods_actual/result.json",
+        "exports/closure_011/unit-final-105.log"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "D-03",
+      "requirement": "区分后端能执行与完整向导已验证；先完成普通教学闭环。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/ui.py"
+      ],
+      "evidence": [
+        "exports/closure_011/native_candidate/result.json",
+        "exports/closure_011/analysis_final/result.json"
+      ],
+      "scope": "水与双水真实闭环；不是任意反应或任意量子任务的完整向导。"
+    },
+    {
+      "id": "E-01",
+      "requirement": "盘点复用报告服务，避免第二套重复服务。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/research_ui.py",
+        "czy_science/services/result_report.py"
+      ],
+      "evidence": [
+        "exports/completion_010/ui_011_final/result.json",
+        "exports/closure_011/integrations_final/result.json",
+        "exports/closure_011/shared-tests.log"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "E-02",
+      "requirement": "报告含来源、方法、参数、版本、单位、图、失败/质量状态与局限。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/records.py",
+        "czy_workbench/research_ui.py"
+      ],
+      "evidence": [
+        "exports/completion_010/ui_011_final/result.json",
+        "exports/closure_011/desktop_release/result.json",
+        "exports/closure_011/native_candidate/result.json"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "E-03",
+      "requirement": "主要数值可追溯至原始文件/字段，保留原始表格。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/records.py",
+        "czy_workbench/research_ui.py"
+      ],
+      "evidence": [
+        "exports/completion_010/ui_011_final/result.json",
+        "exports/closure_011/desktop_release/result.json",
+        "exports/closure_011/unit-final-105.log"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "E-04",
+      "requirement": "至少一种经过验证的可编辑导出。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/research_ui.py"
+      ],
+      "evidence": [
+        "exports/completion_010/ui_011_final/result.json",
+        "exports/closure_011/native_candidate/result.json"
+      ],
+      "scope": "ODT 包内图像与内容经检查，另保留 HTML、JSON、CSV 和原图。"
+    },
+    {
+      "id": "E-05",
+      "requirement": "本阶段报告无网站支付墙或强制平台水印。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/research_ui.py",
+        "czy_science/services/result_report.py"
+      ],
+      "evidence": [
+        "exports/completion_010/ui_011_final/result.json"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "VI-01",
+      "requirement": "小版本范围和后续边界分开，正常/无效/缺依赖/失败/取消/恢复按改动验收。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "tests/workbench/acceptance_closure_011.py",
+        "tests/workbench/acceptance_analysis_011.py",
+        "tests/workbench/acceptance_integrations_011.py"
+      ],
+      "evidence": [
+        "exports/closure_011/desktop_release/result.json",
+        "exports/closure_011/analysis_final/result.json",
+        "exports/closure_011/integrations_final/result.json",
+        "exports/completion_010/recovery_011_first/result.json",
+        "exports/closure_011/native_candidate/result.json"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "VI-02",
+      "requirement": "新增后端相关路径有普通教学真实执行，判断标准预先明确。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "tests/workbench/acceptance_analysis_011.py",
+        "tests/workbench/acceptance_closure_011.py"
+      ],
+      "evidence": [
+        "exports/closure_011/analysis_final/result.json",
+        "exports/closure_011/desktop_release/result.json",
+        "exports/closure_011/native_candidate/result.json"
+      ],
+      "scope": "实际后端结果与流程验收分别保存，测试夹具不作为科研成果。"
+    },
+    {
+      "id": "VI-03",
+      "requirement": "数值容差有依据，不在失败后放宽。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/research.py",
+        "czy_workbench/quality.py"
+      ],
+      "evidence": [
+        "exports/closure_011/unit-final-105.log",
+        "exports/completion_010/methods_actual/result.json"
+      ],
+      "scope": "算法基准采用明确绝对/相对容差与参考；失败尝试完整保留。零步 QM/MM 的产物契约由启动前 TPR 决定，非忽略缺失文件。"
+    },
+    {
+      "id": "VI-04",
+      "requirement": "验证旧项目读取、原输入不变、启动器与界面兼容。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/settings.py",
+        "czy_workbench/standalone.py"
+      ],
+      "evidence": [
+        "exports/closure_011/desktop_release/result.json",
+        "exports/closure_011/integrations_final/result.json",
+        "exports/completion_010/ui_011_final/result.json",
+        "exports/closure_011/native_candidate/result.json",
+        "exports/closure_011/analysis_final/result.json",
+        "exports/completion_010/recovery_011_first/result.json"
+      ],
+      "scope": "工程要求已实现并按所列范围核验；科研适用性另列。"
+    },
+    {
+      "id": "VI-05",
+      "requirement": "交付实际变化、位置/影响、测试证据、未完成/外部依赖、操作和升级/回退。",
+      "status": "engineering_accepted",
+      "implementation": [
+        "czy_workbench/capabilities.py"
+      ],
+      "evidence": [
+        "exports/closure_011/desktop_release/result.json",
+        "exports/closure_011/integrations_final/result.json",
+        "exports/closure_011/analysis_final/result.json"
+      ],
+      "scope": "发行说明、矩阵、逐项交叉表、源码差异与可核验回退脚本一起交付。"
+    }
+  ],
+  "open_engineering_items": [],
+  "scientific_boundaries": [
+    "没有完成所有体系/方法的独立数值基准或生产科研适用性验证；六层矩阵明确逐项列出。",
+    "完整对接构象→复杂蛋白/膜生产 MD、端点能量和任意反应预测不由教学测试替代。",
+    "通用 PLUMED/QM/MM 外部状态物理续跑仍不支持；封存普通 GROMACS 状态才可自动准备。",
+    "自动测试中的人工审核身份只是流程夹具，没有真实生产研究的科学批准。"
+  ],
+  "excluded_scope": [
+    "网站、支付墙、GPT API、HPC 新提交",
+    "炸药性能、起爆、爆轰传播、毁伤",
+    "任意反应万能预测及通用科研认证"
+  ],
+  "external_dependencies": [
+    "所选方法的实际软件、驱动、编译库、合法许可和参数数据",
+    "项目自己的输入、匹配拓扑、单位、采样设计与科研审核"
+  ],
+  "prior_failure_evidence_preserved": true
+}
