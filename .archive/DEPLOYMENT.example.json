@@ -1,0 +1,16 @@
+{
+  "schema": "czy-portable-workspace-example-v1",
+  "project_id": "REPLACE_WITH_molcpmpass_desktop_or_web",
+  "project_root": "${CZY_PROJECT_ROOT}",
+  "data_root": "${CZY_DATA_ROOT}",
+  "model_root": "${CZY_MODEL_ROOT}",
+  "checkpoint_root": "${CZY_CHECKPOINT_ROOT}",
+  "cache_root": "${CZY_CACHE_ROOT}",
+  "temporary_root": "${CZY_TMP_ROOT}",
+  "deployment_profile": "${CZY_DEPLOYMENT_PROFILE}",
+  "source_commit": "REPLACE_WITH_EXACT_GIT_COMMIT",
+  "asset_manifest_sha256": "REPLACE_WITH_VERIFIED_ASSET_MANIFEST_SHA256",
+  "credentials": "OS_KEYRING_OR_INTERACTIVE_AUTH_ONLY_NEVER_COMMIT",
+  "cloud_is_live_working_disk": false,
+  "template_only_not_runtime_admission": true
+}

@@ -1,8 +1,8 @@
 {
   "active_databases_and_training_checkpoints_not_copied": true,
-  "content_sha256": "77463dd08f09c6137f08c0d652e77f0da301d3e7292b796d5ec403b9086438cb",
+  "content_sha256": "8b408318df5747b22511be0778d1db299db8de96df5f29aec462c7d7e327eb4f",
   "development_snapshot_not_release": true,
-  "file_count": 528,
+  "file_count": 530,
   "files": [
     {
       "git_blob_sha1": "ce91fa33e9404997dca479194606f359282ada05",
@@ -3699,6 +3699,20 @@
       "path": "tests/workbench/validate_materials_contracts.py",
       "sha256": "844808070cc79703596f48bcc7393d3e360a28aa8c334b78b84e83726c620cc8",
       "size": 5642
+    },
+    {
+      "git_blob_sha1": "de048abff407c409cff36b08e79ff08f107596f9",
+      "mode": "100755",
+      "path": ".archive/SHARED_POLICY.md",
+      "sha256": "9198f94ac8151d29834a58239cd8ca32a8744fabc9eb9e3dbea351411c2efab3",
+      "size": 6485
+    },
+    {
+      "git_blob_sha1": "9d4d8f4ef2e10a7423704a1316e6010833ce57f7",
+      "mode": "100755",
+      "path": ".archive/DEPLOYMENT.example.json",
+      "sha256": "4f7b4d3a79d7a540922d3d8a6f797b576ff6279b53e13b33986003681802a95e",
+      "size": 680
     }
   ],
   "local_sources_modified": false,
@@ -4198,10 +4212,10 @@
   ],
   "original_root": "/home/rog/.local/opt/czy-molcpmpass",
   "project": "molcpmpass",
-  "recorded_utc": "2026-11-08T00:26:39.194503+00:00",
+  "recorded_utc": "2026-11-08T00:50:48.815584+00:00",
   "repository": "Hulu-king/CZY-MolCpmpass",
   "schema": "czy-source-snapshot-v1",
   "scientific_acceptance": false,
-  "total_bytes": 11669850,
-  "version": "snapshot-20261108T002639Z-77463dd08f09"
+  "total_bytes": 11677015,
+  "version": "snapshot-20261108T005048Z-8b408318df57"
 }
