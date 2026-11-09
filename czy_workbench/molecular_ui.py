@@ -16,7 +16,7 @@ from PySide6.QtWidgets import (QWidget,QGraphicsView,QGraphicsScene,QGraphicsEll
     QTableWidgetItem,QHeaderView,QAbstractItemView,QScrollArea,QToolBar,QMessageBox,QToolButton,QMenu,QInputDialog,QApplication)
 
 from . import core
-from .molecular_quantum import build_input,cp2k_coordinates,read_quantum_output,snapshot_quantum_output,remap_quantum_atom_order
+from .molecular_quantum import build_input,cp2k_coordinates,read_quantum_output,snapshot_quantum_output,remap_quantum_atom_order,validate_quantum_draft
 from .electronic_paths import validate_scan_report
 from .molecular_canvas import MoleculeCanvas
 from .molecular_geometry import (normalize_constraints,constraint_observations,rigid_selection,layout_edit,
@@ -27,7 +27,7 @@ from .research import ELEMENT_SYMBOLS
 from .electronic_masses import MAX_ISOTOPE_NUMBER
 from .molecular_backend import (ATOM_LABEL_FIELDS, remap_new_serials, _has_periodic_metadata,
     _hydrogen_inference_options, GENERATION_POLICY_JOINT, GEOMETRY_REFERENCE_DECLARED_INTERNAL,electronic_settings_identity)
-from .molecular_fragments import MIME as FRAGMENT_MIME, MAX_BYTES as FRAGMENT_MAX_BYTES, validate_transfer_metadata
+from .molecular_fragments import MIME as FRAGMENT_MIME, MAX_BYTES as FRAGMENT_MAX_BYTES, validate_transfer_metadata,encode_crop_history,decode_crop_history,_check_crop_context
 
 FRAGMENT_GENERATION_SCOPE = '片段间位置仅用于构建，尚未进行相互作用能量优化'
 IMPROPER_TRANSFORM_SCOPE = '立体标签按当前三维坐标更新；此操作未执行能量优化。'
@@ -40,6 +40,16 @@ def _default_reference_notice(observations):
 
 
 class MolecularWorkspace(QWidget):
+    quantumDraftChanged=Signal()
+
+    @property
+    def quantum_options(self):return self._quantum_options
+
+    @quantum_options.setter
+    def quantum_options(self,value):
+        self._quantum_options=value
+        self.quantumDraftChanged.emit()
+
     def __init__(self,wb):
         super().__init__(wb.structure)
         self.wb=wb;self.page=wb.structure;self.job=None;self.last_result=None
@@ -211,6 +221,7 @@ class MolecularWorkspace(QWidget):
         self.action(bar2,'解除全部冻结',lambda:self.freeze(False))
         self.action(bar2,'几何与约束',self.show_geometry_tools)
         self.action(bar2,'选区变换',lambda:self.show_geometry_tools(tab=1))
+        self.action(bar2,'空间裁切',lambda:self.show_geometry_tools(tab=3))
         self.stereo_configuration=QComboBox();self.stereo_configuration.addItems(['R','S','E','Z','r','s'])
         self.stereo_configuration.setToolTip('R/S：选择一个四面体中心；E/Z：选择双键两端。编辑会改变实际三维构型，尚未优化。')
         bar2.addWidget(self.stereo_configuration)
@@ -580,6 +591,25 @@ class MolecularWorkspace(QWidget):
             method=self.quantum_method.text(),basis=self.basis.text(),threads=self.threads.value(),
             max_steps=self.quantum_max_steps.value(),options=copy.deepcopy(self.quantum_options))
 
+    def check_quantum_draft(self,value,*,complete=False):
+        return validate_quantum_draft(value,engines=[self.engine.itemData(n)for n in range(self.engine.count())],
+            tasks=[self.quantum_task.itemData(n)for n in range(self.quantum_task.count())],complete=complete)
+
+    def restore_quantum_draft(self,value):
+        value=self.check_quantum_draft(value)
+        for box,key in [(self.engine,'engine'),(self.quantum_task,'task')]:
+            if key in value:box.setCurrentIndex(box.findData(value[key]))
+        for field,key in [(self.total_charge,'charge_text'),(self.multiplicity,'multiplicity_text'),
+                (self.quantum_method,'method'),(self.basis,'basis')]:
+            if key in value:field.setText(value[key])
+        if 'threads'in value:self.threads.setValue(value['threads'])
+        if 'max_steps'in value:self.quantum_max_steps.setValue(value['max_steps'])
+        if 'options'in value:self.quantum_options=copy.deepcopy(value['options'])
+        graph=self.page.chemical_graph or {}
+        self.electronic_graph=electronic_settings_identity(graph);self.electronic_atom_ids=list(graph.get('atom_ids',[]))
+        self.quantum_bundle=None;self.quantum_preview.clear()
+        self.scan_adoption_result=None;self.scan_adoption_stamp=None
+
     def show_geometry_tools(self,tab=0):
         if self.geometry_dialog is None:
             from .molecular_geometry_ui import GeometryDialog
@@ -660,17 +690,35 @@ class MolecularWorkspace(QWidget):
             return remap_quantum_atom_order(self.quantum_options,old_ids,graph)
         return None
 
-    def commit(self,result):
+    def prepare_commit(self,result):
+        """Validate a candidate without changing the document, settings or history."""
+        result=copy.deepcopy(result)
         graph=self.page.chemical_graph or {};old_ids=graph.get('atom_ids',[])
-        try:order_options=self.order_options_for(result)
-        except ValueError as exc:self.wb.notice(str(exc));return False
+        crop=result.get('geometry_edit',{}).get('kind')=='crop';caps={}
+        try:
+            order_options=self.order_options_for(result)
+            if crop:
+                preview=result['geometry_edit']['preview']
+                source=self.current_request('model_info')
+                source_digest=hashlib.sha256(json.dumps(source,ensure_ascii=False,allow_nan=False,sort_keys=True).encode()).hexdigest()
+                candidate={k:v for k,v in result.items()if k not in ('geometry_edit','coordinate_provenance')}
+                if (preview.get('ready')is not True or source_digest!=preview.get('source_sha256')
+                        or candidate!=preview.get('candidate')):
+                    raise ValueError('裁切来源或候选结构已变化，请重新预览')
+                caps={row['atom_id']:row['qm']for row in preview['caps']}
+                if (set(caps)!=set(result['atom_ids'])-set(old_ids) or any(type(v)is not bool for v in caps.values())):
+                    raise ValueError('裁切封端原子的 QM 标记与预览不一致')
+                if result['geometry_edit'].get('no_change'):return dict(result=result,no_change=True)
+        except (KeyError,TypeError)as exc:
+            if not crop:raise
+            raise ValueError('裁切预览记录不完整，未采用结果')from exc
         marks={identity:self.page.model.atoms[i].qm for i,identity in enumerate(old_ids) if i<len(self.page.model.atoms)}
         labels={identity:self.page.model.atoms[i] for i,identity in enumerate(old_ids) if i<len(self.page.model.atoms)}
         provenance=result.get('coordinate_provenance')
         parents=(result.get('geometry_generation',{}).get('added_hydrogen_parent_ids',{})
                  if isinstance(provenance,dict) and provenance.get('kind')=='3d_generation' else {})
         for atom,identity in zip(result['atoms'],result.get('atom_ids',[])):
-            atom['qm']=marks.get(identity,marks.get(parents.get(identity),False))
+            atom['qm']=marks.get(identity,caps.get(identity,marks.get(parents.get(identity),False)))
         for atom,identity in zip(result['atoms'],result.get('atom_ids',[])):
             if identity in labels:
                 old=labels[identity]
@@ -692,8 +740,7 @@ class MolecularWorkspace(QWidget):
         ids=set(result.get('atom_ids',[]))
         if 'geometry_centers' not in result:
             from .molecular_coordination import normalize_centers
-            try:result['geometry_centers']=normalize_centers(graph.get('geometry_centers',[]),result,prune=True)
-            except ValueError as exc:self.wb.notice(str(exc));return False
+            result['geometry_centers']=normalize_centers(graph.get('geometry_centers',[]),result,prune=True)
         if 'stereo_bond_preferences' not in result:
             singles={frozenset((result['atom_ids'][b['a']-1],result['atom_ids'][b['b']-1]))
                      for b in result.get('bonds',[]) if is_covalent_single(b)}
@@ -702,14 +749,77 @@ class MolecularWorkspace(QWidget):
         prior=graph.get('internal_constraints',[])
         retained=[r for r in prior if set(r['atom_ids'])<=ids]
         result['internal_constraints']=normalize_constraints(retained,result.get('atom_ids',[]))
-        if order_options is not None:
-            self.quantum_options=order_options
-            self.electronic_graph=electronic_settings_identity(result);self.electronic_atom_ids=list(result['atom_ids'])
-            self.quantum_bundle=None;self.quantum_preview.clear()
-            self.scan_adoption_result=None;self.scan_adoption_stamp=None
-        self.page.accept_molecule(result,self.page.source)
+        if crop:
+            if {k:v for k,v in result.items()if k not in ('geometry_edit','coordinate_provenance')}!=preview['candidate']:
+                raise ValueError('裁切来源或候选结构已变化，请重新预览')
+            before=self.quantum_draft();after=copy.deepcopy(before)
+            after['charge_text']='';after['multiplicity_text']=''
+            for key in ('scan','scan_atom_ids','neb'):after['options'].pop(key,None)
+            self.check_quantum_draft(before,complete=True)
+            receipt=dict(source_sha256=preview['source_sha256'],preview_digest=preview['preview_digest'],
+                source_quantum_sha256=hashlib.sha256(json.dumps(before,ensure_ascii=False,allow_nan=False,sort_keys=True).encode()).hexdigest())
+            result['coordinate_provenance']['source_quantum_context']=dict(schema_version=1,
+                source_sha256=preview['source_sha256'],quantum=copy.deepcopy(before))
+            history,dropped=self.page.history.prospective_crop_history(result,before,after,receipt)
+            from .molecular_fragments import history_state_request
+            request=history_state_request(history['states'][history['position']])
+            encoded=self.encode_document(request,after,[i for i,a in zip(result['atom_ids'],result['atoms'])if a['qm']],self.page.source,history)
+            return dict(result=result,no_change=False,before=before,after=after,receipt=receipt,
+                history=history,dropped_history=dropped,archive_bytes=len(encoded.encode('utf-8')),order_options=order_options,retained=retained,prior=prior)
+        return dict(result=result,no_change=False,order_options=order_options,retained=retained,prior=prior)
+
+    def commit(self,result):
+        try:prepared=self.prepare_commit(result)
+        except ValueError as exc:self.wb.notice(str(exc));return False
+        if prepared['no_change']:return True
+        result=prepared['result'];order_options=prepared['order_options']
+        retained=prepared['retained'];prior=prepared['prior']
+        crop=result.get('geometry_edit',{}).get('kind')=='crop'
+        if crop:
+            history=self.page.history
+            # record() replaces its list rather than mutating retained states.
+            # Hold those existing states and assigned result caches by reference;
+            # only the current document needs a separate rollback copy.
+            rollback=dict(state=history.capture(),entries=history.entries,position=history.position,
+                restoring=history.restoring,selected=self.selected_ids(),filter=self.page.filter.text(),
+                preview=self.quantum_preview.toPlainText(),electronic={key:getattr(self,key)for key in
+                    ('electronic_graph','electronic_atom_ids','quantum_bundle','scan_adoption_result','scan_adoption_stamp')})
+        try:
+            if crop:
+                receipt=prepared['receipt'];history.record(quantum_draft=prepared['before'])
+            if order_options is not None:
+                self.quantum_options=order_options
+                self.electronic_graph=electronic_settings_identity(result);self.electronic_atom_ids=list(result['atom_ids'])
+                self.quantum_bundle=None;self.quantum_preview.clear()
+                self.scan_adoption_result=None;self.scan_adoption_stamp=None
+            if crop:
+                history.restoring=True
+                try:
+                    self.page.accept_molecule(result,self.page.source)
+                    self.refresh()
+                finally:history.restoring=rollback['restoring']
+                history.record(quantum_draft=self.quantum_draft(),crop_receipt=receipt)
+            else:self.page.accept_molecule(result,self.page.source)
+            self.refresh()
+        except Exception as exc:
+            if not crop:raise
+            restore_error=None;history.restoring=True
+            try:history.restore_state(dict(rollback['state'],quantum_draft=prepared['before']))
+            except Exception as error:restore_error=error
+            finally:
+                history.entries=rollback['entries'];history.position=rollback['position']
+                try:
+                    self.restore_quantum_draft(prepared['before'])
+                    for key,value in rollback['electronic'].items():setattr(self,key,value)
+                    self.quantum_preview.setPlainText(rollback['preview'])
+                    self.select_atom_ids(rollback['selected']);self.page.filter.setText(rollback['filter'])
+                finally:history.restoring=rollback['restoring'];history.update_actions()
+            if history.capture()!=rollback['state']or self.quantum_draft()!=prepared['before']:
+                raise RuntimeError('裁切失败，未能完整恢复原分子和计算设置。')from exc
+            self.wb.notice('裁切应用失败，已恢复原分子和计算设置。'+'\n'+str(exc))
+            if restore_error:self.wb.notice('界面刷新未完成，请重试刷新。'+'\n'+str(restore_error))
+            return False
         if len(retained)!=len(prior):self.wb.notice('涉及已删除原子的约束已移除；其余约束保留')
-        self.refresh()
         return True
 
     def edit(self,action,**values):
@@ -980,8 +1090,12 @@ class MolecularWorkspace(QWidget):
 
     def quick_request(self,request,after=None):
         stamp=self.stamp()
+        edit=request.get('structure_transform')
+        crop_draft=self.quantum_draft()if isinstance(edit,dict)and edit.get('mode')=='crop'else None
         def received(result):
             if stamp!=self.stamp():self.wb.notice('当前分子已变化，未采用过期建模结果');return
+            if crop_draft is not None and crop_draft!=self.quantum_draft():
+                self.wb.notice('裁切期间计算设置已变化，请重新预览');return
             if result.get('geometry_edit',{}).get('no_change'):
                 self.wb.notice('参数未改变坐标或位点定义，未产生编辑')
                 return
@@ -1083,6 +1197,7 @@ class MolecularWorkspace(QWidget):
         electronic_graph=electronic_settings_identity(graph);atom_ids=graph.get('atom_ids',[])
         if self.electronic_graph!=electronic_graph:
             self.total_charge.clear();self.multiplicity.clear();self.quantum_bundle=None
+            self.quantum_preview.clear()
             self.scan_adoption_result=None;self.scan_adoption_stamp=None
             self.quantum_options.pop('scan',None);self.quantum_options.pop('scan_atom_ids',None)
             self.quantum_options.pop('neb',None)
@@ -1286,23 +1401,83 @@ class MolecularWorkspace(QWidget):
             if self.wb.async_call(calculate,received) is None and dialog:dialog.set_submitting(False)
         except (OSError,ValueError,TypeError) as exc:self.wb.notice(str(exc))
 
-    def save_document(self,name=None):
-        """Portable model state; historical energies remain in their run folders."""
+    def encode_document(self,request,quantum,qm_atom_ids,source,history):
+        payload=dict(kind='molcpmpass_molecule',schema_version=1,coordinate_unit='angstrom',molecule=request,
+            qm_atom_ids=qm_atom_ids,quantum=quantum,source=str(source or ''))
+        self.check_quantum_draft(quantum,complete=True)
+        if history is not None:payload['crop_history']=encode_crop_history(history)
+        encoded=json.dumps(payload,ensure_ascii=False,allow_nan=False,indent=2)+'\n'
+        if len(encoded.encode('utf-8'))>16*1024*1024:raise ValueError('分子工作档案超过 16 MiB')
+        return encoded
+
+    def _document_save_values(self):
+        p=self.page
+        request=copy.deepcopy(self.current_request('model_info'))
+        ids=request.get('atom_ids')
+        if (not isinstance(ids,list)or len(ids)!=len(p.model.atoms)
+                or any(not isinstance(i,str)or not i for i in ids)or len(set(ids))!=len(ids)
+                or any(type(atom.qm)is not bool for atom in p.model.atoms)):
+            raise ValueError('当前原子身份或 QM 标记不完整，无法保存分子工作档案。')
+        qm=[identity for identity,atom in zip(ids,p.model.atoms)if atom.qm]
+        if qm!=request.get('protected_ids'):raise ValueError('当前 QM 标记与档案来源不一致')
+        quantum=copy.deepcopy(self.quantum_draft())
+        return dict(request=request,quantum=quantum,qm_atom_ids=qm,
+            source=str(p.source)if p.source else None,
+            history=copy.deepcopy(p.history.export_crop_history(quantum)))
+
+    def _document_save_snapshot(self):
+        p=self.page;binding=p.history.save_binding()
+        if not p.model.atoms:raise ValueError('当前没有可保存的原子。')
+        if binding['pending_coordinates']:raise ValueError('请先应用或取消原子表中的坐标修改')
+        if _has_periodic_metadata(p.chemical_graph or {})or core._simple_coordinate_periodicity(p.source)is True:
+            raise ValueError('分子工作档案尚不能完整保留晶胞或周期信息；请保留原始周期结构文件。')
+        if len(p.model.atoms)>500:
+            raise ValueError('分子工作档案目前支持最多 500 个原子；请保留大型体系的原始结构和计算文件。')
+        if not p.molblock:
+            raise ValueError('当前结构未解析化学连接；分子工作档案暂不能完整保存此结构，请保留原始文件。')
+        values=self._document_save_values()
+        encoded=self.encode_document(values['request'],values['quantum'],values['qm_atom_ids'],values['source'],values['history'])
+        if binding!=p.history.save_binding():raise ValueError('准备保存期间数据已变化，请重新保存。')
+        return dict(binding=binding,values=values,encoded=encoded)
+
+    def _require_document_save_current(self,snapshot):
+        message='保存期间分子、计算设置或编辑记录已变化；当前修改尚未保存，请重新保存。'
         try:
-            request=self.current_request('model_info')
+            binding=self.page.history.save_binding()
+            if binding!=snapshot['binding']or binding['pending_coordinates']:raise ValueError(message)
+            values=self._document_save_values()
+            if values!=snapshot['values']or binding!=self.page.history.save_binding():raise ValueError(message)
+        except (OSError,ValueError,TypeError,KeyError,RecursionError)as exc:
+            raise ValueError(message)from exc
+
+    def save_document(self,name=None):
+        """Write one owned pre-chooser snapshot; acknowledge only that current state."""
+        written=False;path=None
+        try:
+            snapshot=self._document_save_snapshot()
             if not name:
                 name,_=QFileDialog.getSaveFileName(self,'保存分子工作档案','molecule.molcpmpass.json','MolCpmpass (*.molcpmpass.json)')
                 if not name:return
                 if not name.lower().endswith('.molcpmpass.json'):name+='.molcpmpass.json'
-            payload=dict(kind='molcpmpass_molecule',schema_version=1,coordinate_unit='angstrom',molecule=request,
-                qm_atom_ids=[identity for identity,a in zip(request['atom_ids'],self.page.model.atoms) if a.qm],
-                quantum=self.quantum_draft(),
-                source=str(self.page.source or ''))
-            with Path(name).open('x',encoding='utf-8') as stream:
-                stream.write(json.dumps(payload,ensure_ascii=False,allow_nan=False,indent=2)+'\n')
-            self.page.history.mark_saved();self.wb.desktop.remember(name)
-            self.wb.status.setText('已另存：'+str(name));return Path(name)
-        except (OSError,ValueError,TypeError) as exc:self.wb.notice(str(exc))
+            path=Path(name).expanduser();source=snapshot['values']['source']
+            if source and path.resolve()==Path(source).expanduser().resolve():
+                raise ValueError('请另存为新文件，原始结构保持不变')
+            self._require_document_save_current(snapshot)
+            with path.open('x',encoding='utf-8',newline='\n')as stream:
+                stream.write(snapshot['encoded'])
+            written=True
+            self._require_document_save_current(snapshot)
+            self.page.history.mark_saved();self.wb.desktop.remember(path)
+            self.wb.status.setText('已另存：'+str(path));return path
+        except (OSError,ValueError,TypeError,KeyError,RecursionError)as exc:
+            message=str(exc)
+            if written:
+                prefix='快照已写出，当前修改尚未标为已保存。'
+                presentation=getattr(self.wb.window,'presentation',None)
+                if presentation is not None and presentation.language=='en':
+                    prefix=presentation.english(prefix);message=presentation.english(message)
+                message=prefix+' '+str(path)+'\n'+message
+            self.wb.notice(message)
 
     def open_document(self,name):
         try:
@@ -1314,17 +1489,35 @@ class MolecularWorkspace(QWidget):
             if not isinstance(quantum,dict):raise ValueError('工作档案中的量化设置须为对象')
             if 'max_steps' in quantum and (type(quantum['max_steps'])is not int or not 1<=quantum['max_steps']<=2000):
                 raise ValueError('工作档案中的量化优化步数须为 1–2000 的整数')
+            quantum=self.check_quantum_draft(quantum)
+            portable=data.get('crop_history')
+            if 'crop_history'in data and not isinstance(portable,dict):raise ValueError('裁切历史的数量或当前位置无效')
+            if portable is not None:
+                portable=decode_crop_history(portable)
+                if not isinstance(portable,dict)or not isinstance(portable.get('states'),list):raise ValueError('裁切历史的数量或当前位置无效')
+                for state in portable['states']:
+                    if not isinstance(state,dict):raise ValueError('裁切历史状态字段无效或不完整')
+                    if 'quantum_draft'in state:self.check_quantum_draft(state['quantum_draft'],complete=True)
             request=data['molecule'];ids=request['atom_ids'];frozen=request.get('frozen_ids',[]);qm=data.get('qm_atom_ids',[])
             if not isinstance(ids,list) or not 1<=len(ids)<=500 or len(set(ids))!=len(ids) or any(not isinstance(i,str) or not i for i in ids):raise ValueError('工作档案的原子身份无效')
             if not isinstance(request.get('coordinates'),list) or len(request['coordinates'])!=len(ids):raise ValueError('工作档案缺少逐原子的坐标')
             if not isinstance(frozen,list) or not isinstance(qm,list):raise ValueError('工作档案的原子标记格式无效')
             if any(i not in ids for i in frozen+qm):raise ValueError('工作档案的冻结或 QM 原子身份不匹配')
             constraints=normalize_constraints(request.get('internal_constraints',[]),ids)
+            _check_crop_context(request.get('coordinate_provenance'))
             transfer=validate_transfer_metadata(request['fragment_transfer'],ids) if 'fragment_transfer' in request else None
             if not self.page.history.confirm_replace():return False
-            self.page._document_token+=1;self.page._view_token+=1;stamp=self.stamp()
+            self.page._document_token+=1;self.page._view_token+=1;stamp=self.stamp();opening_draft=self.quantum_draft()
             def received(result):
                 if stamp!=self.stamp():self.wb.notice('读取档案期间分子已变化，未覆盖当前编辑');return
+                if portable is not None and opening_draft!=self.quantum_draft():
+                    self.wb.notice('读取裁切档案期间计算设置已变化，未覆盖当前编辑');return
+                if portable is not None:
+                    self.page._fit_next_render=True;self.page._measurement_order=[]
+                    self.page.history.install_crop_history(result['crop_history'],path)
+                    self.model_note.setText('已恢复裁切前后的撤销与重做记录。'if result['restorable_crop_origins']==result['historical_crop_origins']
+                        else '已恢复保留的编辑记录；较早裁切只保留来源记录。')
+                    self.wb.desktop.remember(path);return
                 result['frozen_atom_ids']=list(frozen)
                 result['internal_constraints']=constraints
                 if transfer is not None:result['fragment_transfer']=copy.deepcopy(transfer)
@@ -1335,26 +1528,18 @@ class MolecularWorkspace(QWidget):
                     result['preparation_state']=preparation
                 for identity,a in zip(result['atom_ids'],result['atoms']):a['qm']=identity in qm
                 self.page.accept_molecule(result,path,reset_history=True)
-                for box,key in [(self.engine,'engine'),(self.quantum_task,'task')]:
-                    index=box.findData(quantum.get(key))
-                    if index>=0:box.setCurrentIndex(index)
-                for field,key in [(self.total_charge,'charge_text'),(self.multiplicity,'multiplicity_text'),(self.quantum_method,'method'),(self.basis,'basis')]:
-                    value=quantum.get(key)
-                    if isinstance(value,str) and len(value)<=128:field.setText(value)
-                threads=quantum.get('threads')
-                if type(threads)is int and 1<=threads<=64:self.threads.setValue(threads)
-                steps=quantum.get('max_steps')
-                if type(steps)is int and 1<=steps<=2000:self.quantum_max_steps.setValue(steps)
-                options=quantum.get('options',{})
-                if isinstance(options,dict):self.quantum_options=copy.deepcopy(options)
+                self.restore_quantum_draft(dict({'options':{}},**quantum))
                 self.page.history.mark_saved()
                 self.wb.desktop.remember(path)
-            self.wb.async_call(lambda:core.chemical_request('model_info',**dict(
+            def calculate():
+                if portable is not None:return core.chemical_request('model_document',document=data)
+                return core.chemical_request('model_info',**dict(
                 {key:request.get(key) for key in ('molblock','atom_ids','coordinates','layout2d')},
                 geometry_centers=request.get('geometry_centers',[]),
                 stereo_bond_preferences=request.get('stereo_bond_preferences',[]),
                 **({'no_implicit_hydrogens':request['no_implicit_hydrogens']} if 'no_implicit_hydrogens'in request else {}),
-                **({'atom_metadata':request['atom_metadata']} if 'atom_metadata'in request else {}))),received)
+                **({'atom_metadata':request['atom_metadata']} if 'atom_metadata'in request else {})))
+            self.wb.async_call(calculate,received)
             return True
         except (OSError,ValueError,KeyError,TypeError,AttributeError) as exc:self.wb.notice(str(exc));return False
 
@@ -2077,7 +2262,9 @@ def install(wb):
             ('molecular_optimize','优化当前分子','Ctrl+Shift+E',lambda:studio.start_model_job('model_optimize'),'forcefield minimize 优化'),
             ('molecular_quantum','预览当前分子量化输入','Ctrl+Shift+G',studio.preview_quantum,'quantum gaussian orca cp2k 量化')]:
             wb.desktop.add(key,label,shortcut,callback,keywords,structure=True)
-        wb.desktop.add('molecular_save','保存分子工作档案…','Ctrl+Alt+S',studio.save_document,'save document 保存 分子 档案',structure=True)
+        save_action=wb.desktop.add('molecular_save','保存分子工作档案…','Ctrl+S',studio.save_document,'save document 保存 分子 档案',structure=True)
+        save_action.setShortcuts([QKeySequence('Ctrl+S'),QKeySequence('Ctrl+Alt+S')])
+        save_action.setToolTip('保存分子工作档案… (Ctrl+S / Ctrl+Alt+S)')
         for key in ('undo','redo'):
             studio.view_tabs.addAction(wb.desktop.commands[key][0])
         try:

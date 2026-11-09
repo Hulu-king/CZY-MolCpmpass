@@ -1,0 +1,1377 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "kind": "frozen_actual_native_payload_for_integrity_tests_not_experimental_reference",
+    "native_application_tree": "3fbf69aba6f04e793f0520a458e37c1b8f722222",
+    "native_request_sha256": "455d7420ffe527103cc5483dda168aa74d5ca7d4e90d2acb959388a16d56415a",
+    "native_result_sha256": "668fb963cfd2f4d70f26551e677ab95afa6def5c83ccea8a3f69c30f393e19e5",
+    "upstream_molecule_fixture": "uff-issue62-record13.mol",
+    "upstream_molecule_sha256": "006e9cdd287bfff4384bbb2a0ad8c43b6235fbde2bd865b82f160169d88dc612",
+    "upstream_fixture_license": "uff-issue62-LICENSE.txt",
+    "upstream_fixture_provenance": "uff-issue62-PROVENANCE.json",
+    "scientific_acceptance": false
+  },
+  "request": {
+    "operation": "model_conformers",
+    "molblock": "2,3-diphenylcyclopropa-2-en-1-one\n     RDKit          3D\n\n 26 28  0  0  0  0  0  0  0  0999 V2000\n   -0.0320    0.4425   -3.1481 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.0211    0.6571   -1.8986 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.6739    0.3538   -0.7344 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.6678    0.7130   -0.6696 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.9147    0.3720    0.0257 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.9222    1.3210    0.1455 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.2603    0.9531    0.1834 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.6232   -0.3806    0.0439 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.6331   -1.3250    0.2815 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.2979   -0.9442    0.2331 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.9471    0.0767   -0.0799 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.6649    1.0399    0.6091 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.0494    0.9238    0.6255 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.6751   -0.2454    0.2121 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.8266   -1.3358    0.0576 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.4664   -1.2096   -0.0535 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.6524    2.3603    0.2301 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.0514    1.6971    0.1222 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.5248   -0.6733   -0.4925 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.8751   -2.3567    0.0224 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.4954   -1.6404    0.4484 H   0  0  0  0  0  0  0  0  0  0  0  0\n    2.1607    1.9778    0.7651 H   0  0  0  0  0  0  0  0  0  0  0  0\n    4.6545    1.8034    0.8361 H   0  0  0  0  0  0  0  0  0  0  0  0\n    5.6777   -0.2328   -0.2193 H   0  0  0  0  0  0  0  0  0  0  0  0\n    4.2967   -2.2889   -0.1103 H   0  0  0  0  0  0  0  0  0  0  0  0\n    1.8782   -2.0588   -0.3646 H   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  2  0\n  2  3  1  0\n  3  4  2  0\n  4  5  1  0\n  5  6  2  0\n  6  7  1  0\n  7  8  2  0\n  8  9  1  0\n  9 10  2  0\n  3 11  1  0\n 11 12  2  0\n 12 13  1  0\n 13 14  2  0\n 14 15  1  0\n 15 16  2  0\n  4  2  1  0\n 10  5  1  0\n 16 11  1  0\n  6 17  1  0\n  7 18  1  0\n  8 19  1  0\n  9 20  1  0\n 10 21  1  0\n 12 22  1  0\n 13 23  1  0\n 14 24  1  0\n 15 25  1  0\n 16 26  1  0\nM  END\n",
+    "atom_ids": [
+      "bf75d96e6d3e411dadb76e1c58e06078",
+      "622ba259a39146279e4ce17c198e4cd2",
+      "5c68067d26b44c2db843502449196635",
+      "ed2d83bb34214b5e92c002a6b49ceeec",
+      "a55a32f999404b7fbe22b7d5e2e6fdec",
+      "408047197cf2415189588be0657a4ff7",
+      "f481050de38247e49574154900e6b52a",
+      "2c9f36026e7c4c8ab7e522032caa20b9",
+      "abac1a5b97f24ac8a3066798f356cce5",
+      "c10f90b3760e4aeab5c66627c4550464",
+      "2369ba6c1dcb4d6ea1d9a31cb7d7048d",
+      "130d5a1bf12648a09198a054831d95aa",
+      "6279a600c2e14c359abcc71f016d2b87",
+      "5387798934054d74b4d08a04c16bc973",
+      "915fe754776f429d85fd8ecbdd701075",
+      "636281e566d24934bddc7f7e49f56a5b",
+      "e7d3c8945ac449d7874897f0fb4de25b",
+      "a9af8e781ce746f7bb73469e92d11d39",
+      "d45010c2a2ae46a5af0c77d071eee84b",
+      "550fa0aec39a42a1932363de7a9b149f",
+      "dc1131dfa4f34c95ab11d01badeb9eaf",
+      "fd67624fbfbf4e40aa62140631f09f0c",
+      "dff7382359a148fbb99732584c59f0b0",
+      "3573c74476f94fff89420ec4b5967ef5",
+      "b7c73ee969a74e5eae09584342398912",
+      "e31c4650f6e54341900a21ffa1bcdc83"
+    ],
+    "no_implicit_hydrogens": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "coordinates": [
+      [
+        -0.032,
+        0.4425,
+        -3.1481
+      ],
+      [
+        -0.0211,
+        0.6571,
+        -1.8986
+      ],
+      [
+        0.6739,
+        0.3538,
+        -0.7344
+      ],
+      [
+        -0.6678,
+        0.713,
+        -0.6696
+      ],
+      [
+        -1.9147,
+        0.372,
+        0.0257
+      ],
+      [
+        -2.9222,
+        1.321,
+        0.1455
+      ],
+      [
+        -4.2603,
+        0.9531,
+        0.1834
+      ],
+      [
+        -4.6232,
+        -0.3806,
+        0.0439
+      ],
+      [
+        -3.6331,
+        -1.325,
+        0.2815
+      ],
+      [
+        -2.2979,
+        -0.9442,
+        0.2331
+      ],
+      [
+        1.9471,
+        0.0767,
+        -0.0799
+      ],
+      [
+        2.6649,
+        1.0399,
+        0.6091
+      ],
+      [
+        4.0494,
+        0.9238,
+        0.6255
+      ],
+      [
+        4.6751,
+        -0.2454,
+        0.2121
+      ],
+      [
+        3.8266,
+        -1.3358,
+        0.0576
+      ],
+      [
+        2.4664,
+        -1.2096,
+        -0.0535
+      ],
+      [
+        -2.6524,
+        2.3603,
+        0.2301
+      ],
+      [
+        -5.0514,
+        1.6971,
+        0.1222
+      ],
+      [
+        -5.5248,
+        -0.6733,
+        -0.4925
+      ],
+      [
+        -3.8751,
+        -2.3567,
+        0.0224
+      ],
+      [
+        -1.4954,
+        -1.6404,
+        0.4484
+      ],
+      [
+        2.1607,
+        1.9778,
+        0.7651
+      ],
+      [
+        4.6545,
+        1.8034,
+        0.8361
+      ],
+      [
+        5.6777,
+        -0.2328,
+        -0.2193
+      ],
+      [
+        4.2967,
+        -2.2889,
+        -0.1103
+      ],
+      [
+        1.8782,
+        -2.0588,
+        -0.3646
+      ]
+    ],
+    "frozen_ids": [],
+    "layout2d": [
+      [
+        1.5543122344752192e-15,
+        -4.026035174470761
+      ],
+      [
+        1.3322676295501878e-15,
+        -2.5260351744707616
+      ],
+      [
+        0.7500000000000009,
+        -1.226997068794103
+      ],
+      [
+        -0.7499999999999998,
+        -1.2269970687941028
+      ],
+      [
+        -2.049038105676658,
+        -0.47699706879410364
+      ],
+      [
+        -2.0490381056766584,
+        1.0230029312058964
+      ],
+      [
+        -3.3480762113533173,
+        1.7730029312058961
+      ],
+      [
+        -4.647114317029975,
+        1.0230029312058955
+      ],
+      [
+        -4.647114317029975,
+        -0.47699706879410386
+      ],
+      [
+        -3.348076211353317,
+        -1.226997068794104
+      ],
+      [
+        2.04903810567666,
+        -0.4769970687941023
+      ],
+      [
+        3.3480762113533165,
+        -1.226997068794104
+      ],
+      [
+        4.647114317029975,
+        -0.4769970687941041
+      ],
+      [
+        4.647114317029976,
+        1.0230029312058964
+      ],
+      [
+        3.3480762113533182,
+        1.7730029312058964
+      ],
+      [
+        2.04903810567666,
+        1.0230029312058975
+      ],
+      [
+        -0.7500000000000009,
+        1.7730029312058972
+      ],
+      [
+        -3.348076211353318,
+        3.2730029312058964
+      ],
+      [
+        -5.946152422706633,
+        1.773002931205895
+      ],
+      [
+        -5.946152422706632,
+        -1.226997068794104
+      ],
+      [
+        -3.348076211353317,
+        -2.7269970687941063
+      ],
+      [
+        3.348076211353317,
+        -2.726997068794105
+      ],
+      [
+        5.946152422706633,
+        -1.226997068794106
+      ],
+      [
+        5.946152422706633,
+        1.773002931205895
+      ],
+      [
+        3.3480762113533196,
+        3.2730029312058977
+      ],
+      [
+        0.7500000000000019,
+        1.7730029312058964
+      ]
+    ],
+    "internal_constraints": [],
+    "coordinate_provenance": null,
+    "preparation_state": null,
+    "geometry_centers": [],
+    "protected_ids": [
+      "bf75d96e6d3e411dadb76e1c58e06078",
+      "e31c4650f6e54341900a21ffa1bcdc83"
+    ],
+    "stereo_bond_preferences": [],
+    "max_steps": 1000,
+    "method": "MMFF94",
+    "count": 3,
+    "seed": 20261104
+  },
+  "result": {
+    "schema_version": 1,
+    "operation": "conformers",
+    "requested": 3,
+    "optimized_candidates": 2,
+    "generated": 1,
+    "frames": [
+      {
+        "id": 2,
+        "energy": 104.62568895709923,
+        "unit": "kcal/mol",
+        "method": "MMFF94",
+        "converged": true,
+        "result": {
+          "schema_version": 1,
+          "atoms": [
+            {
+              "index": 1,
+              "serial": 1,
+              "name": "O1",
+              "element": "O",
+              "residue": "MOL",
+              "chain": "",
+              "resid": "1",
+              "x": -0.3839310914784603,
+              "y": -3.2025620796626764,
+              "z": 0.786020388821272,
+              "qm": false
+            },
+            {
+              "index": 2,
+              "serial": 2,
+              "name": "C2",
+              "element": "C",
+              "residue": "MOL",
+              "chain": "",
+              "resid": "1",
+              "x": -0.248754709812193,
+              "y": -2.0749712154588194,
+              "z": 0.5110639466434643,
+              "qm": false
+            },
+            {
+              "index": 3,
+              "serial": 3,
+              "name": "C3",
+              "element": "C",
+              "residue": "MOL",
+              "chain": "",
+              "resid": "1",
+              "x": 0.5506089709832065,
+              "y": -0.9473952953071628,
+              "z": 0.16995898205989393,
+              "qm": false
+            },
+            {
+              "index": 4,
+              "serial": 4,
+              "name": "C4",
+              "element": "C",
+              "residue": "MOL",
+              "chain": "",
+              "resid": "1",
+              "x": -0.7563863904605796,
+              "y": -0.7690555739894537,
+              "z": 0.25876692651849664,
+              "qm": false
+            },
+            {
+              "index": 5,
+              "serial": 5,
+              "name": "C5",
+              "element": "C",
+              "residue": "MOL",
+              "chain": "",
+              "resid": "1",
+              "x": -1.9760032479358296,
+              "y": -0.04727621367272288,
+              "z": 0.21284203461762427,
+              "qm": false
+            },
+            {
+              "index": 6,
+              "serial": 6,
+              "name": "C6",
+              "element": "C",
+              "residue": "MOL",
+              "chain": "",
+              "resid": "1",
+              "x": -3.191226287839329,
+              "y": -0.6880944683823795,
+              "z": 0.4825190023090592,
+              "qm": false
+            },
+            {
+              "index": 7,
+              "serial": 7,
+              "name": "C7",
+              "element": "C",
+              "residue": "MOL",
+              "chain": "",
+              "resid": "1",
+              "x": -4.393230011818834,
+              "y": 0.02235891622372299,
+              "z": 0.4374692650661074,
+              "qm": false
+            },
+            {
+              "index": 8,
+              "serial": 8,
+              "name": "C8",
+              "element": "C",
+              "residue": "MOL",
+              "chain": "",
+              "resid": "1",
+              "x": -4.390087914624384,
+              "y": 1.379381184330781,
+              "z": 0.12241131559762411,
+              "qm": false
+            },
+            {
+              "index": 9,
+              "serial": 9,
+              "name": "C9",
+              "element": "C",
+              "residue": "MOL",
+              "chain": "",
+              "resid": "1",
+              "x": -3.1861897746124512,
+              "y": 2.0266220177154377,
+              "z": -0.14762373179371807,
+              "qm": false
+            },
+            {
+              "index": 10,
+              "serial": 10,
+              "name": "C10",
+              "element": "C",
+              "residue": "MOL",
+              "chain": "",
+              "resid": "1",
+              "x": -1.9839132635377947,
+              "y": 1.3160642737294654,
+              "z": -0.10257626797889245,
+              "qm": false
+            },
+            {
+              "index": 11,
+              "serial": 11,
+              "name": "C11",
+              "element": "C",
+              "residue": "MOL",
+              "chain": "",
+              "resid": "1",
+              "x": 1.9012417898995853,
+              "y": -0.5763297610415957,
+              "z": -0.050604594821514075,
+              "qm": false
+            },
+            {
+              "index": 12,
+              "serial": 12,
+              "name": "C12",
+              "element": "C",
+              "residue": "MOL",
+              "chain": "",
+              "resid": "1",
+              "x": 2.926178632955734,
+              "y": -1.5228310868385748,
+              "z": 0.0668293493977599,
+              "qm": false
+            },
+            {
+              "index": 13,
+              "serial": 13,
+              "name": "C13",
+              "element": "C",
+              "residue": "MOL",
+              "chain": "",
+              "resid": "1",
+              "x": 4.257090816498527,
+              "y": -1.1579992699513577,
+              "z": -0.15031386523302426,
+              "qm": false
+            },
+            {
+              "index": 14,
+              "serial": 14,
+              "name": "C14",
+              "element": "C",
+              "residue": "MOL",
+              "chain": "",
+              "resid": "1",
+              "x": 4.5741781251655365,
+              "y": 0.15619756867072385,
+              "z": -0.48665876134299707,
+              "qm": false
+            },
+            {
+              "index": 15,
+              "serial": 15,
+              "name": "C15",
+              "element": "C",
+              "residue": "MOL",
+              "chain": "",
+              "resid": "1",
+              "x": 3.5617188322567515,
+              "y": 1.1058699961620093,
+              "z": -0.6060763752156613,
+              "qm": false
+            },
+            {
+              "index": 16,
+              "serial": 16,
+              "name": "C16",
+              "element": "C",
+              "residue": "MOL",
+              "chain": "",
+              "resid": "1",
+              "x": 2.2305162749203413,
+              "y": 0.7410106249370956,
+              "z": -0.38889852629945154,
+              "qm": false
+            },
+            {
+              "index": 17,
+              "serial": 17,
+              "name": "H17",
+              "element": "H",
+              "residue": "MOL",
+              "chain": "",
+              "resid": "1",
+              "x": -3.2170468456321077,
+              "y": -1.7482669947656082,
+              "z": 0.7309817324220645,
+              "qm": false
+            },
+            {
+              "index": 18,
+              "serial": 18,
+              "name": "H18",
+              "element": "H",
+              "residue": "MOL",
+              "chain": "",
+              "resid": "1",
+              "x": -5.3311793572948485,
+              "y": -0.48528778925461324,
+              "z": 0.6486220003461975,
+              "qm": false
+            },
+            {
+              "index": 19,
+              "serial": 19,
+              "name": "H19",
+              "element": "H",
+              "residue": "MOL",
+              "chain": "",
+              "resid": "1",
+              "x": -5.325638771902425,
+              "y": 1.9318878963956037,
+              "z": 0.08745389420000793,
+              "qm": false
+            },
+            {
+              "index": 20,
+              "serial": 20,
+              "name": "H20",
+              "element": "H",
+              "residue": "MOL",
+              "chain": "",
+              "resid": "1",
+              "x": -3.182747333424571,
+              "y": 3.0855479480475383,
+              "z": -0.39357659370021425,
+              "qm": false
+            },
+            {
+              "index": 21,
+              "serial": 21,
+              "name": "H21",
+              "element": "H",
+              "residue": "MOL",
+              "chain": "",
+              "resid": "1",
+              "x": -1.0568513093163174,
+              "y": 1.8418922480565607,
+              "z": -0.31687188654359566,
+              "qm": false
+            },
+            {
+              "index": 22,
+              "serial": 22,
+              "name": "H22",
+              "element": "H",
+              "residue": "MOL",
+              "chain": "",
+              "resid": "1",
+              "x": 2.7010641048015254,
+              "y": -2.555818879245608,
+              "z": 0.32880595007071217,
+              "qm": false
+            },
+            {
+              "index": 23,
+              "serial": 23,
+              "name": "H23",
+              "element": "H",
+              "residue": "MOL",
+              "chain": "",
+              "resid": "1",
+              "x": 5.045093202962373,
+              "y": -1.9011526997694286,
+              "z": -0.05643805206763214,
+              "qm": false
+            },
+            {
+              "index": 24,
+              "serial": 24,
+              "name": "H24",
+              "element": "H",
+              "residue": "MOL",
+              "chain": "",
+              "resid": "1",
+              "x": 5.609954010637799,
+              "y": 0.4397167213585318,
+              "z": -0.6555476198787981,
+              "qm": false
+            },
+            {
+              "index": 25,
+              "serial": 25,
+              "name": "H25",
+              "element": "H",
+              "residue": "MOL",
+              "chain": "",
+              "resid": "1",
+              "x": 3.8081986441354947,
+              "y": 2.131645671842514,
+              "z": -0.8685006399816405,
+              "qm": false
+            },
+            {
+              "index": 26,
+              "serial": 26,
+              "name": "H26",
+              "element": "H",
+              "residue": "MOL",
+              "chain": "",
+              "resid": "1",
+              "x": 1.4573429044720194,
+              "y": 1.4988462598698478,
+              "z": -0.4876414878654283,
+              "qm": false
+            }
+          ],
+          "atom_ids": [
+            "bf75d96e6d3e411dadb76e1c58e06078",
+            "622ba259a39146279e4ce17c198e4cd2",
+            "5c68067d26b44c2db843502449196635",
+            "ed2d83bb34214b5e92c002a6b49ceeec",
+            "a55a32f999404b7fbe22b7d5e2e6fdec",
+            "408047197cf2415189588be0657a4ff7",
+            "f481050de38247e49574154900e6b52a",
+            "2c9f36026e7c4c8ab7e522032caa20b9",
+            "abac1a5b97f24ac8a3066798f356cce5",
+            "c10f90b3760e4aeab5c66627c4550464",
+            "2369ba6c1dcb4d6ea1d9a31cb7d7048d",
+            "130d5a1bf12648a09198a054831d95aa",
+            "6279a600c2e14c359abcc71f016d2b87",
+            "5387798934054d74b4d08a04c16bc973",
+            "915fe754776f429d85fd8ecbdd701075",
+            "636281e566d24934bddc7f7e49f56a5b",
+            "e7d3c8945ac449d7874897f0fb4de25b",
+            "a9af8e781ce746f7bb73469e92d11d39",
+            "d45010c2a2ae46a5af0c77d071eee84b",
+            "550fa0aec39a42a1932363de7a9b149f",
+            "dc1131dfa4f34c95ab11d01badeb9eaf",
+            "fd67624fbfbf4e40aa62140631f09f0c",
+            "dff7382359a148fbb99732584c59f0b0",
+            "3573c74476f94fff89420ec4b5967ef5",
+            "b7c73ee969a74e5eae09584342398912",
+            "e31c4650f6e54341900a21ffa1bcdc83"
+          ],
+          "molblock": "2,3-diphenylcyclopropa-2-en-1-one\n     RDKit          3D\n\n 26 28  0  0  0  0  0  0  0  0999 V2000\n   -0.3839   -3.2026    0.7860 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.2488   -2.0750    0.5111 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.5506   -0.9474    0.1700 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.7564   -0.7691    0.2588 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.9760   -0.0473    0.2128 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.1912   -0.6881    0.4825 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.3932    0.0224    0.4375 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.3901    1.3794    0.1224 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.1862    2.0266   -0.1476 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.9839    1.3161   -0.1026 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.9012   -0.5763   -0.0506 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.9262   -1.5228    0.0668 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.2571   -1.1580   -0.1503 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.5742    0.1562   -0.4867 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.5617    1.1059   -0.6061 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.2305    0.7410   -0.3889 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.2170   -1.7483    0.7310 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.3312   -0.4853    0.6486 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.3256    1.9319    0.0875 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.1827    3.0855   -0.3936 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.0569    1.8419   -0.3169 H   0  0  0  0  0  0  0  0  0  0  0  0\n    2.7011   -2.5558    0.3288 H   0  0  0  0  0  0  0  0  0  0  0  0\n    5.0451   -1.9012   -0.0564 H   0  0  0  0  0  0  0  0  0  0  0  0\n    5.6100    0.4397   -0.6555 H   0  0  0  0  0  0  0  0  0  0  0  0\n    3.8082    2.1316   -0.8685 H   0  0  0  0  0  0  0  0  0  0  0  0\n    1.4573    1.4988   -0.4876 H   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  2  0\n  2  3  1  0\n  3  4  2  0\n  4  5  1  0\n  5  6  2  0\n  6  7  1  0\n  7  8  2  0\n  8  9  1  0\n  9 10  2  0\n  3 11  1  0\n 11 12  2  0\n 12 13  1  0\n 13 14  2  0\n 14 15  1  0\n 15 16  2  0\n  4  2  1  0\n 10  5  1  0\n 16 11  1  0\n  6 17  1  0\n  7 18  1  0\n  8 19  1  0\n  9 20  1  0\n 10 21  1  0\n 12 22  1  0\n 13 23  1  0\n 14 24  1  0\n 15 25  1  0\n 16 26  1  0\nM  END\n",
+          "formal_charges": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "isotope_numbers": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "implicit_hydrogens_by_atom": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "bonds": [
+            {
+              "a": 1,
+              "b": 2,
+              "order": "2",
+              "kind": "covalent",
+              "rdkit_type": "DOUBLE"
+            },
+            {
+              "a": 2,
+              "b": 3,
+              "order": "1.5",
+              "kind": "aromatic",
+              "rdkit_type": "AROMATIC"
+            },
+            {
+              "a": 3,
+              "b": 4,
+              "order": "1.5",
+              "kind": "aromatic",
+              "rdkit_type": "AROMATIC"
+            },
+            {
+              "a": 4,
+              "b": 5,
+              "order": "1",
+              "kind": "covalent",
+              "rdkit_type": "SINGLE"
+            },
+            {
+              "a": 5,
+              "b": 6,
+              "order": "1.5",
+              "kind": "aromatic",
+              "rdkit_type": "AROMATIC"
+            },
+            {
+              "a": 6,
+              "b": 7,
+              "order": "1.5",
+              "kind": "aromatic",
+              "rdkit_type": "AROMATIC"
+            },
+            {
+              "a": 7,
+              "b": 8,
+              "order": "1.5",
+              "kind": "aromatic",
+              "rdkit_type": "AROMATIC"
+            },
+            {
+              "a": 8,
+              "b": 9,
+              "order": "1.5",
+              "kind": "aromatic",
+              "rdkit_type": "AROMATIC"
+            },
+            {
+              "a": 9,
+              "b": 10,
+              "order": "1.5",
+              "kind": "aromatic",
+              "rdkit_type": "AROMATIC"
+            },
+            {
+              "a": 3,
+              "b": 11,
+              "order": "1",
+              "kind": "covalent",
+              "rdkit_type": "SINGLE"
+            },
+            {
+              "a": 11,
+              "b": 12,
+              "order": "1.5",
+              "kind": "aromatic",
+              "rdkit_type": "AROMATIC"
+            },
+            {
+              "a": 12,
+              "b": 13,
+              "order": "1.5",
+              "kind": "aromatic",
+              "rdkit_type": "AROMATIC"
+            },
+            {
+              "a": 13,
+              "b": 14,
+              "order": "1.5",
+              "kind": "aromatic",
+              "rdkit_type": "AROMATIC"
+            },
+            {
+              "a": 14,
+              "b": 15,
+              "order": "1.5",
+              "kind": "aromatic",
+              "rdkit_type": "AROMATIC"
+            },
+            {
+              "a": 15,
+              "b": 16,
+              "order": "1.5",
+              "kind": "aromatic",
+              "rdkit_type": "AROMATIC"
+            },
+            {
+              "a": 4,
+              "b": 2,
+              "order": "1.5",
+              "kind": "aromatic",
+              "rdkit_type": "AROMATIC"
+            },
+            {
+              "a": 10,
+              "b": 5,
+              "order": "1.5",
+              "kind": "aromatic",
+              "rdkit_type": "AROMATIC"
+            },
+            {
+              "a": 16,
+              "b": 11,
+              "order": "1.5",
+              "kind": "aromatic",
+              "rdkit_type": "AROMATIC"
+            },
+            {
+              "a": 6,
+              "b": 17,
+              "order": "1",
+              "kind": "covalent",
+              "rdkit_type": "SINGLE"
+            },
+            {
+              "a": 7,
+              "b": 18,
+              "order": "1",
+              "kind": "covalent",
+              "rdkit_type": "SINGLE"
+            },
+            {
+              "a": 8,
+              "b": 19,
+              "order": "1",
+              "kind": "covalent",
+              "rdkit_type": "SINGLE"
+            },
+            {
+              "a": 9,
+              "b": 20,
+              "order": "1",
+              "kind": "covalent",
+              "rdkit_type": "SINGLE"
+            },
+            {
+              "a": 10,
+              "b": 21,
+              "order": "1",
+              "kind": "covalent",
+              "rdkit_type": "SINGLE"
+            },
+            {
+              "a": 12,
+              "b": 22,
+              "order": "1",
+              "kind": "covalent",
+              "rdkit_type": "SINGLE"
+            },
+            {
+              "a": 13,
+              "b": 23,
+              "order": "1",
+              "kind": "covalent",
+              "rdkit_type": "SINGLE"
+            },
+            {
+              "a": 14,
+              "b": 24,
+              "order": "1",
+              "kind": "covalent",
+              "rdkit_type": "SINGLE"
+            },
+            {
+              "a": 15,
+              "b": 25,
+              "order": "1",
+              "kind": "covalent",
+              "rdkit_type": "SINGLE"
+            },
+            {
+              "a": 16,
+              "b": 26,
+              "order": "1",
+              "kind": "covalent",
+              "rdkit_type": "SINGLE"
+            }
+          ],
+          "atom_properties": [
+            {
+              "isotope": 0,
+              "radical_electrons": 0,
+              "explicit_hydrogens": 0,
+              "no_implicit": false,
+              "aromatic": false
+            },
+            {
+              "isotope": 0,
+              "radical_electrons": 0,
+              "explicit_hydrogens": 0,
+              "no_implicit": false,
+              "aromatic": true
+            },
+            {
+              "isotope": 0,
+              "radical_electrons": 0,
+              "explicit_hydrogens": 0,
+              "no_implicit": false,
+              "aromatic": true
+            },
+            {
+              "isotope": 0,
+              "radical_electrons": 0,
+              "explicit_hydrogens": 0,
+              "no_implicit": false,
+              "aromatic": true
+            },
+            {
+              "isotope": 0,
+              "radical_electrons": 0,
+              "explicit_hydrogens": 0,
+              "no_implicit": false,
+              "aromatic": true
+            },
+            {
+              "isotope": 0,
+              "radical_electrons": 0,
+              "explicit_hydrogens": 0,
+              "no_implicit": false,
+              "aromatic": true
+            },
+            {
+              "isotope": 0,
+              "radical_electrons": 0,
+              "explicit_hydrogens": 0,
+              "no_implicit": false,
+              "aromatic": true
+            },
+            {
+              "isotope": 0,
+              "radical_electrons": 0,
+              "explicit_hydrogens": 0,
+              "no_implicit": false,
+              "aromatic": true
+            },
+            {
+              "isotope": 0,
+              "radical_electrons": 0,
+              "explicit_hydrogens": 0,
+              "no_implicit": false,
+              "aromatic": true
+            },
+            {
+              "isotope": 0,
+              "radical_electrons": 0,
+              "explicit_hydrogens": 0,
+              "no_implicit": false,
+              "aromatic": true
+            },
+            {
+              "isotope": 0,
+              "radical_electrons": 0,
+              "explicit_hydrogens": 0,
+              "no_implicit": false,
+              "aromatic": true
+            },
+            {
+              "isotope": 0,
+              "radical_electrons": 0,
+              "explicit_hydrogens": 0,
+              "no_implicit": false,
+              "aromatic": true
+            },
+            {
+              "isotope": 0,
+              "radical_electrons": 0,
+              "explicit_hydrogens": 0,
+              "no_implicit": false,
+              "aromatic": true
+            },
+            {
+              "isotope": 0,
+              "radical_electrons": 0,
+              "explicit_hydrogens": 0,
+              "no_implicit": false,
+              "aromatic": true
+            },
+            {
+              "isotope": 0,
+              "radical_electrons": 0,
+              "explicit_hydrogens": 0,
+              "no_implicit": false,
+              "aromatic": true
+            },
+            {
+              "isotope": 0,
+              "radical_electrons": 0,
+              "explicit_hydrogens": 0,
+              "no_implicit": false,
+              "aromatic": true
+            },
+            {
+              "isotope": 0,
+              "radical_electrons": 0,
+              "explicit_hydrogens": 0,
+              "no_implicit": false,
+              "aromatic": false
+            },
+            {
+              "isotope": 0,
+              "radical_electrons": 0,
+              "explicit_hydrogens": 0,
+              "no_implicit": false,
+              "aromatic": false
+            },
+            {
+              "isotope": 0,
+              "radical_electrons": 0,
+              "explicit_hydrogens": 0,
+              "no_implicit": false,
+              "aromatic": false
+            },
+            {
+              "isotope": 0,
+              "radical_electrons": 0,
+              "explicit_hydrogens": 0,
+              "no_implicit": false,
+              "aromatic": false
+            },
+            {
+              "isotope": 0,
+              "radical_electrons": 0,
+              "explicit_hydrogens": 0,
+              "no_implicit": false,
+              "aromatic": false
+            },
+            {
+              "isotope": 0,
+              "radical_electrons": 0,
+              "explicit_hydrogens": 0,
+              "no_implicit": false,
+              "aromatic": false
+            },
+            {
+              "isotope": 0,
+              "radical_electrons": 0,
+              "explicit_hydrogens": 0,
+              "no_implicit": false,
+              "aromatic": false
+            },
+            {
+              "isotope": 0,
+              "radical_electrons": 0,
+              "explicit_hydrogens": 0,
+              "no_implicit": false,
+              "aromatic": false
+            },
+            {
+              "isotope": 0,
+              "radical_electrons": 0,
+              "explicit_hydrogens": 0,
+              "no_implicit": false,
+              "aromatic": false
+            },
+            {
+              "isotope": 0,
+              "radical_electrons": 0,
+              "explicit_hydrogens": 0,
+              "no_implicit": false,
+              "aromatic": false
+            }
+          ],
+          "layout2d": [
+            [
+              1.5543122344752192e-15,
+              -4.026035174470761
+            ],
+            [
+              1.3322676295501878e-15,
+              -2.5260351744707616
+            ],
+            [
+              0.7500000000000009,
+              -1.226997068794103
+            ],
+            [
+              -0.7499999999999998,
+              -1.2269970687941028
+            ],
+            [
+              -2.049038105676658,
+              -0.47699706879410364
+            ],
+            [
+              -2.0490381056766584,
+              1.0230029312058964
+            ],
+            [
+              -3.3480762113533173,
+              1.7730029312058961
+            ],
+            [
+              -4.647114317029975,
+              1.0230029312058955
+            ],
+            [
+              -4.647114317029975,
+              -0.47699706879410386
+            ],
+            [
+              -3.348076211353317,
+              -1.226997068794104
+            ],
+            [
+              2.04903810567666,
+              -0.4769970687941023
+            ],
+            [
+              3.3480762113533165,
+              -1.226997068794104
+            ],
+            [
+              4.647114317029975,
+              -0.4769970687941041
+            ],
+            [
+              4.647114317029976,
+              1.0230029312058964
+            ],
+            [
+              3.3480762113533182,
+              1.7730029312058964
+            ],
+            [
+              2.04903810567666,
+              1.0230029312058975
+            ],
+            [
+              -0.7500000000000009,
+              1.7730029312058972
+            ],
+            [
+              -3.348076211353318,
+              3.2730029312058964
+            ],
+            [
+              -5.946152422706633,
+              1.773002931205895
+            ],
+            [
+              -5.946152422706632,
+              -1.226997068794104
+            ],
+            [
+              -3.348076211353317,
+              -2.7269970687941063
+            ],
+            [
+              3.348076211353317,
+              -2.726997068794105
+            ],
+            [
+              5.946152422706633,
+              -1.226997068794106
+            ],
+            [
+              5.946152422706633,
+              1.773002931205895
+            ],
+            [
+              3.3480762113533196,
+              3.2730029312058977
+            ],
+            [
+              0.7500000000000019,
+              1.7730029312058964
+            ]
+          ],
+          "smiles": "O=c1c(-c2ccccc2)c1-c1ccccc1",
+          "stereocenters": [],
+          "double_bond_stereo": [],
+          "properties": {
+            "formula": "C15H10O",
+            "molecular_weight": 206.24400000000006,
+            "formal_charge": 0,
+            "radical_electrons": 0,
+            "implicit_hydrogens": 0,
+            "fragments": 1
+          },
+          "rdkit_version": "2026.09.1",
+          "graph_fingerprint": "4fab6157284cda58dda0ef9797d295ee53fec1f4980769ee99da45871434debb",
+          "optimization_method": "MMFF94",
+          "optimization_returncode": 0,
+          "scope": "Molecular preparation; not an experimental or electronic-state validation",
+          "atomic_masses_amu": [
+            15.999,
+            12.011,
+            12.011,
+            12.011,
+            12.011,
+            12.011,
+            12.011,
+            12.011,
+            12.011,
+            12.011,
+            12.011,
+            12.011,
+            12.011,
+            12.011,
+            12.011,
+            12.011,
+            1.008,
+            1.008,
+            1.008,
+            1.008,
+            1.008,
+            1.008,
+            1.008,
+            1.008,
+            1.008,
+            1.008
+          ],
+          "mass_convention": "RDKit tabulated neutral nuclide mass for explicit labels; element-table default (average or conventional) for unspecified atoms; unregistered masses are null.",
+          "potential_stereochemistry": [],
+          "optimization": {
+            "method": "MMFF94",
+            "energy_before": 131.86924563341975,
+            "energy_after": 104.62568895709923,
+            "energy_unit": "kcal/mol",
+            "converged": true
+          }
+        },
+        "relative_energy": 0.0,
+        "relative_energy_reference_id": 2,
+        "comparison_eligible": true
+      }
+    ],
+    "atom_ids": [
+      "bf75d96e6d3e411dadb76e1c58e06078",
+      "622ba259a39146279e4ce17c198e4cd2",
+      "5c68067d26b44c2db843502449196635",
+      "ed2d83bb34214b5e92c002a6b49ceeec",
+      "a55a32f999404b7fbe22b7d5e2e6fdec",
+      "408047197cf2415189588be0657a4ff7",
+      "f481050de38247e49574154900e6b52a",
+      "2c9f36026e7c4c8ab7e522032caa20b9",
+      "abac1a5b97f24ac8a3066798f356cce5",
+      "c10f90b3760e4aeab5c66627c4550464",
+      "2369ba6c1dcb4d6ea1d9a31cb7d7048d",
+      "130d5a1bf12648a09198a054831d95aa",
+      "6279a600c2e14c359abcc71f016d2b87",
+      "5387798934054d74b4d08a04c16bc973",
+      "915fe754776f429d85fd8ecbdd701075",
+      "636281e566d24934bddc7f7e49f56a5b",
+      "e7d3c8945ac449d7874897f0fb4de25b",
+      "a9af8e781ce746f7bb73469e92d11d39",
+      "d45010c2a2ae46a5af0c77d071eee84b",
+      "550fa0aec39a42a1932363de7a9b149f",
+      "dc1131dfa4f34c95ab11d01badeb9eaf",
+      "fd67624fbfbf4e40aa62140631f09f0c",
+      "dff7382359a148fbb99732584c59f0b0",
+      "3573c74476f94fff89420ec4b5967ef5",
+      "b7c73ee969a74e5eae09584342398912",
+      "e31c4650f6e54341900a21ffa1bcdc83"
+    ],
+    "seed": 20261104,
+    "embedding": "ETKDGv3",
+    "prune_rms_threshold_angstrom": 0.25,
+    "post_optimization_heavy_atom_rms_threshold_angstrom": 0.35,
+    "symmetry_match_limit": 1000,
+    "comparison_scope": "Same molecular graph and selected molecular force field; not quantum energies or experimental populations",
+    "geometry_centers": []
+  }
+}

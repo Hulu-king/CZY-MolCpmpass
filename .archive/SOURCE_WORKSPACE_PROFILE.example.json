@@ -1,0 +1,20 @@
+{
+  "policy": "czy-aidd-explicit-deployment-profile/1",
+  "deployment_id": "REPLACE_EXPLICIT_DEPLOYMENT_ID",
+  "accounts": {
+    "source": {
+      "owner": "REPLACE_SOURCE_OWNER",
+      "uid": 0,
+      "root": "/original/project/root",
+      "cluster": "REPLACE_SOURCE_EXECUTION_DOMAIN",
+      "backend": "process"
+    },
+    "target": {
+      "owner": "REPLACE_TARGET_OWNER",
+      "uid": 0,
+      "root": "/target/fresh/source-workspace",
+      "cluster": "REPLACE_TARGET_EXECUTION_DOMAIN",
+      "backend": "process"
+    }
+  }
+}

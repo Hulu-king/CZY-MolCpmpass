@@ -95,6 +95,7 @@ class StructureHistory(QObject):
         self.position = -1
         self.restoring = False
         self.saved_geometry = None
+        self.saved_qm = []
         self.saved_frozen = []
         self.saved_layout = None
         self.saved_constraints = []
@@ -124,6 +125,7 @@ class StructureHistory(QObject):
 
     @property
     def dirty(self):
+        qm=[atom.qm for atom in self.page.model.atoms]
         frozen=(self.page.chemical_graph or {}).get('frozen_atom_ids',[])
         layout=(self.page.chemical_graph or {}).get('layout2d')
         constraints=(self.page.chemical_graph or {}).get('internal_constraints',[])
@@ -132,7 +134,7 @@ class StructureHistory(QObject):
         studio=getattr(self.page.workbench,'molecular_workspace',None)
         draft=studio.quantum_draft() if studio else None
         coordinate_draft = getattr(studio, 'coordinate_draft', None)
-        return bool(self.page.model.atoms) and (coordinate_draft is not None or self.geometry_signature() != self.saved_geometry or sorted(frozen)!=self.saved_frozen or layout!=self.saved_layout or constraints!=self.saved_constraints or stereo!=self.saved_stereo_bond_preferences or centers!=self.saved_geometry_centers or draft!=self.saved_quantum_draft)
+        return bool(self.page.model.atoms) and (coordinate_draft is not None or bool(getattr(self.page.model,'coordinate_draft',{})) or qm!=self.saved_qm or self.geometry_signature() != self.saved_geometry or sorted(frozen)!=self.saved_frozen or layout!=self.saved_layout or constraints!=self.saved_constraints or stereo!=self.saved_stereo_bond_preferences or centers!=self.saved_geometry_centers or draft!=self.saved_quantum_draft)
 
     def reset(self):
         self.entries = []
@@ -142,6 +144,7 @@ class StructureHistory(QObject):
 
     def mark_saved(self):
         self.saved_geometry = self.geometry_signature()
+        self.saved_qm = [atom.qm for atom in self.page.model.atoms]
         self.saved_frozen = sorted((self.page.chemical_graph or {}).get('frozen_atom_ids',[]))
         self.saved_layout = copy.deepcopy((self.page.chemical_graph or {}).get('layout2d'))
         self.saved_constraints = copy.deepcopy((self.page.chemical_graph or {}).get('internal_constraints',[]))
@@ -150,26 +153,115 @@ class StructureHistory(QObject):
         studio=getattr(self.page.workbench,'molecular_workspace',None)
         self.saved_quantum_draft = copy.deepcopy(studio.quantum_draft()) if studio else None
 
-    def record(self):
+    def save_binding(self):
+        """Own the current document operation state without acknowledging a save."""
+        studio=getattr(self.page.workbench,'molecular_workspace',None)
+        return dict(document_token=getattr(self.page,'_document_token',None),
+            signature=self.signature(self.capture()),
+            quantum_draft=copy.deepcopy(studio.quantum_draft())if studio else None,
+            coordinate_generation=getattr(studio,'coordinate_generation',None),
+            pending_coordinates=getattr(studio,'coordinate_draft',None)is not None
+                or bool(getattr(self.page.model,'coordinate_draft',{})))
+
+    def checkpoint_quantum(self,draft):
+        """Attach settings only to an explicit transaction, outside structural signatures."""
+        if self.position<0:return
+        signature,state,old_size=self.entries[self.position]
+        state=copy.deepcopy(state);state['quantum_draft']=copy.deepcopy(draft)
+        size=len(json.dumps(state,sort_keys=True,allow_nan=False).encode())
+        if sum(e[2]for e in self.entries)-old_size+size>32*1024*1024:
+            raise ValueError('撤销记录空间不足以保留完整计算设置，未改变结构')
+        self.entries[self.position]=(signature,state,size)
+
+    def check_crop_capacity(self,result,before,after,receipt=None):
+        first=self.capture();first['quantum_draft']=before
+        last=copy.deepcopy(first);last.update(atoms=[asdict(core.Atom(**a))for a in result['atoms']],
+            molblock=result['molblock'],chemical_graph=result,smiles=result['smiles'],quantum_draft=after)
+        if receipt is not None:last['crop_receipt']=copy.deepcopy(receipt)
+        if sum(len(json.dumps(s,sort_keys=True,allow_nan=False).encode())for s in (first,last))>32*1024*1024:
+            raise ValueError('撤销记录空间不足以保留完整裁切前后状态（32 MiB），未改变结构')
+
+    def record(self,*,quantum_draft=None,crop_receipt=None):
         if self.restoring:
             return
-        state = self.capture()
-        encoded = json.dumps(state, sort_keys=True)
-        signature = hashlib.sha256(encoded.encode()).hexdigest()
-        if self.position >= 0 and self.entries[self.position][0] == signature:
-            return
-        self.entries = self.entries[:self.position+1]
-        self.entries.append((signature, state, len(encoded.encode())))
-        # A single very large model remains usable without retaining many copies.
-        while len(self.entries) > 1 and (len(self.entries) > 50 or sum(e[2] for e in self.entries) > 32*1024*1024):
-            self.entries.pop(0)
-        self.position = len(self.entries)-1
+        self.entries,self.position=self.recorded_entries(self.entries,self.position,self.capture(),
+            quantum_draft=quantum_draft,crop_receipt=crop_receipt)
         self.update_actions()
+
+    def recorded_entries(self,entries,position,state,*,quantum_draft=None,crop_receipt=None):
+        """The same bounded history policy for a real edit and its read-only preflight."""
+        entries=list(entries);state=copy.deepcopy(state)
+        signature=self.signature(state)
+        if position>=0 and entries[position][0]==signature:
+            if quantum_draft is not None:
+                _,current,old_size=entries[position];current=copy.deepcopy(current)
+                current['quantum_draft']=copy.deepcopy(quantum_draft)
+                size=len(json.dumps(current,sort_keys=True,allow_nan=False).encode())
+                if sum(e[2]for e in entries)-old_size+size>32*1024*1024:
+                    raise ValueError('撤销记录空间不足以保留完整计算设置，未改变结构')
+                entries[position]=(signature,current,size)
+            return entries,position
+        if quantum_draft is not None:
+            state['quantum_draft']=copy.deepcopy(quantum_draft)
+        if crop_receipt is not None:
+            state['crop_receipt']=copy.deepcopy(crop_receipt)
+        encoded=json.dumps(state,sort_keys=True,allow_nan=False)
+        entries=entries[:position+1]
+        entries.append((signature,state,len(encoded.encode())))
+        # A single very large model remains usable without retaining many copies.
+        while len(entries)>1 and (len(entries)>50 or sum(e[2]for e in entries)>32*1024*1024):entries.pop(0)
+        return entries,len(entries)-1
+
+    def prospective_crop_history(self,result,before,after,receipt):
+        self.check_crop_capacity(result,before,after,receipt)
+        first=self.capture()
+        entries,position=self.recorded_entries(self.entries,self.position,first,quantum_draft=before)
+        last=copy.deepcopy(first);last.update(atoms=[asdict(core.Atom(**a))for a in result['atoms']],
+            molblock=result['molblock'],chemical_graph=copy.deepcopy(result),smiles=result['smiles'])
+        before_count=len(entries)
+        entries,position=self.recorded_entries(entries,position,last,quantum_draft=after,crop_receipt=receipt)
+        return dict(schema_version=1,position=position,states=[copy.deepcopy(e[1])for e in entries]),max(0,before_count+1-len(entries))
 
     def update_actions(self):
         if self.undo_action:
             self.undo_action.setEnabled(self.position > 0)
             self.redo_action.setEnabled(self.position+1 < len(self.entries))
+
+    def export_crop_history(self,draft):
+        if not any('crop_receipt'in e[1]for e in self.entries):return None
+        states=[copy.deepcopy(e[1])for e in self.entries]
+        current=self.capture()
+        if 'crop_receipt'in states[self.position]:current['crop_receipt']=states[self.position]['crop_receipt']
+        current['quantum_draft']=copy.deepcopy(draft);states[self.position]=current
+        if sum(len(json.dumps(s,sort_keys=True,allow_nan=False).encode())for s in states)>32*1024*1024:
+            raise ValueError('裁切历史超过 32 MiB')
+        return dict(schema_version=1,position=self.position,states=states)
+
+    def install_crop_history(self,history,path):
+        states=copy.deepcopy(history['states']);position=history['position']
+        states[position]['source']=str(path)
+        entries=[]
+        for state in states:
+            structural={k:v for k,v in state.items()if k not in ('quantum_draft','crop_receipt')}
+            entries.append((self.signature(structural),state,len(json.dumps(state,sort_keys=True,allow_nan=False).encode())))
+        self.restoring=True
+        try:
+            self.entries=entries;self.position=position
+            self.restore_state(states[position])
+        finally:self.restoring=False
+        self.mark_saved();self.update_actions()
+
+    def restore_state(self,state):
+        p=self.page
+        p.source=Path(state['source'])if state['source']else None
+        p.molblock=state['molblock'];p.chemical_graph=copy.deepcopy(state['chemical_graph'])
+        p.smiles.setText(state['smiles']);p.model.replace([core.Atom(**a)for a in state['atoms']])
+        p._document_token+=1;p.render()
+        studio=getattr(p.workbench,'molecular_workspace',None)
+        if studio:
+            studio.cancel_drawing()
+            if 'quantum_draft'in state:studio.restore_quantum_draft(state['quantum_draft'])
+            studio.refresh()
 
     def move(self, delta):
         target = self.position + delta
@@ -178,32 +270,37 @@ class StructureHistory(QObject):
         state = copy.deepcopy(self.entries[target][1])
         studio=getattr(self.page.workbench,'molecular_workspace',None)
         if studio:
-            try:studio.order_options_for(state.get('chemical_graph')or {})
+            try:
+                if 'quantum_draft'in state:studio.check_quantum_draft(state['quantum_draft'],complete=True)
+                else:studio.order_options_for(state.get('chemical_graph')or {})
+                if 'quantum_draft'in self.entries[self.position][1] or 'quantum_draft'in state:
+                    self.checkpoint_quantum(studio.quantum_draft())
             except ValueError as exc:self.page.workbench.notice(str(exc));return
         self.restoring = True
         try:
-            p = self.page
-            p.source = Path(state['source']) if state['source'] else None
-            p.molblock = state['molblock']
-            p.chemical_graph = state['chemical_graph']
-            p.smiles.setText(state['smiles'])
-            p.model.replace([core.Atom(**a) for a in state['atoms']])
-            p._document_token += 1
-            p.render()
             self.position = target
-            studio=getattr(p.workbench,'molecular_workspace',None)
-            if studio:
-                studio.cancel_drawing();studio.refresh()
+            self.restore_state(state)
         finally:
             self.restoring = False
         self.update_actions()
 
     def confirm_replace(self):
-        if not self.dirty:
-            return True
-        return QMessageBox.question(self.page, '保留结构修改',
-            '当前结构有尚未另存的修改。继续会放弃这些修改；需要保留时请先取消并另存结构。',
-            QMessageBox.Discard | QMessageBox.Cancel, QMessageBox.Cancel) == QMessageBox.Discard
+        if not self.dirty:return True
+        studio=getattr(self.page.workbench,'molecular_workspace',None)
+        title='保留结构修改'
+        parts=['当前分子工作档案有尚未保存的修改。继续会放弃这些修改。']
+        if studio and hasattr(studio,'_document_save_snapshot'):
+            try:
+                studio._document_save_snapshot()
+                parts.append('需要保留时，请先取消并保存分子工作档案。')
+            except (OSError,ValueError,TypeError,KeyError,RecursionError)as exc:
+                parts.extend([str(exc),'几何和原子选择导出只保留部分数据；继续将放弃尚未保存的修改。'])
+        else:parts.append('需要保留时，请先取消并保存分子工作档案。')
+        presentation=getattr(getattr(self.page.workbench,'window',None),'presentation',None)
+        if presentation is not None and presentation.language=='en':
+            title=presentation.english(title);parts=[presentation.english(text)for text in parts]
+        return QMessageBox.question(self.page,title,'\n'.join(parts),
+            QMessageBox.Discard|QMessageBox.Cancel,QMessageBox.Cancel)==QMessageBox.Discard
 
 
 class DesktopInteraction(QObject):
@@ -221,7 +318,7 @@ class DesktopInteraction(QObject):
         self.recent_menu = self.menu.addMenu('最近打开')
         self.add('open', '打开文件…', 'Ctrl+O', self.open_dialog, 'open import 导入 文件')
         self.add('palette', '查找操作…', 'Ctrl+K', self.show_palette, 'search command 搜索 命令')
-        self.add('save_structure', '另存当前结构…', 'Ctrl+Shift+S', self.wb.structure.save, 'save export 保存 导出', structure=True)
+        self.add('save_structure', '导出当前几何…', 'Ctrl+Shift+S', self.wb.structure.save, 'save export 保存 导出', structure=True)
         self.add('fit', '模型居中', 'Ctrl+0', self.wb.structure.fit_view, 'fit center 相机 居中', structure=True)
         self.add('focus_atoms', '筛选原子', 'Ctrl+F', self.focus_atoms, 'filter atom 原子 残基', structure=True)
         self.add('undo', '撤销结构编辑', 'Ctrl+Z', lambda: self.wb.structure.history.move(-1), 'undo 撤销', structure=True, table=True)

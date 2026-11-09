@@ -1475,6 +1475,11 @@ def _execute_model(request):
 
 
 def execute(request):
+    if request.get('operation')=='model_document':
+        try:from .molecular_fragments import read_document
+        except ImportError:from molecular_fragments import read_document
+        if set(request)!={'operation','document'}:raise ValueError('裁切工作档案读取请求含未支持字段')
+        return read_document(request['document'])
     if request.get('operation')=='model_generation_validate':
         candidate,validation=read_generation_result(request['result_path'],request['record'],
             request['submitted_request'],request['source_graph'])

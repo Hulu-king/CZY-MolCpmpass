@@ -133,6 +133,8 @@ def execute(request):
     if operation=='edit_graph':
         import uuid
         result['atom_ids']=[a.GetProp('_MolCpmpassId') if a.HasProp('_MolCpmpassId') else uuid.uuid4().hex for a in molecule.GetAtoms()]
+    if operation=='serialize':
+        result['serialization_precision']=Chem.MolWriterParams().precision if 'V3000'in result['molblock'].splitlines()[3]else 4
     return enrich(result)
 
 

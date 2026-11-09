@@ -3,13 +3,41 @@ from __future__ import annotations
 
 import math
 import copy
+import json
 from pathlib import Path
 import re
-from .molecular_geometry import normalize_constraints,constraint_observations
+try:from .molecular_geometry import normalize_constraints,constraint_observations
+except ImportError:from molecular_geometry import normalize_constraints,constraint_observations
 
 ATOMIC_NUMBERS={'H':1,'He':2,'Li':3,'Be':4,'B':5,'C':6,'N':7,'O':8,'F':9,'Ne':10,
     'Na':11,'Mg':12,'Al':13,'Si':14,'P':15,'S':16,'Cl':17,'Ar':18,'Br':35,'I':53}
 CP2K_VALENCE={'H':1,'B':3,'C':4,'N':5,'O':6,'F':7,'Si':4,'P':5,'S':6,'Cl':7,'Br':7,'I':7}
+
+
+def validate_quantum_draft(value, *, engines=None, tasks=None, complete=False):
+    """Validate passive UI state, including unfinished text, without approving a calculation."""
+    keys={'engine','task','charge_text','multiplicity_text','method','basis','threads','max_steps','options'}
+    if engines is None:engines=('cp2k','gaussian','orca','pyscf')
+    if tasks is None:tasks=('opt','sp','freq','optfreq','excited','scan','neb','ts')
+    if not isinstance(value,dict):raise ValueError('工作档案中的量化设置须为对象')
+    if set(value)-keys or complete and set(value)!=keys:raise ValueError('量化设置快照字段无效或不完整')
+    for key,choices in [('engine',engines),('task',tasks)]:
+        if key in value and (not isinstance(value[key],str) or value[key]not in choices):
+            raise ValueError('量化设置快照含不支持的引擎或任务')
+    for key in ('charge_text','multiplicity_text','method','basis'):
+        if key in value and (not isinstance(value[key],str) or len(value[key])>32767):
+            raise ValueError('量化设置快照的文本无效或过长')
+    for key,limit,message in [('threads',64,'量化设置线程数须为 1–64 的整数'),
+            ('max_steps',2000,'工作档案中的量化优化步数须为 1–2000 的整数')]:
+        if key in value and (type(value[key])is not int or not 1<=value[key]<=limit):raise ValueError(message)
+    if 'options'in value and not isinstance(value['options'],dict):raise ValueError('量化附加设置快照须为对象')
+    try:
+        encoded=json.dumps(value,ensure_ascii=False,allow_nan=False)
+        result=json.loads(encoded)
+    except (ValueError,TypeError,RecursionError)as exc:raise ValueError('量化设置快照必须使用有限的 JSON 数据')from exc
+    if result!=value:raise ValueError('量化设置快照必须使用有限的 JSON 数据')
+    if len(encoded.encode('utf-8'))>16*1024*1024:raise ValueError('量化设置快照超过 16 MiB')
+    return result
 
 
 def remap_quantum_atom_order(options,source_ids,graph):

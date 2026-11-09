@@ -8,16 +8,19 @@ import copy
 import hashlib
 import json
 import math
+import base64
+import gzip
+import io
 from dataclasses import dataclass
 
 try:
-    from .molecular_backend import _molecule, _id, _ids, describe, geometry_edit, atom_metadata, apply_atom_metadata, remap_new_serials, replacement_hydrogen, ATOM_LABEL_FIELDS
+    from .molecular_backend import _molecule, _id, _ids, describe, geometry_edit, atom_metadata, apply_atom_metadata, remap_new_serials, replacement_hydrogen, ATOM_LABEL_FIELDS, _has_periodic_metadata
     from .molecular_bonds import sanitize_connections, bond_records, input_bond_type
     from .molecular_geometry import rigid_selection, rigid_edit, layout_edit, normalize_constraints, constraint_observations
     from .molecular_coordination import normalize_centers, port_descriptors
     from .molecular_stereo import validate_preferences
 except ImportError:
-    from molecular_backend import _molecule, _id, _ids, describe, geometry_edit, atom_metadata, apply_atom_metadata, remap_new_serials, replacement_hydrogen, ATOM_LABEL_FIELDS
+    from molecular_backend import _molecule, _id, _ids, describe, geometry_edit, atom_metadata, apply_atom_metadata, remap_new_serials, replacement_hydrogen, ATOM_LABEL_FIELDS, _has_periodic_metadata
     from molecular_bonds import sanitize_connections, bond_records, input_bond_type
     from molecular_geometry import rigid_selection, rigid_edit, layout_edit, normalize_constraints, constraint_observations
     from molecular_coordination import normalize_centers, port_descriptors
@@ -27,6 +30,7 @@ except ImportError:
 KIND = 'molcpmpass_selection'
 MIME = 'application/x-molcpmpass-selection+json'
 MAX_BYTES = 16 * 1024 * 1024
+HISTORY_BYTES = 32 * 1024 * 1024
 GRAFT_POSITION_TOLERANCE = 1e-5
 GRAFT_DIRECTION_TOLERANCE = 1e-3
 SOURCE_KEYS = ('molblock', 'atom_ids', 'coordinates', 'layout2d', 'frozen_ids',
@@ -120,6 +124,196 @@ def _source(request):
     graph['stereo_bond_preferences'] = validate_preferences(request.get('stereo_bond_preferences', []), ids, graph['bonds'])
     graph['coordinate_provenance'] = copy.deepcopy(request.get('coordinate_provenance'))
     return molecule, graph
+
+
+def encode_crop_history(history):
+    """Preserve the complete bounded history with a checked transport envelope."""
+    try:raw=json.dumps(history,ensure_ascii=False,allow_nan=False,sort_keys=True,separators=(',',':')).encode('utf-8')
+    except (ValueError,TypeError,RecursionError)as exc:raise ValueError('裁切历史无法编码为有限 JSON 数据')from exc
+    if len(raw)>HISTORY_BYTES:raise ValueError('裁切历史超过 32 MiB')
+    return dict(schema_version=2,encoding='gzip-base64-json',sha256=hashlib.sha256(raw).hexdigest(),
+        uncompressed_bytes=len(raw),data=base64.b64encode(gzip.compress(raw,mtime=0)).decode('ascii'))
+
+
+def decode_crop_history(value):
+    if isinstance(value,dict)and type(value.get('schema_version'))is int and value['schema_version']==1:return value
+    keys={'schema_version','encoding','sha256','uncompressed_bytes','data'}
+    if (not isinstance(value,dict)or set(value)!=keys or type(value['schema_version'])is not int or value['schema_version']!=2
+            or value['encoding']!='gzip-base64-json' or type(value['uncompressed_bytes'])is not int
+            or not 0<value['uncompressed_bytes']<=HISTORY_BYTES or not isinstance(value['data'],str)or len(value['data'])>MAX_BYTES
+            or not isinstance(value['sha256'],str)or len(value['sha256'])!=64
+            or any(c not in '0123456789abcdef'for c in value['sha256'])):
+        raise ValueError('裁切历史压缩凭据无效或超出容量')
+    try:
+        packed=base64.b64decode(value['data'],validate=True)
+        with gzip.GzipFile(fileobj=io.BytesIO(packed))as stream:raw=stream.read(HISTORY_BYTES+1)
+        if len(raw)>HISTORY_BYTES:raise ValueError('裁切历史超过 32 MiB')
+        if len(raw)!=value['uncompressed_bytes']or hashlib.sha256(raw).hexdigest()!=value['sha256']:
+            raise ValueError('裁切历史解压大小或摘要不一致')
+        def reject_number(_):raise ValueError('裁切历史含非有限数值')
+        result=json.loads(raw,parse_constant=reject_number)
+    except (ValueError,OSError,EOFError,RecursionError,UnicodeError)as exc:
+        raise ValueError('裁切历史无法完整解码或验证')from exc
+    if not isinstance(result,dict)or type(result.get('schema_version'))is not int or result['schema_version']!=1:
+        raise ValueError('裁切历史状态字段无效或不完整')
+    return result
+
+
+def history_state_request(state):
+    """Project an existing history snapshot through the same explicit source protocol."""
+    required={'atoms','source','molblock','chemical_graph','smiles'}
+    if (not isinstance(state,dict)or not required<=set(state)
+            or set(state)-required-{'quantum_draft','crop_receipt'}):
+        raise ValueError('裁切历史状态字段无效或不完整')
+    if (state['source']is not None and(not isinstance(state['source'],str)or len(state['source'])>4096 or '\0'in state['source'])
+            or not isinstance(state['smiles'],str)or len(state['smiles'])>32767 or not isinstance(state['atoms'],list)):
+        raise ValueError('裁切历史的来源或文本无效')
+    atoms=state['atoms'];graph=state['chemical_graph']
+    if not atoms:
+        if graph is not None or state['molblock']is not None or 'crop_receipt'in state:
+            raise ValueError('空白历史状态不能含分子或裁切凭据')
+        return None
+    keys={'index','serial','name','element','residue','chain','resid','x','y','z','qm'}
+    if isinstance(graph,dict)and _has_periodic_metadata(graph):raise ValueError('裁切历史尚不支持周期结构')
+    if (not isinstance(graph,dict)or not isinstance(state['molblock'],str)or not state['molblock']
+            or state['molblock']!=graph.get('molblock')or not 1<=len(atoms)<=500
+            or any(not isinstance(a,dict)or set(a)!=keys or type(a['index'])is not int or a['index']!=n+1
+                   or type(a['qm'])is not bool for n,a in enumerate(atoms))):
+        raise ValueError('裁切历史的原子或分子图不完整')
+    original_atoms=graph.get('atoms')
+    if (not isinstance(original_atoms,list)or len(original_atoms)!=len(atoms)
+            or any(not isinstance(a,dict)or set(a)!=keys or type(a['qm'])is not bool
+                   or type(a['index'])is not int or a['index']!=n+1 for n,a in enumerate(original_atoms))
+            or 'geometry_edit'in graph and not isinstance(graph['geometry_edit'],dict)):
+        raise ValueError('裁切历史的原子或分子图不完整')
+    ids=graph.get('atom_ids');props=graph.get('atom_properties')
+    if not isinstance(ids,list)or len(ids)!=len(atoms)or not isinstance(props,list)or len(props)!=len(atoms):
+        raise ValueError('裁切历史的原子身份不匹配')
+    return dict(operation='model_info',molblock=state['molblock'],atom_ids=copy.deepcopy(ids),
+        coordinates=[[a[k]for k in ('x','y','z')]for a in atoms],layout2d=copy.deepcopy(graph.get('layout2d')),
+        frozen_ids=copy.deepcopy(graph.get('frozen_atom_ids',[])),
+        no_implicit_hydrogens=[p.get('no_implicit')if isinstance(p,dict)else None for p in props],
+        atom_metadata=[dict(atom_id=i,**{k:a[k]for k in ATOM_LABEL_FIELDS})for i,a in zip(ids,atoms)],
+        protected_ids=[i for i,a in zip(ids,atoms)if a['qm']],
+        internal_constraints=copy.deepcopy(graph.get('internal_constraints',[])),
+        geometry_centers=copy.deepcopy(graph.get('geometry_centers',[])),
+        stereo_bond_preferences=copy.deepcopy(graph.get('stereo_bond_preferences',[])),
+        coordinate_provenance=copy.deepcopy(graph.get('coordinate_provenance')),
+        preparation_state=graph.get('preparation_state'),
+        **({'fragment_transfer':copy.deepcopy(graph['fragment_transfer'])}if 'fragment_transfer'in graph else {}))
+
+
+def _document_source(request):
+    if (not isinstance(request,dict)or request.get('operation')!='model_info'
+            or set(request)-set(SOURCE_KEYS)-{'operation','fragment_transfer'}):
+        raise ValueError('裁切档案含未支持的分子来源字段')
+    ids=request.get('atom_ids')
+    if (not isinstance(ids,list)or not 1<=len(ids)<=500 or any(not isinstance(i,str)or not i for i in ids)
+            or len(set(ids))!=len(ids)):
+        raise ValueError('裁切历史的原子身份不匹配')
+    if (request.get('coordinate_provenance')is not None and not isinstance(request['coordinate_provenance'],dict)
+            or request.get('preparation_state')is not None and(not isinstance(request['preparation_state'],str)or len(request['preparation_state'])>128)):
+        raise ValueError('裁切历史的来源或文本无效')
+    _,graph=_source(request)
+    for key in ('internal_constraints','geometry_centers','stereo_bond_preferences'):
+        if key in request and graph[key]!=request[key]:raise ValueError('裁切档案不能丢弃源定义字段')
+    if 'fragment_transfer'in request:graph['fragment_transfer']=validate_transfer_metadata(request['fragment_transfer'],graph['atom_ids'])
+    graph['preparation_state']=request.get('preparation_state')
+    return graph
+
+
+def _check_crop_context(provenance):
+    try:from .molecular_quantum import validate_quantum_draft
+    except ImportError:from molecular_quantum import validate_quantum_draft
+    pending=[provenance]
+    while pending:
+        row=pending.pop()
+        if not isinstance(row,dict):continue
+        if row.get('kind')=='cartesian_crop':
+            source=row.get('source')
+            if (not isinstance(source,dict)
+                    or hashlib.sha256(_encoded(source)).hexdigest()!=row.get('source_sha256')):
+                raise ValueError('裁切来源与摘要不一致')
+            if 'source_quantum_context'in row:
+                ctx=row['source_quantum_context']
+                if (not isinstance(ctx,dict)or set(ctx)!={'schema_version','source_sha256','quantum'}
+                        or type(ctx['schema_version'])is not int or ctx['schema_version']!=1
+                        or ctx['source_sha256']!=row.get('source_sha256')):
+                    raise ValueError('裁切前计算设置与来源凭据不一致')
+                validate_quantum_draft(ctx['quantum'],complete=True)
+        pending.append(row.get('geometry_source'))
+        source=row.get('source')
+        if isinstance(source,dict):pending.append(source.get('coordinate_provenance'))
+
+
+def read_document(document):
+    """Check a portable crop history in one existing chemical worker; no calculation."""
+    try:from .molecular_quantum import validate_quantum_draft
+    except ImportError:from molecular_quantum import validate_quantum_draft
+    _encoded(document)
+    required={'kind','schema_version','coordinate_unit','molecule','qm_atom_ids','quantum','crop_history'}
+    if (not isinstance(document,dict)or not required<=set(document)or set(document)-required-{'source'}
+            or document['kind']!='molcpmpass_molecule'or type(document['schema_version'])is not int
+            or document['schema_version']!=1 or document['coordinate_unit']!='angstrom'):
+        raise ValueError('裁切工作档案格式无效')
+    quantum=validate_quantum_draft(document['quantum'],complete=True)
+    current_request=document['molecule'];current=_document_source(current_request)
+    if document['qm_atom_ids']!=current_request.get('protected_ids',[]):raise ValueError('当前 QM 标记与档案来源不一致')
+    history=decode_crop_history(document['crop_history'])
+    if (not isinstance(history,dict)or set(history)!={'schema_version','position','states'}
+            or type(history['schema_version'])is not int or history['schema_version']!=1
+            or not isinstance(history['states'],list)or not 2<=len(history['states'])<=50
+            or type(history['position'])is not int or not 0<=history['position']<len(history['states'])):
+        raise ValueError('裁切历史的数量或当前位置无效')
+    if sum(len(json.dumps(s,sort_keys=True,allow_nan=False).encode())for s in history['states'])>32*1024*1024:
+        raise ValueError('裁切历史超过 32 MiB')
+    requests=[];receipts=0;restorable=0
+    properties=('graph_fingerprint','formal_charges','isotope_numbers','implicit_hydrogens_by_atom','atom_properties',
+        'atomic_masses_amu','mass_convention','properties','stereocenters','double_bond_stereo','potential_stereochemistry','bonds')
+    for n,state in enumerate(history['states']):
+        request=history_state_request(state);requests.append(request)
+        if 'quantum_draft'in state:validate_quantum_draft(state['quantum_draft'],complete=True)
+        if request is None:continue
+        parsed=_document_source(request);graph=state['chemical_graph']
+        if (any(_encoded(graph.get(k))!=_encoded(parsed[k])for k in properties)
+                or [a['element']for a in state['atoms']]!=[a['element']for a in parsed['atoms']]
+                or _encoded([[a[k]for k in ('element','x','y','z')]for a in graph['atoms']])
+                    !=_encoded([[a[k]for k in ('element','x','y','z')]for a in parsed['atoms']])):
+            raise ValueError('裁切历史的分子图与实际来源不一致')
+        apply_atom_metadata(dict(atom_ids=parsed['atom_ids'],atoms=[{}for _ in parsed['atoms']]),atom_metadata(graph))
+        _check_crop_context(graph.get('coordinate_provenance'))
+        if 'crop_receipt'not in state:continue
+        receipts+=1;receipt=state['crop_receipt'];provenance=graph.get('coordinate_provenance',{});edit=graph.get('geometry_edit',{})
+        if (not isinstance(receipt,dict)or set(receipt)!={'source_sha256','preview_digest','source_quantum_sha256'}
+                or not isinstance(provenance,dict)or not isinstance(edit,dict)
+                or 'quantum_draft'not in state
+                or edit.get('kind')!='crop'or provenance.get('kind')!='cartesian_crop'):
+            raise ValueError('裁切历史缺少完整的前后状态或凭据')
+        preview=edit.get('preview',{});ctx=provenance.get('source_quantum_context',{})
+        original=provenance.get('source')
+        if (not isinstance(preview,dict)or not isinstance(original,dict)or receipt['source_sha256']!=hashlib.sha256(_encoded(original)).hexdigest()
+                or receipt['source_sha256']!=preview.get('source_sha256')
+                or receipt['preview_digest']!=preview.get('preview_digest')or preview.get('ready')is not True
+                or not isinstance(ctx,dict)or 'quantum'not in ctx
+                or receipt['source_quantum_sha256']!=hashlib.sha256(_encoded(ctx['quantum'])).hexdigest()
+                or {k:v for k,v in graph.items()if k not in ('geometry_edit','coordinate_provenance')}!=preview.get('candidate')):
+            raise ValueError('裁切历史凭据与原始来源或候选结构不一致')
+        if n:
+            if requests[n-1]!=original or 'quantum_draft'not in history['states'][n-1]:
+                raise ValueError('裁切历史缺少完整的前后状态或凭据')
+            restorable+=1
+        submitted=copy.deepcopy(original);submitted['operation']='model_geometry'
+        submitted['structure_transform']=dict(mode='crop',phase='apply',
+            **{k:copy.deepcopy(preview[k])for k in ('minimum','maximum','boundary_actions','atom_states','preview_digest')})
+        checked=crop_structure(submitted)
+        if (checked['geometry_edit']['no_change']or checked['geometry_edit']['preview']!=preview
+                or {k:v for k,v in checked.items()if k not in ('geometry_edit','coordinate_provenance')}!=preview['candidate']):
+            raise ValueError('裁切历史不能重现原有处理方案')
+    if not receipts:raise ValueError('裁切历史没有可恢复的真实裁切事务')
+    at=history['position'];state=history['states'][at]
+    if _encoded(requests[at])!=_encoded(current_request)or state.get('quantum_draft')!=quantum:
+        raise ValueError('档案当前结构或计算设置与历史位置不一致')
+    return dict(molecule=current,crop_history=copy.deepcopy(history),restorable_crop_origins=restorable,historical_crop_origins=receipts)
 
 
 def _report(graph, selected):
@@ -869,6 +1063,12 @@ def crop_structure(request):
             preview['candidate']=candidate_data
             preview['candidate_sha256']=hashlib.sha256(_encoded(candidate_data)).hexdigest()
             preview['preview_digest']=hashlib.sha256(_encoded([source_digest,controls,{k:v for k,v in preview.items()if k!='preview_digest'}])).hexdigest()
+            details=dict(kind='crop',no_change=not removed,coordinates_changed=bool(removed),topology_changed=bool(removed),preview=preview)
+            candidate['geometry_edit']=details
+            if removed:
+                candidate['coordinate_provenance']=dict(kind='cartesian_crop',optimized=False,source=original,
+                    source_observations=source_observations,source_sha256=source_digest,last_change=copy.deepcopy(details))
+            _encoded(candidate)
         except (ValueError,RuntimeError)as exc:
             candidate=None;preview['ready']=False;preview['preview_digest']=None;preview['candidate_error']=str(exc)
             if staged is not None:
@@ -878,15 +1078,10 @@ def crop_structure(request):
     if phase=='preview':
         result=copy.deepcopy(source);result['crop_preview']=preview
         result['geometry_edit']=dict(kind='crop_preview',no_change=True,coordinates_changed=False,topology_changed=False)
+        _encoded(result)
         return result
     if not preview['ready']:raise ValueError(preview['candidate_error']or '裁切预览未就绪')
     if submitted!=preview['preview_digest']:raise ValueError('裁切来源或处理方案已变化，请重新预览')
-    details=dict(kind='crop',no_change=not removed,coordinates_changed=bool(removed),topology_changed=bool(removed),preview=preview)
-    candidate['geometry_edit']=details
-    if removed:
-        candidate['coordinate_provenance']=dict(kind='cartesian_crop',optimized=False,source=original,
-            source_observations=source_observations,source_sha256=source_digest,last_change=copy.deepcopy(details))
-    _encoded(candidate)
     return candidate
 
 

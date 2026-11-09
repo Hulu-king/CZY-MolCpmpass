@@ -6,6 +6,8 @@ an explicit argument vector; command text is never passed through a shell.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
+from contextlib import contextmanager, ExitStack
+import copy
 from datetime import datetime, timezone
 import hashlib
 import functools
@@ -178,11 +180,61 @@ def infer_element(name, residue=''):
     return token[:1].upper() or 'X'
 
 
+def _coordinate_periodicity_lines(lines, suffix):
+    """Detect represented cell records; this does not parse or validate atoms."""
+    rows=iter(lines)
+    if suffix in {'.pdb','.ent'}:
+        return any(line.startswith('CRYST1')for line in rows)
+    if suffix=='.xyz':
+        next(rows,None);comment=next(rows,'')
+        return bool(re.search(r'\b(?:Lattice|pbc)\s*=',comment,re.I))
+    if suffix=='.gro':
+        next(rows,None)
+        try:count=int(next(rows,''))
+        except ValueError:return None
+        if count<0:return None
+        for _ in range(count):
+            if next(rows,None)is None:return None
+        fields=next(rows,'').split()
+        try:return True if len(fields)in (3,9)and all(math.isfinite(float(v))for v in fields)else None
+        except ValueError:return None
+    return None
+
+
+def _simple_coordinate_periodicity(source):
+    if not source:return None
+    path=Path(source)
+    if path.suffix.lower()not in {'.pdb','.ent','.xyz','.gro'}:return None
+    try:
+        with path.open(encoding='utf-8',errors='replace')as stream:
+            return _coordinate_periodicity_lines(stream,path.suffix.lower())
+    except OSError:return None
+
+
 def load_simple_atoms(path):
-    path = Path(path)
-    lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    path=Path(path)
+    return _simple_atoms_text(path.read_text(encoding='utf-8',errors='replace'),path.suffix.lower())
+
+
+def _simple_atoms_text(text, suffix, *, strict=False):
+    """Share the display reader; verified exports additionally require complete records."""
+    lines=text.splitlines()
+    if strict and suffix in {'.xyz','.gro'}:
+        try:declared=int(lines[0 if suffix=='.xyz'else 1])
+        except (ValueError,IndexError)as exc:raise ValueError('原子数量声明无效')from exc
+        end=2+declared
+        if declared<1 or len(lines)<end+(suffix=='.gro'):
+            raise ValueError('声明的原子数量与实际记录不一致')
+        if suffix=='.gro':
+            box=lines[end].split()
+            try:valid=len(box)in (3,9)and all(math.isfinite(float(v))for v in box)
+            except ValueError:valid=False
+            if not valid:raise ValueError('GRO 晶胞记录不完整或含非有限数值')
+            end+=1
+        if any(line.strip()for line in lines[end:]):
+            raise ValueError('坐标文件在声明的原子记录后仍有额外数据')
     atoms = []
-    if path.suffix.lower() in {".pdb", ".ent"}:
+    if suffix in {".pdb", ".ent"}:
         for line in lines:
             if line.startswith("ENDMDL"):
                 break
@@ -196,7 +248,7 @@ def load_simple_atoms(path):
             atoms.append(Atom(len(atoms)+1, int(line[6:11]), name, element.title(),
                               line[17:20].strip(), line[21:22].strip(), line[22:27].strip(),
                               float(line[30:38]), float(line[38:46]), float(line[46:54])))
-    elif path.suffix.lower() == ".gro":
+    elif suffix == ".gro":
         for line in lines[2:2+int(lines[1])]:
             name = line[10:15].strip()
             decimals=[m.start() for m in re.finditer(r'\.',line[20:])]
@@ -205,13 +257,23 @@ def load_simple_atoms(path):
                               infer_element(name,line[5:10].strip()), line[5:10].strip(), "",
                               line[:5].strip(), float(line[20:20+width])*10,
                               float(line[20+width:20+2*width])*10, float(line[20+2*width:20+3*width])*10))
-    elif path.suffix.lower() == ".xyz":
+    elif suffix == ".xyz":
         for line in lines[2:2+int(lines[0])]:
             element, x, y, z, *_ = line.split()
             atoms.append(Atom(len(atoms)+1, len(atoms)+1, element+str(len(atoms)+1),
                               element, "MOL", "", "1", float(x), float(y), float(z)))
     else:
         raise ValueError("请通过分子编辑后端读取 SDF/MOL2，或选择 PDB、GRO、XYZ")
+    if strict:
+        if suffix in {'.xyz','.gro'} and len(atoms)!=declared:
+            raise ValueError('声明的原子数量与实际记录不一致')
+        if suffix in {'.pdb','.ent'}:
+            records=[]
+            for line in lines:
+                if line.startswith('ENDMDL'):break
+                if line.startswith(('ATOM  ','HETATM')):records.append(line)
+            if len(records)!=len(atoms):
+                raise ValueError('源 PDB 包含未载入的替代构象；请先另存单一构象并重新载入，再导出索引')
     if not atoms:
         raise ValueError("结构没有可读取的原子")
     for atom in atoms:
@@ -267,47 +329,265 @@ def molblock_coordinates(molblock, atoms):
     return '\n'.join(lines)+'\n'
 
 
-def export_structure(path, atoms, source=None):
-    path = Path(path).expanduser().absolute()
-    if source and path.resolve() == Path(source).resolve():
-        raise ValueError("请另存为新文件，原始结构保持不变")
-    if path.exists():
-        raise ValueError("目标已存在，请选择新文件名")
-    text = xyz_text(atoms) if path.suffix.lower() == ".xyz" else pdb_text(atoms)
-    path.write_text(text, encoding="utf-8")
-    atomic_json(path.with_name(path.name+".provenance.json"), {
-        "kind": "edited_geometry", "source": str(source or ""),
-        "source_sha256": sha256(source) if source else None,
-        "output_sha256": sha256(path), "atoms": len(atoms),
-        "scope": "Geometry export; not a validated force field or QM/MM model"})
+def _export_resolved_path(path):
+    path=Path(path).expanduser().absolute()
+    try:return path.resolve()
+    except (OSError,RuntimeError):return path
+
+
+def source_snapshot(source):
+    """Observe current source bytes, not an authenticated historical load identity."""
+    path=_export_resolved_path(source)if source else None
+    suffix=path.suffix.lower().lstrip('.')if path else None
+    fmt=suffix if suffix in {'pdb','ent','gro','xyz'}else None
+    result=dict(path=str(path)if path else None,status='none',sha256=None,format=fmt,periodic_record=None)
+    if path is None:return result
+    try:
+        if not path.is_file():
+            result['status']='unreadable'if path.exists()else'missing';return result
+        data=path.read_bytes()
+    except FileNotFoundError:result['status']='missing';return result
+    except OSError:result['status']='unreadable';return result
+    result.update(status='readable',sha256=hashlib.sha256(data).hexdigest(),
+        periodic_record=_coordinate_periodicity_lines(data.decode('utf-8',errors='replace').splitlines(),'.'+fmt)if fmt else None)
+    return result
+
+
+def _source_binding(source, binding):
+    binding=copy.deepcopy(binding)if binding is not None else source_snapshot(source)
+    _check_source_binding(source,binding)
+    return binding
+
+
+def _check_source_binding(source, binding):
+    if source_snapshot(source)!=binding:raise ValueError('导出期间来源文件已变化，请重新检查后导出')
+
+
+def _export_atoms(atoms, *, selection=False):
+    atoms=copy.deepcopy(list(atoms))
+    if not atoms or any(not isinstance(a,Atom)for a in atoms):raise ValueError('请先打开或构建结构')
+    for a in atoms:
+        if (type(a.qm)is not bool or type(a.index)is not int or type(a.serial)is not int
+                or any(not isinstance(getattr(a,k),str)for k in ('name','element','residue','chain','resid'))
+                or not re.fullmatch(r'[A-Za-z]{1,2}',a.element)
+                or any(isinstance(v,bool)or not isinstance(v,(int,float))or not math.isfinite(v)for v in (a.x,a.y,a.z))):
+            raise ValueError('导出需要完整的原子记录、布尔 QM 标记和有限坐标')
+    if selection and not any(a.qm for a in atoms):raise ValueError('尚未选择 QM 原子')
+    return atoms
+
+
+def _export_atom_ids(atom_ids, count):
+    if atom_ids is None:return None
+    if (not isinstance(atom_ids,(list,tuple))or len(atom_ids)!=count
+            or any(not isinstance(i,str)or not i for i in atom_ids)or len(set(atom_ids))!=count):
+        raise ValueError('导出原子身份须与当前原子逐一对应且不重复')
+    return list(atom_ids)
+
+
+def _export_json(value):
+    return json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False).encode('utf-8')
+
+
+def _preflight_export_paths(paths, sources):
+    paths=[Path(p).expanduser().absolute()for p in paths]
+    if any(os.path.lexists(p)for p in paths):raise ValueError('导出文件或附属文件已存在，请选择新名称')
+    resolved=[_export_resolved_path(p)for p in paths]
+    origins={_export_resolved_path(p)for p in sources if p}
+    if len(set(resolved))!=len(paths)or any(p in origins for p in resolved):
+        raise ValueError('导出路径不能重用来源文件或彼此重叠')
+    if len({p.parent.resolve()for p in paths})!=1 or not all(p.parent.is_dir()for p in paths):
+        raise ValueError('成套导出需要同一个已存在的目录')
+    if any(os.path.lexists(p)for p in paths):raise ValueError('导出文件或附属文件已存在，请选择新名称')
+    return paths
+
+
+@contextmanager
+def _exclusive_export_files(paths, sources):
+    paths=_preflight_export_paths(paths,sources)
+    with ExitStack()as stack:
+        handles={p:stack.enter_context(p.open('xb'))for p in paths}
+        yield handles
+
+
+def _write_export_file(path, data, handles):
+    stream=handles[path]
+    if stream.write(data)!=len(data):raise OSError('导出写入不完整')
+    stream.flush();stream.close()
+    if sha256(path)!=hashlib.sha256(data).hexdigest():raise ValueError('导出文件写入后摘要不一致')
+
+
+def _coordinate_export_bytes(atoms, fmt):
+    if fmt in {'pdb','ent'}:
+        for row,a in enumerate(atoms,1):
+            try:resid=int(re.match(r'-?\d+',a.resid or'1').group())
+            except (ValueError,AttributeError):resid=1
+            if len(f'{row:5d}')!=5 or len(f'{resid:4d}')!=4 or any(len(f'{v:8.3f}')!=8 for v in (a.x,a.y,a.z)):
+                raise ValueError('PDB 导出字段在取整后超出列宽，请改用 XYZ 或分子工作档案')
+        try:data=pdb_text(atoms).encode('ascii')
+        except UnicodeError as exc:raise ValueError('PDB 固定列只能使用 ASCII 标签，请改用其他格式')from exc
+        rows=data.splitlines()
+        if (len(rows)!=len(atoms)+1 or rows[-1]!=b'END'
+                or any(len(line)!=78 or any(v<32 or v>126 for v in line)for line in rows[:-1])):
+            raise ValueError('PDB 固定列标签无效，未创建导出文件')
+        return data
+    if fmt=='xyz':return xyz_text(atoms).encode('utf-8')
+    raise ValueError('坐标导出仅支持 PDB、ENT 或 XYZ')
+
+
+def _coordinate_keys(atoms, fmt):
+    fields=('element','x','y','z')if fmt=='xyz'else (
+        ('serial','name','element','residue','resid','x','y','z')if fmt=='gro'else
+        ('serial','name','element','residue','chain','resid','x','y','z'))
+    return [tuple(getattr(a,k)for k in fields)for a in atoms]
+
+
+def _verified_coordinate_source(binding, atoms):
+    fmt=binding['format']
+    if binding['status']!='readable'or fmt not in {'pdb','ent','gro','xyz'}:
+        raise ValueError('索引来源必须是可读取的 PDB、GRO 或 XYZ 坐标文件；工作档案和 SDF 不是此模式的坐标来源')
+    data=Path(binding['path']).read_bytes()
+    if hashlib.sha256(data).hexdigest()!=binding['sha256']:raise ValueError('导出期间来源文件已变化，请重新检查后导出')
+    try:parsed=_simple_atoms_text(data.decode('utf-8'),'.'+fmt,strict=True)
+    except (UnicodeError,IndexError)as exc:raise ValueError('来源坐标记录不完整或编码无效')from exc
+    expected=_coordinate_keys(parsed,fmt);raw=_coordinate_keys(atoms,fmt)
+    if raw==expected:
+        if len(set(raw))!=len(raw):raise ValueError('来源含无法区分的重复原子记录，请导出当前坐标与索引的成套文件')
+        return
+    if fmt in {'pdb','ent','xyz'}:
+        projected=_simple_atoms_text(_coordinate_export_bytes(atoms,fmt).decode('utf-8'),'.'+fmt,strict=True)
+        keys=_coordinate_keys(projected,fmt)
+        # Generated PDB row serials cannot distinguish otherwise identical rows.
+        identity=[key[1:]for key in keys]if fmt!='xyz'else keys
+        if keys==expected and len(set(identity))==len(identity):return
+    raise ValueError('当前原子顺序、标签或坐标与来源文件不一致，请导出当前坐标与索引的成套文件')
+
+
+def _verify_coordinate_export(path, atoms, fmt, precision=None):
+    if fmt=='sdf':
+        result=chemical_request('load',path=str(path));rows=result['atoms']
+        actual=[(a['element'],a['x'],a['y'],a['z'])for a in rows]
+    else:
+        parsed=_simple_atoms_text(path.read_text(encoding='utf-8'),'.'+fmt,strict=True)
+        actual=[(a.element,a.x,a.y,a.z)for a in parsed]
+        precision=3 if fmt in {'pdb','ent'}else 8
+    expected=[(a.element.title()if fmt in {'pdb','ent'}else a.element,
+        *(float(format(v,'.'+str(precision)+'f'))for v in (a.x,a.y,a.z)))for a in atoms]
+    if actual!=expected:raise ValueError('导出坐标读回后与当前快照的原子顺序或格式精度不一致')
+
+
+def _geometry_provenance(atoms, origin, source, fmt, digest):
+    if fmt=='sdf':
+        value=dict(source=str(source or''),sha256=digest,scope='User-edited molecular geometry',output_sha256=digest)
+    else:
+        value=dict(kind='edited_geometry',source=str(source or''),source_sha256=origin['sha256'],
+            output_sha256=digest,atoms=len(atoms),scope='Geometry export; not a validated force field or QM/MM model')
+    value.update(schema_version=1,coordinate_format=fmt,origin_source_status=origin['status'])
+    return value
+
+
+def export_structure(path, atoms, source=None, *, molblock=None, source_binding=None):
+    atoms=_export_atoms(atoms);origin=_source_binding(source,source_binding)
+    path=Path(path).expanduser().absolute();fmt=path.suffix.lower().lstrip('.')
+    if fmt not in {'pdb','ent','xyz','sdf'}:raise ValueError('几何导出仅支持 PDB、XYZ 或 SDF')
+    provenance=path.with_name(path.name+'.provenance.json');paths=[path,provenance]
+    _preflight_export_paths(paths,[origin['path']]);precision=None
+    with ExitStack()as stack:
+        if fmt=='sdf':
+            if not molblock:raise ValueError('SDF 导出需要已知的化学连接关系，请使用 PDB/XYZ')
+            from .execution import ProjectLock
+            lease=stack.enter_context(ProjectLock())
+            if not lease.acquire(path.parent):raise ValueError('已有本地计算运行中')
+            result=chemical_request('serialize',molblock=molblock,coordinates=[[a.x,a.y,a.z]for a in atoms])
+            precision=result.get('serialization_precision')
+            if type(precision)is not int or not 0<=precision<=16:raise ValueError('SDF 序列化缺少可核对的坐标精度')
+            if [(a['element'],a['x'],a['y'],a['z'])for a in result['atoms']]!=[(a.element,a.x,a.y,a.z)for a in atoms]:
+                raise ValueError('SDF 序列化原子与当前快照不一致')
+            data=(result['molblock']+'\n$$$$\n').encode('utf-8')
+        else:data=_coordinate_export_bytes(atoms,fmt)
+        _check_source_binding(source,origin)
+        with _exclusive_export_files(paths,[origin['path']])as handles:
+            _write_export_file(path,data,handles);_verify_coordinate_export(path,atoms,fmt,precision)
+            _check_source_binding(source,origin)
+            metadata=_geometry_provenance(atoms,origin,source,fmt,hashlib.sha256(data).hexdigest())
+            _write_export_file(provenance,_export_json(metadata),handles)
+            _check_source_binding(source,origin)
+            if sha256(path)!=metadata['output_sha256']:raise ValueError('导出文件写入后摘要不一致')
     return path
 
 
-def export_qm_index(path, atoms, source):
-    if not source or not Path(source).is_file():
-        raise ValueError("请先另存并重新载入结构，让索引对应明确的坐标文件")
-    if Path(source).suffix.lower() in {'.pdb','.ent'}:
-        count=0
-        for line in Path(source).read_text().splitlines():
-            if line.startswith('ENDMDL'):break
-            if line.startswith(('ATOM  ','HETATM')):count+=1
-        if count != len(atoms):
-            raise ValueError('源 PDB 包含未载入的替代构象；请先另存单一构象并重新载入，再导出索引')
-    ids = [a.index for a in atoms if a.qm]
-    if not ids:
-        raise ValueError("尚未选择 QM 原子")
-    path = Path(path)
-    if path.exists():
-        raise ValueError("输出已存在，请另选文件名")
-    system = list(range(1, len(atoms)+1))
-    path.write_text("[ System ]\n"+"\n".join(" ".join(map(str, system[i:i+15])) for i in range(0,len(system),15))+"\n[ QMatoms ]\n" + "\n".join(" ".join(map(str, ids[i:i+15]))
-                    for i in range(0, len(ids), 15)) + "\n", encoding="utf-8")
-    atomic_json(path.with_name(path.name+".mapping.json"), {
-        "source": str(source), "source_sha256": sha256(source) if source else None,
-        "atom_numbering": "1-based position in the loaded coordinate file, not PDB serial",
-        "atoms": [asdict(a) for a in atoms if a.qm],
-        "scope": "User selection only. Topology correspondence, charge and boundaries require review."})
-    return ids
+def _selection_bytes(atoms):
+    selected=[n for n,a in enumerate(atoms,1)if a.qm]
+    system=list(range(1,len(atoms)+1))
+    group=lambda values:'\n'.join(' '.join(map(str,values[i:i+15]))for i in range(0,len(values),15))
+    return ('[ System ]\n'+group(system)+'\n[ QMatoms ]\n'+group(selected)+'\n').encode('utf-8'),selected
+
+
+def _verify_export_index(path, positions, count):
+    if validate_qm_group(path,'QMatoms',count)!=positions or validate_qm_group(path,'System',count)!=list(range(1,count+1)):
+        raise ValueError('索引读回后与导出的有序原子位置不一致')
+
+
+def _selection_mapping(atoms, atom_ids, positions, coordinate, digest, origin, mode, index_digest):
+    return dict(source=coordinate['path'],source_sha256=digest,
+        atom_numbering='1-based position in the loaded coordinate file, not PDB serial',
+        atoms=[asdict(a)for a in atoms if a.qm],
+        scope='User selection only. Topology correspondence, charge and boundaries require review.',
+        schema_version=1,kind='molcpmpass_coordinate_index',index_sha256=index_digest,
+        selected_positions_1based=positions,
+        selected_atom_ids=[atom_ids[n-1]for n in positions]if atom_ids is not None else None,
+        coordinate_format=coordinate['format'],coordinate_unit='angstrom',
+        source_coordinate_unit='nm'if coordinate['format']=='gro'else'angstrom',mode=mode,
+        coordinate_file=Path(coordinate['path']).name if mode=='paired'else None,
+        origin_source=origin['path'],origin_source_sha256=origin['sha256'],origin_source_status=origin['status'])
+
+
+def export_qm_index(path, atoms, source, *, atom_ids=None, source_binding=None):
+    atoms=_export_atoms(atoms,selection=True);atom_ids=_export_atom_ids(atom_ids,len(atoms))
+    origin=_source_binding(source,source_binding);_verified_coordinate_source(origin,atoms)
+    path=Path(path).expanduser().absolute();mapping=path.with_name(path.name+'.mapping.json')
+    data,positions=_selection_bytes(atoms)
+    with _exclusive_export_files([path,mapping],[origin['path']])as handles:
+        _check_source_binding(source,origin);_write_export_file(path,data,handles)
+        _verify_export_index(path,positions,len(atoms));_check_source_binding(source,origin)
+        metadata=_selection_mapping(atoms,atom_ids,positions,origin,origin['sha256'],origin,'existing_coordinate',hashlib.sha256(data).hexdigest())
+        _write_export_file(mapping,_export_json(metadata),handles);_check_source_binding(source,origin)
+        if sha256(path)!=metadata['index_sha256']:raise ValueError('导出文件写入后摘要不一致')
+    return positions
+
+
+def _qm_bundle_paths(index_path, coordinate_format):
+    if coordinate_format not in {'pdb','xyz'}:raise ValueError('成套坐标导出仅支持 PDB 或 XYZ')
+    index=Path(index_path).expanduser().absolute();coordinate=index.with_name(index.stem+'-coordinate.'+coordinate_format)
+    return dict(index=index,coordinate=coordinate,mapping=index.with_name(index.name+'.mapping.json'),
+        provenance=coordinate.with_name(coordinate.name+'.provenance.json'))
+
+
+def _check_bundle_periodicity(origin, periodic_metadata):
+    if periodic_metadata is None:
+        raise ValueError('尚不能确认当前结构的周期信息，未创建成套文件')
+    if not isinstance(periodic_metadata,dict):raise ValueError('当前周期信息的声明无效')
+    if periodic_metadata or origin['periodic_record']is True or (origin['format']and origin['status']=='readable'and origin['periodic_record']is None):
+        raise ValueError('成套 PDB/XYZ 导出不能完整保留晶胞或周期信息，请保留原坐标并核对后导出索引')
+
+
+def export_qm_bundle(index_path, atoms, source=None, *, atom_ids=None, coordinate_format='pdb', periodic_metadata, source_binding=None):
+    atoms=_export_atoms(atoms,selection=True);atom_ids=_export_atom_ids(atom_ids,len(atoms))
+    origin=_source_binding(source,source_binding)
+    _check_bundle_periodicity(origin,periodic_metadata)
+    paths=_qm_bundle_paths(index_path,coordinate_format);coordinate=paths['coordinate'];index=paths['index']
+    data=_coordinate_export_bytes(atoms,coordinate_format);ndx,positions=_selection_bytes(atoms)
+    digest=hashlib.sha256(data).hexdigest();coor=dict(path=str(coordinate),format=coordinate_format)
+    with _exclusive_export_files(list(paths.values()),[origin['path']])as handles:
+        _check_source_binding(source,origin);_write_export_file(coordinate,data,handles)
+        _verify_coordinate_export(coordinate,atoms,coordinate_format)
+        _write_export_file(paths['provenance'],_export_json(_geometry_provenance(atoms,origin,source,coordinate_format,digest)),handles)
+        _write_export_file(index,ndx,handles);_verify_export_index(index,positions,len(atoms))
+        _check_source_binding(source,origin)
+        metadata=_selection_mapping(atoms,atom_ids,positions,coor,digest,origin,'paired',hashlib.sha256(ndx).hexdigest())
+        _write_export_file(paths['mapping'],_export_json(metadata),handles)
+        _check_source_binding(source,origin)
+        if sha256(coordinate)!=digest or sha256(index)!=metadata['index_sha256']:raise ValueError('导出文件写入后摘要不一致')
+    return dict(paths,selected_positions=positions)
 
 
 def qm_mdp(text, group, charge, multiplicity, method):

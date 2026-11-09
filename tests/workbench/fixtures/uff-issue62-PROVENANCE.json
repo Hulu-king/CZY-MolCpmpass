@@ -1,0 +1,14 @@
+{
+  "repository": "rdkit/rdkit",
+  "commit": "12b901c741f69c94cc0d4a9ee46c2f6a3b5e0db5",
+  "repository_path": "Code/GraphMol/ForceFieldHelpers/UFF/test_data/Issue62_dg.sdf",
+  "source_git_blob": "d20b1f807ec142d4826a1ec41819f2b280d22b1d",
+  "source_sha256": "9b0c0a08b2bb7e4b591b0e647cb9016e18844d4126307a5fb125ce88fd549783",
+  "record_index_0based": 13,
+  "record_name": "2,3-diphenylcyclopropa-2-en-1-one",
+  "derivation": "Original record bytes from title through M END, omitting property tail. No H addition, embedding or coordinate fitting.",
+  "fixture_sha256": "006e9cdd287bfff4384bbb2a0ad8c43b6235fbde2bd865b82f160169d88dc612",
+  "licence_file": "uff-issue62-LICENSE.txt",
+  "licence_sha256": "daeb8d194502cbcf34c05c39541a0d02be65bc9bada5b891c1974cd24e9fca30",
+  "reference_data_are_not_experimental_measurements": true
+}

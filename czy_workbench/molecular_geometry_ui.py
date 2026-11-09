@@ -1,10 +1,14 @@
 """Non-owning geometry tools over MolecularWorkspace's current document."""
+import copy
+import json
 import math
+from . import core
+from .molecular_bonds import is_covalent_single
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QShortcut,QKeySequence
 from PySide6.QtWidgets import (QDialog,QVBoxLayout,QHBoxLayout,QLabel,QComboBox,
     QDoubleSpinBox,QPushButton,QTableWidget,QTableWidgetItem,QHeaderView,QAbstractItemView,
-    QWidget,QTabWidget,QCheckBox,QGroupBox,QFormLayout,QGridLayout,QScrollArea,QPlainTextEdit)
+    QWidget,QTabWidget,QCheckBox,QGroupBox,QFormLayout,QGridLayout,QScrollArea,QPlainTextEdit,QLineEdit)
 try:from .molecular_geometry import coordinate_value,normalize_constraints,constraint_observations,rigid_selection,layout_edit,coordinate_center
 except ImportError:from molecular_geometry import coordinate_value,normalize_constraints,constraint_observations,rigid_selection,layout_edit,coordinate_center
 
@@ -61,6 +65,7 @@ class GeometryDialog(QDialog):
         self.status.setWordWrap(True);layout.addWidget(self.status)
         self.build_transform_tab()
         self.build_order_tab()
+        self.build_crop_tab()
         self.refresh()
 
     def text(self,value):
@@ -76,7 +81,301 @@ class GeometryDialog(QDialog):
         for mode in self.side_modes.values():
             for index,caption in enumerate(('整侧分支','仅端原子','指定选区','固定')):
                 mode.setItemText(index,self.text(caption))
+        self.translate_crop()
         self.refresh()
+
+    def build_crop_tab(self):
+        from .molecular_canvas import MoleculeCanvas
+        self.crop_stamp=None;self.crop_quantum=None;self.crop_generation=0;self.crop_busy=False
+        self.crop_cuts=[];self.crop_fields=[];self.crop_states={};self.crop_prepared=None;self.crop_preview=None
+        self.crop_binding=None;self.crop_updating=False;self.crop_widgets=[]
+        page=QWidget();layout=QVBoxLayout(page);self.crop_scroll=QScrollArea();self.crop_scroll.setWidgetResizable(True)
+        self.crop_scroll.setWidget(page);self.tabs.addTab(self.crop_scroll,'空间裁切')
+        def label(text):
+            item=QLabel(text);item.setWordWrap(True);self.crop_widgets.append((item,text));return item
+        layout.addWidget(label('保留笛卡尔边界内的原子（含边界），逐条处理断键。不会自动包含末端氢、扩大连通片段或执行能量优化。'))
+        grid=QGridLayout();layout.addLayout(grid)
+        grid.addWidget(label('坐标 / Å'),0,0);grid.addWidget(label('下界'),0,1);grid.addWidget(label('上界'),0,2)
+        self.crop_minimum=[];self.crop_maximum=[]
+        for row,axis in enumerate('XYZ',1):
+            grid.addWidget(QLabel(axis),row,0)
+            for column,fields in ((1,self.crop_minimum),(2,self.crop_maximum)):
+                field=QLineEdit();field.setAccessibleName(axis+(' 下界'if column==1 else' 上界'))
+                field.setMaxLength(40);grid.addWidget(field,row,column);fields.append(field)
+                field.textChanged.connect(lambda *_:self.crop_changed(reset=True))
+        row=QHBoxLayout();layout.addLayout(row)
+        def button(text,action):
+            item=QPushButton(text);item.setAutoDefault(False);item.clicked.connect(action)
+            self.crop_widgets.append((item,text));row.addWidget(item);return item
+        self.crop_all=button('读取整个分子边界',lambda:self.crop_bounds(False))
+        self.crop_selection=button('读取当前选区边界',lambda:self.crop_bounds(True))
+        layout.addWidget(label('断键处理'))
+        self.crop_table=QTableWidget(0,6);self.crop_table.setEditTriggers(QAbstractItemView.NoEditTriggers)
+        self.crop_table.setMinimumHeight(100);self.crop_table.setMaximumHeight(185)
+        self.crop_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeToContents)
+        self.crop_table.horizontalHeader().setSectionResizeMode(0,QHeaderView.Fixed);self.crop_table.setColumnWidth(0,230)
+        self.crop_table.horizontalHeader().setStretchLastSection(True);layout.addWidget(self.crop_table)
+        layout.addWidget(label('未封端原子：请明确填写形式电荷和未配对电子数。同一原子的多条断键共用一份最终状态。'))
+        self.crop_state_table=QTableWidget(0,3);self.crop_state_table.setEditTriggers(QAbstractItemView.NoEditTriggers)
+        self.crop_state_table.setMinimumHeight(75);self.crop_state_table.setMaximumHeight(145)
+        self.crop_state_table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch);layout.addWidget(self.crop_state_table)
+        row=QHBoxLayout();layout.addLayout(row)
+        self.crop_preview_button=button('预览裁切',self.preview_crop)
+        self.crop_cancel=button('取消预览',self.cancel_crop)
+        self.crop_status=label('请读取或填写边界，再预览断键和候选结构。');layout.addWidget(self.crop_status)
+        self.crop_canvas=MoleculeCanvas();self.crop_canvas.show_hydrogens=True;self.crop_canvas.setMinimumHeight(210)
+        self.crop_canvas.setInteractive(False);self.crop_canvas.setAccessibleName('裁切候选结构');layout.addWidget(self.crop_canvas)
+        layout.addWidget(label('新封端氢以橙色标记。候选视图只供审阅；原始分子在应用前保持不变。'))
+        self.crop_report=QPlainTextEdit();self.crop_report.setReadOnly(True);self.crop_report.setMinimumHeight(170)
+        self.crop_report.setAccessibleName('裁切影响记录');layout.addWidget(self.crop_report)
+        self.crop_ack=QCheckBox('已核对断键、移除定义和候选结构');self.crop_widgets.append((self.crop_ack,self.crop_ack.text()))
+        self.crop_ack.toggled.connect(self.crop_buttons);layout.addWidget(self.crop_ack)
+        row=QHBoxLayout();layout.addLayout(row)
+        self.crop_apply=button('应用裁切',self.apply_crop);button('关闭',self.hide)
+        self.crop_apply.setToolTip('Ctrl+Enter 应用已核对的候选结构；Esc 关闭并取消预览。')
+        self.crop_shortcuts=[]
+        for keys,action in [('Alt+P',self.preview_crop),('Ctrl+Return',self.apply_crop),
+                ('Ctrl+Z',lambda:self.workspace.page.history.move(-1)),('Ctrl+Shift+Z',lambda:self.workspace.page.history.move(1)),
+                ('Ctrl+Y',lambda:self.workspace.page.history.move(1))]:
+            shortcut=QShortcut(QKeySequence(keys),page);shortcut.setContext(Qt.WidgetWithChildrenShortcut)
+            shortcut.activated.connect(action);self.crop_shortcuts.append(shortcut)
+        s=self.workspace
+        for field in (s.total_charge,s.multiplicity,s.quantum_method,s.basis):field.textChanged.connect(self.refresh_crop)
+        for box in (s.engine,s.quantum_task):box.currentIndexChanged.connect(self.refresh_crop)
+        for field in (s.threads,s.quantum_max_steps):field.valueChanged.connect(self.refresh_crop)
+        s.quantumDraftChanged.connect(self.refresh_crop)
+        self.tabs.currentChanged.connect(self.crop_tab_changed)
+        self.translate_crop()
+
+    def crop_tab_changed(self,index):
+        if index!=self.tabs.indexOf(self.crop_scroll):self.cancel_crop()
+
+    def translate_crop(self):
+        self.tabs.setTabText(3,self.text('空间裁切'))
+        for item,text in self.crop_widgets:item.setText(self.text(text))
+        for axis,lower,upper in zip('XYZ',self.crop_minimum,self.crop_maximum):
+            lower.setAccessibleName(axis+self.text(' 下界'));upper.setAccessibleName(axis+self.text(' 上界'))
+        self.crop_canvas.setAccessibleName(self.text('裁切候选结构'));self.crop_report.setAccessibleName(self.text('裁切影响记录'))
+        self.crop_table.setHorizontalHeaderLabels([self.text(t)for t in ('保留端 / 移除端','连接类型','处理方式','H 键长 / Å','新 H 的 QM','端口')])
+        self.crop_state_table.setHorizontalHeaderLabels([self.text(t)for t in ('未封端原子','形式电荷','未配对电子数')])
+        for _,combo,_,qm in self.crop_fields:
+            for i in range(combo.count()):combo.setItemText(i,self.text(combo.itemData(i,Qt.UserRole+1)))
+            for i in range(qm.count()):qm.setItemText(i,self.text(('待指定','是','否')[i]))
+        for row,cut in enumerate(self.crop_cuts):self.crop_table.item(row,1).setText(self.crop_connection(cut))
+        if hasattr(self,'crop_status_source'):self.crop_status.setText(self.text(self.crop_status_source))
+        self.crop_canvas.language=self.workspace.wb.window.presentation.language
+        if self.crop_preview:self.render_crop_report(self.crop_preview)
+
+    def crop_controls(self):
+        return ([f.text()for f in self.crop_minimum+self.crop_maximum],
+            [(cut['inside_id'],cut['outside_id'],combo.currentData(),length.text(),qm.currentData())
+             for cut,combo,length,qm in self.crop_fields],
+            [(identity,charge.text(),radical.text())for identity,(charge,radical)in sorted(self.crop_states.items())])
+
+    def crop_identity(self):return (self.workspace.stamp(),self.workspace.quantum_draft(),self.crop_controls())
+
+    def crop_message(self,text):self.crop_status_source=text;self.crop_status.setText(self.text(text))
+
+    def clear_crop_candidate(self):
+        self.crop_prepared=None;self.crop_binding=None;self.crop_ack.setChecked(False)
+        self.crop_canvas.show_molecule({});self.crop_canvas.setVisible(False)
+        web=self.workspace.page.web
+        if web:web.page().runJavaScript('window.stopCropPreview&&window.stopCropPreview()')
+
+    def crop_changed(self,*_,reset=False):
+        if self.crop_updating:return
+        self.crop_generation+=1;self.clear_crop_candidate();self.crop_preview=None;self.crop_report.clear()
+        if reset:
+            self.crop_cuts=[];self.crop_fields=[];self.crop_states={};self.crop_table.setRowCount(0);self.crop_state_table.setRowCount(0)
+        self.crop_message('边界或处理方案已变化，请重新预览。');self.crop_buttons()
+
+    def cancel_crop(self):
+        self.crop_generation+=1;self.clear_crop_candidate();self.crop_preview=None;self.crop_report.clear()
+        self.crop_message('已取消预览，原分子保持不变。');self.crop_buttons()
+
+    def hideEvent(self,event):
+        if hasattr(self,'crop_apply'):self.cancel_crop()
+        super().hideEvent(event)
+
+    def refresh_crop(self,*_):
+        if not hasattr(self,'crop_apply'):return
+        stamp=self.workspace.stamp();draft=self.workspace.quantum_draft()
+        changed=self.crop_stamp is not None and (stamp!=self.crop_stamp or draft!=self.crop_quantum)
+        source_changed=stamp!=self.crop_stamp
+        self.crop_stamp=stamp;self.crop_quantum=copy.deepcopy(draft)
+        if changed:
+            self.crop_changed(reset=source_changed);self.crop_message('分子或计算设置已变化，请重新预览裁切。')
+        if self.workspace.page.model.atoms and not any(f.text()for f in self.crop_minimum+self.crop_maximum):self.crop_bounds(False)
+        self.crop_buttons()
+
+    def crop_bounds(self,selection):
+        try:
+            atoms=self.workspace.page.model.atoms;ids=(self.workspace.page.chemical_graph or {}).get('atom_ids',[])
+            selected=set(self.workspace.selected_ids())if selection else set(ids)
+            points=[[a.x,a.y,a.z]for i,a in zip(ids,atoms)if i in selected]
+            if not points:raise ValueError('请先载入分子并选择需要的原子')
+            self.crop_updating=True
+            try:
+                for axis in range(3):
+                    self.crop_minimum[axis].setText(format(min(p[axis]for p in points),'.17g'))
+                    self.crop_maximum[axis].setText(format(max(p[axis]for p in points),'.17g'))
+            finally:self.crop_updating=False
+            self.crop_changed(reset=True)
+        except ValueError as exc:self.workspace.wb.notice(str(exc))
+
+    def crop_buttons(self,*_):
+        occupied=self.crop_busy or bool(self.workspace.wb.pending) or self.workspace.wb.controller.busy()
+        current=self.crop_binding is not None and self.crop_binding==self.crop_identity()
+        self.crop_apply.setEnabled(not occupied and current and self.crop_prepared is not None and self.crop_ack.isChecked())
+        self.crop_preview_button.setEnabled(not occupied and bool(self.workspace.page.molblock))
+        self.crop_ack.setEnabled(not occupied and current and self.crop_prepared is not None)
+        self.crop_selection.setEnabled(bool(self.workspace.selected_ids()));self.crop_all.setEnabled(bool(self.workspace.page.molblock))
+
+    def crop_options(self):
+        try:lower=[float(f.text())for f in self.crop_minimum];upper=[float(f.text())for f in self.crop_maximum]
+        except ValueError as exc:raise ValueError('裁切边界须为三个有限的 Å 坐标，范围为 ±10000 Å')from exc
+        if any(not math.isfinite(v)or abs(v)>10000 for v in lower+upper):raise ValueError('裁切边界须为三个有限的 Å 坐标，范围为 ±10000 Å')
+        if any(a>b for a,b in zip(lower,upper)):raise ValueError('裁切下界不能大于上界')
+        actions=[];states=[]
+        for cut,combo,length,qm in self.crop_fields:
+            action=combo.currentData()
+            if action is None:continue
+            item=dict(port=cut['port'],action=action)
+            if action=='cap_hydrogen':
+                try:value=float(length.text())
+                except ValueError as exc:raise ValueError('裁切封端须明确指定 0.2–3 Å 键长和 QM 标记')from exc
+                if not math.isfinite(value)or not .2<=value<=3 or type(qm.currentData())is not bool:raise ValueError('裁切封端须明确指定 0.2–3 Å 键长和 QM 标记')
+                item.update(length_angstrom=value,qm=qm.currentData())
+            actions.append(item)
+        for identity,(charge,radical)in self.crop_states.items():
+            if not charge.text().strip()or not radical.text().strip():raise ValueError('裁切未封端原子须逐一明确电荷与自由基电子数')
+            try:c=int(charge.text());r=int(radical.text())
+            except ValueError as exc:raise ValueError('裁切未封端原子须逐一明确电荷与自由基电子数')from exc
+            if not -8<=c<=8 or not 0<=r<=8:raise ValueError('裁切未封端原子须逐一明确电荷与自由基电子数')
+            states.append(dict(atom_id=identity,formal_charge=c,radical_electrons=r))
+        return dict(mode='crop',phase='preview',minimum=lower,maximum=upper,boundary_actions=actions,atom_states=states)
+
+    def populate_crop_cuts(self,cuts):
+        if cuts==self.crop_cuts:return
+        self.crop_updating=True
+        try:
+            self.crop_cuts=copy.deepcopy(cuts);self.crop_fields=[];self.crop_table.setRowCount(len(cuts))
+            self.crop_states={};self.crop_state_table.setRowCount(0)
+            for row,cut in enumerate(cuts):
+                connection=cut['connection'];kind=connection['kind']
+                item=QTableWidgetItem(self.crop_atom(cut['inside_id'],compact=True)+' / '+self.crop_atom(cut['outside_id'],compact=True))
+                item.setToolTip(self.crop_atom(cut['inside_id'])+' / '+self.crop_atom(cut['outside_id']));self.crop_table.setItem(row,0,item)
+                self.crop_table.setItem(row,1,QTableWidgetItem(self.crop_connection(cut)))
+                combo=QComboBox();choices=[('芳香切边暂不支持'if kind=='aromatic'else'待处理',None)]
+                if is_covalent_single(connection):choices.append(('以普通氢封端','cap_hydrogen'))
+                if kind in ('dative','zero'):choices.append(('解除连接','detach'))
+                if kind!='aromatic':choices.append(('保留未封端状态','open'))
+                for text,value in choices:combo.addItem(self.text(text),value);combo.setItemData(combo.count()-1,text,Qt.UserRole+1)
+                length=QLineEdit();length.setMaxLength(24);qm=QComboBox()
+                for text,value in [('待指定',None),('是',True),('否',False)]:qm.addItem(self.text(text),value)
+                self.crop_table.setCellWidget(row,2,combo);self.crop_table.setCellWidget(row,3,length);self.crop_table.setCellWidget(row,4,qm)
+                self.crop_table.setItem(row,5,QTableWidgetItem(str(cut['port']+1)))
+                self.crop_fields.append((cut,combo,length,qm));length.setEnabled(False);qm.setEnabled(False)
+                combo.currentIndexChanged.connect(self.crop_policy_changed);length.textChanged.connect(self.crop_changed);qm.currentIndexChanged.connect(self.crop_changed)
+        finally:self.crop_updating=False
+
+    def crop_connection(self,cut):
+        connection=cut['connection'];kind=connection['kind']
+        return self.text({'dative':'配位连接','zero':'零阶连接','aromatic':'芳香键'}.get(kind,'共价键'))+' '+str(connection['order'])+(' '+cut['a_id']+' → '+cut['b_id']if kind=='dative'else'')
+
+    def crop_atom(self,identity,compact=False):
+        ids=(self.workspace.page.chemical_graph or {}).get('atom_ids',[])
+        if identity not in ids:return identity
+        index=ids.index(identity);a=self.workspace.page.model.atoms[index]
+        return f'{index+1} {a.name} ({a.element})'+(''if compact else f' [{identity}]')
+
+    def crop_policy_changed(self,*_):
+        previous={i:(c.text(),r.text())for i,(c,r)in self.crop_states.items()};hosts=[]
+        for cut,combo,length,qm in self.crop_fields:
+            cap=combo.currentData()=='cap_hydrogen';length.setEnabled(cap);qm.setEnabled(cap)
+            if combo.currentData()in ('open','detach')and cut['inside_id']not in hosts:hosts.append(cut['inside_id'])
+        self.crop_state_table.setRowCount(len(hosts));self.crop_states={}
+        for row,identity in enumerate(hosts):
+            self.crop_state_table.setItem(row,0,QTableWidgetItem(self.crop_atom(identity)))
+            fields=[]
+            for column in (1,2):
+                field=QLineEdit();field.setMaxLength(4);field.setText(previous.get(identity,('',''))[column-1])
+                self.crop_state_table.setCellWidget(row,column,field);fields.append(field);field.textChanged.connect(self.crop_changed)
+            self.crop_states[identity]=tuple(fields)
+        self.crop_changed()
+
+    def preview_crop(self):
+        if self.crop_busy or not self.workspace.fragment_ready():return
+        try:
+            edit=self.crop_options();request=self.workspace.current_request('model_info');request['operation']='model_geometry';request['structure_transform']=edit
+            self.clear_crop_candidate();binding=copy.deepcopy(self.crop_identity());generation=self.crop_generation
+            self.crop_busy=True;self.crop_message('正在检查断键与候选结构…');self.crop_buttons()
+            def calculate():
+                try:
+                    response=core.chemical_request('model_geometry',**{k:v for k,v in request.items()if k!='operation'})
+                    preview=response['crop_preview'];candidate=None
+                    if preview['ready']:
+                        apply=copy.deepcopy(request);apply['structure_transform'].update(phase='apply',preview_digest=preview['preview_digest'])
+                        candidate=core.chemical_request('model_geometry',**{k:v for k,v in apply.items()if k!='operation'})
+                    return dict(preview=preview,candidate=candidate)
+                except Exception as exc:return dict(error=str(exc))
+            def received(value):
+                self.crop_busy=False
+                if generation!=self.crop_generation or binding!=self.crop_identity()or not self.isVisible():
+                    self.crop_message('分子、计算设置或处理方案已变化，未采用旧预览。');self.crop_buttons();return
+                if 'error'in value:self.crop_message(value['error']);self.crop_buttons();return
+                preview=value['preview'];self.populate_crop_cuts(preview['cut_bonds']);self.crop_preview=preview
+                # The first inspection discovers cut controls; their explicit blank defaults are now part of the binding.
+                self.crop_binding=copy.deepcopy(self.crop_identity())
+                if preview['ready']:
+                    try:self.crop_prepared=self.workspace.prepare_commit(value['candidate'])
+                    except ValueError as exc:self.crop_prepared=None;self.crop_message(str(exc))
+                    else:self.crop_message('候选结构已就绪，请核对影响记录后应用。')
+                    candidate=preview['candidate'];caps={c['atom_id']for c in preview['caps']}
+                    self.crop_canvas.setVisible(True);self.crop_canvas.show_molecule(candidate,[i for i,v in enumerate(candidate['atom_ids'])if v in caps],
+                        [i for i,v in enumerate(candidate['atom_ids'])if v in candidate['frozen_atom_ids']]);self.crop_canvas.fit_molecule()
+                    web=self.workspace.page.web
+                    if web:
+                        data=dict(stamp=self.workspace.stamp()[1],document_token=self.workspace.page._document_token,
+                            candidate=candidate,cap_ids=sorted(caps),minimum=preview['minimum'],maximum=preview['maximum'],label=self.text('裁切候选结构'))
+                        web.page().runJavaScript('window.showCropPreview&&window.showCropPreview('+json.dumps(data,ensure_ascii=False,allow_nan=False)+')')
+                else:self.crop_message('芳香切边暂不支持，请保留完整芳环或调整裁切边界。'
+                    if any(c['connection']['kind']=='aromatic'for c in preview['cut_bonds'])else preview['candidate_error']or'请明确每条切边及未封端原子的化学状态')
+                self.render_crop_report(preview);self.crop_buttons()
+            if self.workspace.wb.async_call(calculate,received)is None:self.crop_busy=False;self.crop_buttons()
+        except (ValueError,KeyError,TypeError)as exc:self.crop_message(str(exc));self.workspace.wb.notice(str(exc))
+
+    def render_crop_report(self,preview):
+        lines=[]
+        def show(label,value):
+            lines.append(self.text(label))
+            if isinstance(value,list)and all(isinstance(i,str)for i in value):lines.extend(self.crop_atom(i)for i in value)
+            else:lines.append(json.dumps(value,ensure_ascii=False,allow_nan=False,indent=2))
+            lines.append('')
+        for label,key in [('保留原子','kept_atom_ids'),('移除原子','removed_atom_ids'),('断键记录','cut_bonds'),
+                ('明确采用的断键处理','boundary_actions'),('未封端原子的最终状态','atom_states'),('新增封端氢','caps'),
+                ('移除的冻结标记','removed_frozen_atom_ids'),('移除的 QM 标记','removed_qm_atom_ids'),
+                ('移除的约束','lost_constraints'),('保留的约束','retained_constraints'),('保留约束的当前偏差','retained_constraint_observations'),
+                ('受影响的几何位点','affected_geometry_centers'),('几何位点的前后变化','geometry_center_changes'),
+                ('受影响的立体绘图偏好','affected_stereo_preferences'),('移除的立体中心','removed_stereocenters'),
+                ('移除的双键立体定义','removed_double_bond_stereo'),('保留原子的价态变化','atom_state_changes'),
+                ('保留原子的 CIP 变化','atom_CIP_changes'),('保留双键的构型变化','double_bond_stereo_changes'),
+                ('原片段来源记录','lineage_before'),('裁切后片段来源记录','lineage_after')]:show(label,preview.get(key,[]))
+        if self.crop_prepared and not self.crop_prepared['no_change']:
+            lines.extend([self.text('保存与撤销容量'),self.text('保留历史点')+': '+str(len(self.crop_prepared['history']['states'])),
+                self.text('将移除的旧历史点')+': '+str(self.crop_prepared['dropped_history']),
+                self.text('完整档案字节')+': '+str(self.crop_prepared['archive_bytes']),''])
+        lines.append(self.text('应用后需重新明确总电荷和自旋；原扫描及 NEB 设置会清除，旧计算文件保持原样。'
+            if preview['removed_atom_ids']else'范围包含整个分子，未产生裁切编辑。'))
+        self.crop_report.setPlainText('\n'.join(lines))
+
+    def apply_crop(self):
+        if not self.crop_ack.isChecked()or self.crop_prepared is None:return
+        if self.crop_binding!=self.crop_identity():self.crop_changed();self.crop_message('分子或计算设置已变化，请重新预览裁切。');return
+        if not self.workspace.fragment_ready():return
+        result=self.crop_prepared['result'];no_change=self.crop_prepared['no_change']
+        if self.workspace.commit(result)is False:return
+        self.cancel_crop();self.crop_message('范围包含整个分子，未产生裁切编辑。'if no_change else'裁切已应用，可撤销或保存；当前几何尚未优化。')
 
     def target_changed(self,*_):
         if not self.updating_target:self.target_dirty=True
@@ -508,6 +807,7 @@ class GeometryDialog(QDialog):
     def refresh(self):
         self.refresh_transform()
         self.refresh_order()
+        self.refresh_crop()
         current_ids=(self.workspace.page.chemical_graph or {}).get('atom_ids',[])
         if self.locked_definition and any(i not in current_ids for i in self.locked_definition[1]):
             self.lock_definition.setChecked(False)

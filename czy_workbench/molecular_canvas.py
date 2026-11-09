@@ -203,8 +203,32 @@ class MoleculeCanvas(QGraphicsView):
 
     def wheelEvent(self,event):
         if self.press and 'group_ids' in self.press:self.cancel_gesture()
-        factor=1.2 if event.angleDelta().y()>0 else 1/1.2
-        if .08<self.transform().m11()*factor<8:self.scale(factor,factor);self.zoomed=True
+        delta=event.angleDelta().y()
+        if not delta:event.ignore();return
+        current=self.transform().m11()
+        target=current*(1.2 if delta>0 else 1/1.2)
+        # Fit-to-view can start outside the manual range. Always allow the
+        # user to move back towards that range without jumping the camera.
+        if current>0 and (delta>0 and current<8 or delta<0 and current>.08):
+            factor=(min(target,8)if delta>0 else max(target,.08))/current
+            # Use this wheel's viewport position. AnchorUnderMouse depends on
+            # the last mouse move and can lose the inspected atom in an
+            # embedded read-only view or when wheel events arrive first.
+            point=event.position().toPoint();before=self.mapToScene(point)
+            anchor=self.transformationAnchor();self.setTransformationAnchor(QGraphicsView.NoAnchor)
+            self.zoomed=True
+            # Leave camera room on both axes. A tightly fitted scene otherwise
+            # recenters the axis that still fits, pushing edge atoms away.
+            view=self.mapToScene(self.viewport().rect()).boundingRect()
+            self.scene().setSceneRect(self.scene().sceneRect().united(
+                view.adjusted(-view.width(),-view.height(),view.width(),view.height())))
+            self.scale(factor,factor)
+            offset=self.mapToScene(self.viewport().rect().center())-self.mapToScene(point)
+            self.centerOn(before+offset)
+            actual=self.mapFromScene(before)
+            self.horizontalScrollBar().setValue(self.horizontalScrollBar().value()+actual.x()-point.x())
+            self.verticalScrollBar().setValue(self.verticalScrollBar().value()+actual.y()-point.y())
+            self.setTransformationAnchor(anchor)
         event.accept()
 
     def hit(self,point):

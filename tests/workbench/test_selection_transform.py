@@ -858,7 +858,398 @@ class ReorderSettings(unittest.TestCase):
             self.assertEqual(saved,json.dumps(bad,sort_keys=True))
 
 
+class QuantumDraftCustody(unittest.TestCase):
+    def validate(self,value,**kw):
+        from czy_workbench.molecular_quantum import validate_quantum_draft
+        return validate_quantum_draft(value,engines=['pyscf','cp2k','orca'],tasks=['sp','scan','neb'],**kw)
+
+    def test_unfinished_text_and_all_passive_options_are_lossless_independent_copies(self):
+        value=dict(engine='cp2k',task='scan',charge_text='-',multiplicity_text=' ',method='自定义 '+('m'*257),
+            basis='',threads=2,max_steps=1987,options=dict(scan=dict(values=[1.0,2.0]),run_time_limit_minutes=90))
+        result=self.validate(value,complete=True);self.assertEqual(value,result)
+        result['options']['scan']['values'][0]=99;self.assertEqual([1.,2.],value['options']['scan']['values'])
+        self.assertEqual({},self.validate({}))
+        with self.assertRaises(ValueError):self.validate({},complete=True)
+
+    def test_malformed_or_nonfinite_drafts_refuse_without_scientific_normalization(self):
+        values=[None,[],{'unknown':0},{'engine':'unknown'},{'task':'irc'},{'threads':True},
+            {'threads':65},{'max_steps':2001},{'charge_text':0},{'basis':'x'*32768},{'options':[]},
+            {'options':{'value':float('nan')}},{'options':{'value':(1,2)}},{'options':{1:'key'}}]
+        for value in values:
+            with self.subTest(value=str(value)[:80]):
+                with self.assertRaises(ValueError):self.validate(value)
+
+
+class CanvasZoom(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from PySide6.QtWidgets import QApplication
+        cls.app=QApplication.instance()or QApplication([])
+
+    def wheel(self,canvas,delta,point=None):
+        from PySide6.QtCore import QPoint,QPointF,Qt
+        from PySide6.QtGui import QWheelEvent
+        if point is None:point=canvas.viewport().rect().center()
+        event=QWheelEvent(QPointF(point),QPointF(canvas.viewport().mapToGlobal(point)),QPoint(),QPoint(0,delta),Qt.NoButton,Qt.NoModifier,Qt.ScrollUpdate,False)
+        self.app.sendEvent(canvas.viewport(),event)
+
+    def test_large_fitted_molecule_can_zoom_back_into_the_manual_range(self):
+        for shape in ('horizontal','L'):
+            with self.subTest(shape=shape):self.inspect_fitted_shape(shape)
+
+    def inspect_fitted_shape(self,shape):
+        from czy_workbench.molecular_canvas import MoleculeCanvas
+        canvas=MoleculeCanvas();canvas.resize(500,240);canvas.show()
+        layout=[[float(i),0.]for i in range(251)]if shape=='horizontal'else[[float(i//2),0.]if i%2 else[0.,float(i//2)]for i in range(251)]
+        graph=dict(atom_ids=['zoom-'+str(i)for i in range(251)],atoms=[dict(element='He',x=float(i),y=0.,z=0.)for i in range(251)],layout2d=layout,bonds=[])
+        canvas.show_molecule(graph);self.app.processEvents();canvas.fit_molecule();before=canvas.transform().m11()
+        self.assertLess(before,.08)
+        # A read-only embedded preview must keep the atom under the wheel,
+        # including when no preceding mouse-move reached the viewport.
+        from PySide6.QtWidgets import QGraphicsEllipseItem,QGraphicsSimpleTextItem
+        canvas.setInteractive(False)
+        center=canvas.viewport().rect().center()
+        atoms=[item for item in canvas.scene().items()if isinstance(item,QGraphicsEllipseItem)]
+        atom=min(atoms,key=lambda item:(canvas.mapFromScene(item.sceneBoundingRect().center())-center).manhattanLength())
+        point=canvas.mapFromScene(atom.sceneBoundingRect().center())
+        for _ in range(20):
+            self.wheel(canvas,120,point);self.app.processEvents()
+            actual=canvas.mapFromScene(atom.sceneBoundingRect().center())
+            self.assertTrue(canvas.viewport().rect().contains(actual),'zoom lost the inspected atom')
+            self.assertLessEqual((actual-point).manhattanLength(),2,'wheel position must anchor the inspected atom')
+            point=actual
+        labels=[item for item in canvas.scene().items()if isinstance(item,QGraphicsSimpleTextItem)and item.data(0)==atom.data(0)and item.text()=='He']
+        self.assertEqual(len(labels),1)
+        self.assertGreater(canvas.transform().m11()*labels[0].boundingRect().height(),12)
+        self.assertGreater(canvas.transform().m11(),before)
+        self.assertEqual(graph,canvas.draw_data[0]);canvas.close()
+
+    def test_overlarge_fit_can_zoom_out_and_horizontal_scroll_does_not_zoom(self):
+        from PySide6.QtGui import QTransform
+        from czy_workbench.molecular_canvas import MoleculeCanvas
+        canvas=MoleculeCanvas();canvas.setTransform(QTransform.fromScale(16.,16.));self.wheel(canvas,-120)
+        self.assertLess(canvas.transform().m11(),16.);before=canvas.transform();canvas.press=dict(group_ids=['pending'])
+        self.wheel(canvas,0)
+        self.assertEqual(before,canvas.transform());self.assertIsNone(canvas.press);canvas.close()
+
+
+class HistoryElectronicCustody(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from PySide6.QtWidgets import QApplication
+        cls.app=QApplication.instance()or QApplication([])
+
+    def history(self):
+        from types import SimpleNamespace
+        from PySide6.QtWidgets import QWidget,QLineEdit
+        from czy_workbench.ui import AtomModel
+        from czy_workbench.desktop import StructureHistory
+        from czy_workbench.molecular_quantum import validate_quantum_draft
+        page=QWidget();page.model=AtomModel(page)
+        page.model.replace([core.Atom(1,1,'H1','H','UNIT','A','1',0.,0.,0.)])
+        page.smiles=QLineEdit('[H]',page);page.source=None;page.molblock=None;page.chemical_graph=None
+        page._document_token=0;page.render=lambda:None
+        draft=dict(engine='pyscf',task='sp',charge_text='0',multiplicity_text='2',method='HF',basis='sto-3g',threads=2,max_steps=33,options={})
+        current={'draft':copy.deepcopy(draft)};notices=[]
+        def restore(value):current['draft']=validate_quantum_draft(value,complete=True)
+        studio=SimpleNamespace(quantum_draft=lambda:copy.deepcopy(current['draft']),restore_quantum_draft=restore,
+            check_quantum_draft=lambda value,complete=False:validate_quantum_draft(value,complete=complete),
+            order_options_for=lambda graph:None,cancel_drawing=lambda:None,refresh=lambda:None)
+        page.workbench=SimpleNamespace(molecular_workspace=studio,notice=notices.append)
+        history=StructureHistory(page);page.history=history
+        return page,history,current,draft,notices
+
+    def test_later_edit_draft_survives_entering_a_quantum_checkpoint_and_redo(self):
+        page,history,current,original,notices=self.history();history.record(quantum_draft=original)
+        page.model.atoms[0].x=.5;page.model.geometryChanged.emit()
+        checkpoint=copy.deepcopy(original);checkpoint['method']='PBE';current['draft']=checkpoint;history.record(quantum_draft=checkpoint)
+        before=history.capture();page.model.atoms[0].name='later-label';page.model.geometryChanged.emit();later=history.capture()
+        self.assertNotIn('quantum_draft',history.entries[history.position][1])
+        edited=copy.deepcopy(checkpoint);edited.update(method='B3LYP',basis='def2-svp',charge_text='-',multiplicity_text=' ');edited['options']=dict(run_time_limit_minutes=92)
+        current['draft']=copy.deepcopy(edited);history.move(-1)
+        self.assertEqual(before,history.capture());self.assertEqual(checkpoint,current['draft'])
+        history.move(1);self.assertEqual(later,history.capture());self.assertEqual(edited,current['draft']);self.assertEqual([],notices)
+        page.close()
+
+    def test_plain_history_keeps_legacy_live_draft_behavior(self):
+        page,history,current,original,notices=self.history()
+        page.model.atoms[0].x=1.;page.model.geometryChanged.emit();edited=copy.deepcopy(original);edited['method']='user-draft';current['draft']=edited
+        history.move(-1);self.assertEqual(edited,current['draft']);history.move(1);self.assertEqual(edited,current['draft'])
+        self.assertTrue(all('quantum_draft'not in state for _,state,_ in history.entries));self.assertEqual([],notices);page.close()
+
+    def test_QM_only_edit_requires_a_real_unsaved_replacement_decision(self):
+        from unittest.mock import patch
+        from PySide6.QtCore import Qt
+        from PySide6.QtWidgets import QMessageBox
+        page,history,_,_,_=self.history();geometry=history.geometry_signature();before=history.capture()
+        self.assertFalse(history.dirty)
+        self.assertTrue(page.model.setData(page.model.index(0,0),Qt.Checked,Qt.CheckStateRole))
+        changed=history.capture()
+        with patch('czy_workbench.desktop.QMessageBox.question',return_value=QMessageBox.Cancel)as question:
+            self.assertFalse(history.confirm_replace(),'a changed saved QM region must require a replacement decision')
+            question.assert_called_once();self.assertEqual(question.call_args.args[-1],QMessageBox.Cancel)
+        with patch('czy_workbench.desktop.QMessageBox.question',return_value=QMessageBox.Discard)as question:
+            self.assertTrue(history.confirm_replace());question.assert_called_once()
+        self.assertTrue(history.dirty);self.assertEqual(changed,history.capture())
+        self.assertEqual(geometry,history.geometry_signature(),'QM selection must stay separate from geometry/whole-molecule energy identity')
+        self.assertNotEqual(before['atoms'][0]['qm'],changed['atoms'][0]['qm']);page.close()
+
+    def test_saved_QM_mask_tracks_undo_redo_and_reverted_edits(self):
+        from PySide6.QtCore import Qt
+        page,history,_,_,_=self.history()
+        self.assertTrue(page.model.setData(page.model.index(0,0),Qt.Checked,Qt.CheckStateRole));history.mark_saved()
+        self.assertFalse(history.dirty);history.move(-1)
+        self.assertFalse(page.model.atoms[0].qm);self.assertTrue(history.dirty)
+        history.move(1);self.assertTrue(page.model.atoms[0].qm);self.assertFalse(history.dirty)
+        self.assertTrue(page.model.setData(page.model.index(0,0),Qt.Unchecked,Qt.CheckStateRole));self.assertTrue(history.dirty)
+        self.assertTrue(page.model.setData(page.model.index(0,0),Qt.Checked,Qt.CheckStateRole));self.assertFalse(history.dirty);page.close()
+
+    def test_reset_accepts_a_loaded_QM_mask_and_empty_documents_stay_clean(self):
+        from PySide6.QtCore import Qt
+        from unittest.mock import patch
+        page,history,_,_,_=self.history();page.model.atoms[0].qm=True;history.reset()
+        self.assertFalse(history.dirty)
+        self.assertTrue(page.model.setData(page.model.index(0,0),Qt.Unchecked,Qt.CheckStateRole));self.assertTrue(history.dirty)
+        page.model.replace([]);history.reset()
+        with patch('czy_workbench.desktop.QMessageBox.question')as question:
+            self.assertFalse(history.dirty);self.assertTrue(history.confirm_replace());question.assert_not_called()
+        page.close()
+
+    def test_save_binding_does_not_acknowledge_coordinate_or_QM_edits(self):
+        from PySide6.QtCore import Qt
+        page,history,_,_,_=self.history()
+        self.assertTrue(page.model.setData(page.model.index(0,0),Qt.Checked,Qt.CheckStateRole))
+        self.assertTrue(page.model.setData(page.model.index(0,7),1.,Qt.EditRole))
+        binding=history.save_binding();self.assertTrue(history.dirty)
+        binding['quantum_draft']['basis']='owned copy'
+        self.assertNotEqual(binding['quantum_draft'],history.save_binding()['quantum_draft'])
+        self.assertTrue(page.model.setData(page.model.index(0,0),Qt.Unchecked,Qt.CheckStateRole))
+        self.assertTrue(history.dirty,'reading a save binding must not acknowledge the changed coordinates')
+        self.assertTrue(page.model.setData(page.model.index(0,0),Qt.Checked,Qt.CheckStateRole));history.mark_saved()
+        self.assertFalse(history.dirty);page.close()
+
+
+class HistoryTransport(unittest.TestCase):
+    def test_checked_compression_preserves_the_complete_inner_history(self):
+        from czy_workbench.molecular_fragments import encode_crop_history,decode_crop_history
+        value=dict(schema_version=1,position=0,states=[dict(text='科研记录'*1000),dict(text='unchanged')])
+        packed=encode_crop_history(value)
+        self.assertLess(len(packed['data']),len(json.dumps(value)));self.assertEqual(value,decode_crop_history(packed));self.assertEqual(value,decode_crop_history(value))
+        for key,changed in [('sha256','0'*64),('uncompressed_bytes',True),('data','bad%data'),('encoding','unknown'),('extra',1)]:
+            bad=dict(packed);bad[key]=changed
+            with self.subTest(key=key):
+                with self.assertRaises(ValueError):decode_crop_history(bad)
+
+    def test_nonfinite_compressed_data_and_decompression_bombs_refuse(self):
+        import base64,gzip,hashlib
+        from czy_workbench.molecular_fragments import decode_crop_history,encode_crop_history,HISTORY_BYTES
+        for raw,size in [(b'{"schema_version":1,"x":NaN}',27),(b'x'*(HISTORY_BYTES+1),1)]:
+            value=dict(schema_version=2,encoding='gzip-base64-json',sha256=hashlib.sha256(raw).hexdigest(),
+                uncompressed_bytes=len(raw)if size==27 else size,data=base64.b64encode(gzip.compress(raw,mtime=0)).decode())
+            with self.assertRaises(ValueError):decode_crop_history(value)
+        with self.assertRaisesRegex(ValueError,'32 MiB'):encode_crop_history(dict(schema_version=1,text='x'*HISTORY_BYTES))
+
+
+class PortableCropDocument(unittest.TestCase):
+    @staticmethod
+    def digest(value):
+        import hashlib
+        return hashlib.sha256(json.dumps(value,ensure_ascii=False,allow_nan=False,sort_keys=True).encode()).hexdigest()
+
+    @staticmethod
+    def state(graph,quantum):
+        return dict(atoms=copy.deepcopy(graph['atoms']),source=None,molblock=graph['molblock'],
+            chemical_graph=copy.deepcopy(graph),smiles=graph['smiles'],quantum_draft=copy.deepcopy(quantum))
+
+    @staticmethod
+    def source(graph):
+        request=StructureReorder.request(graph,graph['atom_ids']);request.pop('structure_transform');request['operation']='model_info'
+        return request
+
+    def crop(self,graph,quantum,**options):
+        from czy_workbench.molecular_backend import execute
+        options.setdefault('actions',CartesianCrop.cap(qm=True))
+        request=CartesianCrop.request(graph,**options);preview=execute(request)['crop_preview'];self.assertTrue(preview['ready'],preview['candidate_error'])
+        request['structure_transform'].update(phase='apply',preview_digest=preview['preview_digest']);result=execute(request)
+        result['coordinate_provenance']['source_quantum_context']=dict(schema_version=1,source_sha256=preview['source_sha256'],quantum=copy.deepcopy(quantum))
+        last=copy.deepcopy(quantum);last['charge_text']='';last['multiplicity_text']=''
+        for k in ('scan','scan_atom_ids','neb'):last['options'].pop(k,None)
+        state=self.state(result,last);state['crop_receipt']=dict(source_sha256=preview['source_sha256'],preview_digest=preview['preview_digest'],source_quantum_sha256=self.digest(quantum))
+        return state
+
+    def document(self):
+        graph=CartesianCrop.ethane();quantum=dict(engine='pyscf',task='scan',charge_text='0',multiplicity_text='1',method='HF',basis='sto-3g',threads=2,max_steps=33,
+            options=dict(run_time_limit_minutes=90,scan=dict(kind='B',atom_indices=[0,1],values=[1.54,1.6]),scan_atom_ids=graph['atom_ids'][:2]))
+        first=self.state(graph,quantum);last=self.crop(graph,quantum)
+        return self.at([first,last],1)
+
+    def at(self,states,position):
+        current=states[position];graph=current['chemical_graph']
+        projected=copy.deepcopy(graph);projected['atoms']=copy.deepcopy(current['atoms'])
+        return dict(kind='molcpmpass_molecule',schema_version=1,coordinate_unit='angstrom',source='',molecule=self.source(projected),
+            qm_atom_ids=[i for i,a in zip(graph['atom_ids'],current['atoms'])if a['qm']],quantum=copy.deepcopy(current['quantum_draft']),
+            crop_history=dict(schema_version=1,position=position,states=copy.deepcopy(states)))
+
+    def capacity_document(self):
+        from rdkit import Chem
+        from czy_workbench.molecular_backend import describe
+        rw=Chem.RWMol();conf=Chem.Conformer(500)
+        for n in range(500):
+            a=Chem.Atom('He');a.SetNoImplicit(True);a.SetProp('_MolCpmpassId','history-capacity-'+str(n));rw.AddAtom(a);conf.SetAtomPosition(n,[float(n-250),0.,0.])
+        rw.AddConformer(conf);Chem.SanitizeMol(rw);graph=describe(rw.GetMol());graph['preparation_state']='existing_geometry'
+        q=dict(engine='pyscf',task='sp',charge_text='0',multiplicity_text='1',method='HF',basis='sto-3g',threads=2,max_steps=33,options={})
+        return self.at([self.state(graph,q),self.crop(graph,q,minimum=[-1000.]*3,maximum=[0.,1000.,1000.],actions=[])],1)
+
+    def read(self,document):
+        from czy_workbench.molecular_backend import execute
+        before=copy.deepcopy(document);result=execute(dict(operation='model_document',document=document));self.assertEqual(before,document);return result
+
+    @chemical_runtime_test
+    def test_actual_crop_history_reconstructs_and_worker_roundtrip_is_lossless(self):
+        document=self.document();parsed=self.read(document)
+        self.assertEqual(document['crop_history'],parsed['crop_history']);self.assertEqual(1,parsed['restorable_crop_origins'])
+        self.assertEqual('CH4',parsed['molecule']['properties']['formula'])
+        worker=core.chemical_request('model_document',document=document);self.assertEqual(parsed,worker)
+        self.assertEqual(self.read(self.at(document['crop_history']['states'],0))['molecule']['properties']['formula'],'C2H6')
+
+    @chemical_runtime_test
+    def test_interleaved_reorder_multiple_crops_and_later_live_settings_keep_original_context(self):
+        from czy_workbench.molecular_backend import execute
+        document=self.document();states=document['crop_history']['states'];graph=states[-1]['chemical_graph']
+        graph=execute(StructureReorder.request(graph,list(reversed(graph['atom_ids']))))
+        states.append(self.state(graph,states[-1]['quantum_draft']));self.read(self.at(states,2))
+        states.append(self.crop(graph,states[-1]['quantum_draft']));parsed=self.read(self.at(states,3))
+        self.assertEqual(2,parsed['restorable_crop_origins']);self.assertEqual(4,len(parsed['crop_history']['states']))
+        states[0]['quantum_draft']['method']='edited after Undo'
+        parsed=self.read(self.at(states,0));self.assertEqual('edited after Undo',parsed['crop_history']['states'][0]['quantum_draft']['method'])
+        self.assertEqual('HF',parsed['crop_history']['states'][1]['chemical_graph']['coordinate_provenance']['source_quantum_context']['quantum']['method'])
+
+    @chemical_runtime_test
+    def test_tampered_source_state_context_receipt_and_current_position_are_refused(self):
+        document=self.document()
+        def fail(change):
+            bad=copy.deepcopy(document);change(bad)
+            with self.assertRaises((ValueError,KeyError,TypeError)):self.read(bad)
+        for change in [lambda d:d['crop_history'].update(position=True),lambda d:d['crop_history'].update(extra=1),
+            lambda d:d['crop_history']['states'][0]['chemical_graph']['atom_ids'].__setitem__(0,'different'),
+            lambda d:d['crop_history']['states'][0]['atoms'][0].__setitem__('x',True),
+            lambda d:d['crop_history']['states'][0]['chemical_graph']['properties'].__setitem__('formula','wrong'),
+            lambda d:d['crop_history']['states'][0]['chemical_graph'].__setitem__('coordinate_provenance','not-an-object'),
+            lambda d:d['crop_history']['states'][0]['chemical_graph'].__setitem__('atoms',None),
+            lambda d:d['crop_history']['states'][0]['chemical_graph'].__setitem__('preparation_state',{}),
+            lambda d:d['crop_history']['states'][0]['chemical_graph'].__setitem__('geometry_edit',[]),
+            lambda d:d['crop_history']['states'][1]['crop_receipt'].__setitem__('preview_digest','0'*64),
+            lambda d:d['crop_history']['states'][1]['crop_receipt'].__setitem__('source_quantum_sha256','0'*64),
+            lambda d:d['crop_history']['states'][1]['chemical_graph']['coordinate_provenance']['source_quantum_context'].__setitem__('source_sha256','0'*64),
+            lambda d:d['crop_history']['states'][1].__setitem__('unknown',1),
+            lambda d:d['quantum'].__setitem__('charge_text','9'),lambda d:d['molecule']['coordinates'][0].__setitem__(0,-9),
+            lambda d:d.__setitem__('qm_atom_ids',[])]:fail(change)
+
+    @chemical_runtime_test
+    def test_retained_empty_state_and_pruned_origin_are_explicit_bounded_history(self):
+        document=self.document();states=document['crop_history']['states'];empty=dict(atoms=[],source=None,molblock=None,chemical_graph=None,smiles='')
+        parsed=self.read(self.at([empty]+states,2));self.assertEqual([],parsed['crop_history']['states'][0]['atoms'])
+        # A prior state evicted by the unchanged history budget remains historical,
+        # while the still-retained crop source and historical quantum context are checked.
+        states.append(self.state(states[-1]['chemical_graph'],states[-1]['quantum_draft']))
+        parsed=self.read(self.at(states[1:],1));self.assertEqual(0,parsed['restorable_crop_origins']);self.assertEqual(1,parsed['historical_crop_origins'])
+
+    @chemical_runtime_test
+    def test_large_serialized_document_and_real_crop_reply_quotas_refuse(self):
+        document=self.document();document['source']='x'*(16*1024*1024)
+        with self.assertRaisesRegex(ValueError,'16 MiB'):self.read(document)
+        graph=CartesianCrop.ethane();graph['coordinate_provenance']['padding']=''
+        request=CartesianCrop.request(graph,actions=CartesianCrop.cap())
+        room=16*1024*1024-len(json.dumps(request,ensure_ascii=False,allow_nan=False,sort_keys=True).encode())
+        request['coordinate_provenance']['padding']='x'*(room-64)
+        from czy_workbench.molecular_backend import execute
+        with self.assertRaisesRegex(ValueError,'16 MiB'):execute(request)
+
+    @chemical_runtime_test
+    def test_actual500source_archive_reconstructs_without_quantum_execution(self):
+        document=self.capacity_document();parsed=self.read(document)
+        self.assertEqual(500,len(parsed['crop_history']['states'][0]['atoms']));self.assertEqual(251,len(parsed['molecule']['atoms']))
+        self.assertTrue(all(a['element']=='He'for a in parsed['molecule']['atoms']))
+        self.assertEqual(500,len(self.read(self.at(document['crop_history']['states'],0))['molecule']['atoms']))
+        from czy_workbench.molecular_fragments import encode_crop_history
+        states=document['crop_history']['states'];last=states[-1]
+        for n in range(46):
+            state=copy.deepcopy(last);state.pop('crop_receipt',None);state['atoms'][0]['qm']=bool(n%2);states.append(state)
+        expanded=self.at(states,47)
+        with self.assertRaisesRegex(ValueError,'16 MiB'):self.read(expanded)
+        expanded['crop_history']=encode_crop_history(expanded['crop_history']);decoded=self.read(expanded)
+        self.assertEqual(48,len(decoded['crop_history']['states']));self.assertEqual(states,decoded['crop_history']['states'])
+
+    @chemical_runtime_test
+    def test_isotope_stereo_dative_geometry_definitions_and_lineage_survive_reconstruction(self):
+        from rdkit import Chem
+        from czy_workbench.molecular_backend import describe
+        q=dict(engine='pyscf',task='sp',charge_text='0',multiplicity_text='1',method='HF',basis='sto-3g',threads=2,max_steps=33,options={})
+        sources=[]
+        for name,source in [('stereo',core.chemical_request('from_smiles',smiles='[2H][13C@H](F)Cl.F/C=C/Cl')),
+                            ('dative',cisplatin()),('declared-site',create())]:
+            mol=Chem.MolFromMolBlock(source['molblock'],removeHs=False);rw=Chem.RWMol(mol)
+            for n,a in enumerate(rw.GetAtoms()):a.SetProp('_MolCpmpassId',source['atom_ids'][n]);a.SetNoImplicit(source['atom_properties'][n]['no_implicit'])
+            conf=rw.GetConformer()
+            for n,a in enumerate(source['atoms']):conf.SetAtomPosition(n,[a[k]for k in ('x','y','z')])
+            if name=='stereo':
+                for n in Chem.GetMolFrags(rw)[1]:
+                    point=conf.GetAtomPosition(n);conf.SetAtomPosition(n,[point.x+30.,point.y,point.z])
+            else:
+                atom=Chem.Atom('He');atom.SetNoImplicit(True);atom.SetProp('_MolCpmpassId','external-spectator');n=rw.AddAtom(atom);rw.GetConformer().SetAtomPosition(n,[30.,0.,0.])
+            graph=describe(rw.GetMol());graph['preparation_state']='existing_geometry';graph['geometry_centers']=copy.deepcopy(source.get('geometry_centers',[]))
+            if name=='declared-site':graph['internal_constraints']=[dict(kind='B',atom_ids=[graph['atom_ids'][0],graph['atom_ids'][-1]],target=30.)]
+            if name=='dative':graph['internal_constraints']=[dict(kind='B',atom_ids=graph['atom_ids'][:2],target=5.)]
+            graph['frozen_atom_ids']=graph['atom_ids'][:1];graph['atoms'][0]['qm']=True
+            sources.append((name,graph))
+        rw=Chem.RWMol();conf=Chem.Conformer(3)
+        for n,element in enumerate(['He','Ne','He']):
+            atom=Chem.Atom(element);atom.SetNoImplicit(True);atom.SetProp('_MolCpmpassId','zero-'+str(n));rw.AddAtom(atom);conf.SetAtomPosition(n,[float(n*2)if n<2 else 30.,0.,0.])
+        rw.AddBond(0,1,Chem.BondType.ZERO);rw.AddConformer(conf);Chem.SanitizeMol(rw);graph=describe(rw.GetMol());graph['preparation_state']='existing_geometry';sources.append(('zero',graph))
+        graph=CartesianCrop.ethane();graph['fragment_transfer']=dict(id_map={'historical-carbon':graph['atom_ids'][0]},caps=[],selection_report=dict(atom_ids=['historical-carbon'],atom_count=1),discarded_external_constraints=[],connections=[])
+        sources.append(('lineage',graph))
+        for name,graph in sources:
+            with self.subTest(name=name):
+                if name=='lineage':last=self.crop(graph,q)
+                else:last=self.crop(graph,q,minimum=[-10.]*3,maximum=[10.]*3,actions=[])
+                document=self.at([self.state(graph,q),last],1);parsed=self.read(document)
+                self.assertEqual(document['crop_history'],parsed['crop_history'])
+                if name=='stereo':self.assertTrue(parsed['molecule']['stereocenters']);self.assertTrue(any(parsed['molecule']['isotope_numbers']))
+                if name=='dative':self.assertTrue(any(b['kind']=='dative'for b in parsed['molecule']['bonds']))
+                if name=='zero':self.assertTrue(any(b['kind']=='zero'for b in parsed['molecule']['bonds']))
+                if name=='declared-site':self.assertTrue(parsed['molecule']['geometry_centers']);self.assertEqual([],parsed['molecule']['internal_constraints'])
+                if name=='lineage':self.assertIn('fragment_transfer',parsed['molecule'])
+
+
 class CartesianCrop(unittest.TestCase):
+    @staticmethod
+    def octane():
+        """Fixed analytic zigzag; not an optimized or experimentally fitted model."""
+        from rdkit import Chem
+        from czy_workbench.molecular_backend import describe
+        molecule=Chem.AddHs(Chem.MolFromSmiles('CCCCCCCC'));conf=Chem.Conformer(molecule.GetNumAtoms())
+        along=math.sin(math.radians(56));across=math.cos(math.radians(56))
+        points=[[i*1.54*along,(-1 if i%2==0 else 1)*1.54*across/2,0.]for i in range(8)]
+        for i in range(8):
+            hydrogens=[a.GetIdx()for a in molecule.GetAtomWithIdx(i).GetNeighbors()if a.GetAtomicNum()==1]
+            if i in (0,7):
+                neighbor=1 if i==0 else 6;direction=[(a-b)/1.54 for a,b in zip(points[neighbor],points[i])]
+                perpendicular=[-direction[1],direction[0],0.]
+                vectors=[[-direction[k]/3+math.sqrt(8/9)*(perpendicular[k]*math.cos(phase)+(1. if k==2 else 0.)*math.sin(phase))
+                          for k in range(3)]for phase in (0.,2*math.pi/3,4*math.pi/3)]
+            else:
+                height=1/(3*across);sign=1 if i%2==0 else -1
+                vectors=[[0.,-sign*height,z*math.sqrt(1-height*height)]for z in (-1,1)]
+            for identity,vector in zip(hydrogens,vectors):conf.SetAtomPosition(identity,[a+1.09*b for a,b in zip(points[i],vector)])
+            conf.SetAtomPosition(i,points[i])
+        for i,atom in enumerate(molecule.GetAtoms()):atom.SetNoImplicit(True);atom.SetProp('_MolCpmpassId','crop-octane-'+str(i))
+        molecule.AddConformer(conf);Chem.SanitizeMol(molecule);source=describe(molecule)
+        source.update(preparation_state='analytic_unoptimized_octane_fixture',
+            coordinate_provenance=dict(kind='analytic_fixed_alkane',carbon_bond_angstrom=1.54,carbon_angle_degrees=112.,hydrogen_bond_angstrom=1.09),
+            frozen_atom_ids=source['atom_ids'][:1],internal_constraints=[dict(kind='B',atom_ids=source['atom_ids'][:2],target=1.54)])
+        for i,atom in enumerate(source['atoms']):atom.update(name=('C'if i<8 else'H')+str(i+1),chain='B',residue='OCT',resid='1',serial=200-i,qm=i in (0,7))
+        return source
+
     @staticmethod
     def ethane():
         from rdkit import Chem

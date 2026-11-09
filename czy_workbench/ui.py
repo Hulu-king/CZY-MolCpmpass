@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict
+import copy
 import json
 import math
 import os
@@ -72,7 +73,7 @@ def heading(layout, title, text=""):
         layout.addWidget(note)
 
 
-def file_field(parent, title, pattern="所有文件 (*)", directory=False):
+def file_field(parent, title, pattern="所有文件 (*)", directory=False, *, save=False):
     row = QWidget()
     layout = QHBoxLayout(row)
     layout.setContentsMargins(0, 0, 0, 0)
@@ -81,6 +82,8 @@ def file_field(parent, title, pattern="所有文件 (*)", directory=False):
     def browse():
         if directory:
             name = QFileDialog.getExistingDirectory(parent, title, field.text())
+        elif save:
+            name, _ = QFileDialog.getSaveFileName(parent, title, field.text(), pattern)
         else:
             name, _ = QFileDialog.getOpenFileName(parent, title, field.text(), pattern)
         if name:
@@ -465,8 +468,8 @@ class StructurePage(QWidget):
             const stage=new NGL.Stage('viewport',{backgroundColor:'#edf2f7'});let bridge=null;window.loaded=false;let loadGeneration=0;window.renderedAtoms=0;window.modelComponent=null;
             new QWebChannel(qt.webChannelTransport,c=>bridge=c.objects.selectionBridge);
             window.addEventListener('resize',()=>stage.handleResize());
-            stage.signals.clicked.add(p=>{if(window.builderMode===9)return;const name=p&&p.object&&p.object.name,port=typeof name==='string'&&name.match(/^geometry-site:([0-9]+):([0-9]+)$/);if(port&&bridge){bridge.selectGeometrySite(Number(port[1]),Number(port[2]),window.documentStamp);return;}if(window.builderMode>=2&&window.builderMode<=6){window.builderPick(p);return;}if(p&&p.atom&&bridge)bridge.selectAtom(p.atom.index+1,stage.mouseObserver.ctrlKey||stage.mouseObserver.metaKey)});
-            window.fitModel=()=>{if(window.modelComponent)window.modelComponent.autoView(0);};
+            stage.signals.clicked.add(p=>{if(window.cropPreview||window.builderMode===9)return;const name=p&&p.object&&p.object.name,port=typeof name==='string'&&name.match(/^geometry-site:([0-9]+):([0-9]+)$/);if(port&&bridge){bridge.selectGeometrySite(Number(port[1]),Number(port[2]),window.documentStamp);return;}if(window.builderMode>=2&&window.builderMode<=6){window.builderPick(p);return;}if(p&&p.atom&&bridge)bridge.selectAtom(p.atom.index+1,stage.mouseObserver.ctrlKey||stage.mouseObserver.metaKey)});
+            window.fitModel=()=>{const c=window.cropPreview&&window.cropPreview.component||window.modelComponent;if(c)c.autoView(0);};
             window.highlightAtoms=ids=>{window.selectedAtomIndices=ids.slice();const c=window.modelComponent;if(!c)return;for(const r of c.reprList.slice()){if(r.name==='selection')c.removeRepresentation(r);}if(ids.length)c.addRepresentation('ball+stick',{name:'selection',sele:'@'+ids.map(i=>i-1).join(','),color:'#e69519',radiusScale:1.2});};
             window.molecularLinks=[];window.molecularLinksComponent=null;window.renderedMolecularLinks=[];
             window.geometryPorts=[];window.renderedGeometryPorts=[];
@@ -498,8 +501,8 @@ class StructurePage(QWidget):
                 window.molecularLinksComponent.addRepresentation('buffer');
             };
             ''' + Path(__file__).with_name('molecular_viewer_edit.js').read_text(encoding='utf-8') + '''
-            window.clearModel=(stamp,documentToken)=>{window.normalModePreview=null;window.cancelRectangleSelection();window.cancelAtomDrag();window.documentToken=documentToken;loadGeneration++;stage.removeAllComponents();window.modelComponent=null;window.molecularLinksComponent=null;window.molecularLinks=[];window.renderedMolecularLinks=[];window.geometryPorts=[];window.renderedGeometryPorts=[];window.atomIds=[];window.frozenIndices=[];window.documentStamp=stamp;window.renderedAtoms=0;window.loaded=false;document.getElementById('status').textContent='点击“新建分子”开始绘制，或打开结构文件。';};
-            window.loadModel=async function(text,style,qm,ext,preserve,selected,viewToken,frozen,atomIds,documentStamp,links,ports,documentToken){window.normalModePreview=null;window.cancelRectangleSelection();window.cancelAtomDrag();const generation=++loadGeneration;window.loaded=false;
+            window.clearModel=(stamp,documentToken)=>{window.stopCropPreview();window.normalModePreview=null;window.cancelRectangleSelection();window.cancelAtomDrag();window.documentToken=documentToken;loadGeneration++;stage.removeAllComponents();window.modelComponent=null;window.molecularLinksComponent=null;window.molecularLinks=[];window.renderedMolecularLinks=[];window.geometryPorts=[];window.renderedGeometryPorts=[];window.atomIds=[];window.frozenIndices=[];window.documentStamp=stamp;window.renderedAtoms=0;window.loaded=false;document.getElementById('status').textContent='点击“新建分子”开始绘制，或打开结构文件。';};
+            window.loadModel=async function(text,style,qm,ext,preserve,selected,viewToken,frozen,atomIds,documentStamp,links,ports,documentToken){window.stopCropPreview();window.normalModePreview=null;window.cancelRectangleSelection();window.cancelAtomDrag();const generation=++loadGeneration;window.loaded=false;
             let c;try{c=await stage.loadFile(new Blob([text],{type:'text/plain'}),{ext:ext||'pdb'});}
             catch(error){if(generation===loadGeneration){document.getElementById('status').textContent=String(error);window.renderedAtoms=0;}return 0;}
             if(generation!==loadGeneration){stage.removeComponent(c);return 0;}
@@ -840,59 +843,97 @@ class StructurePage(QWidget):
             self.workbench.notice(str(error))
 
     def save(self):
-        studio = getattr(self.workbench, 'molecular_workspace', None)
-        if getattr(studio, 'coordinate_draft', None) is not None:
+        if self.history.save_binding()['pending_coordinates']:
             self.workbench.notice('请先应用或取消原子表中的坐标修改');return
         if not self.model.atoms:
-            self.workbench.notice("请先打开或构建结构")
-            return
+            self.workbench.notice('请先打开或构建结构');return
         try:
             from .molecular_coordination import require_complete
             require_complete(self.chemical_graph or {})
-        except ValueError as error:
-            self.workbench.notice(str(error));return
-        name, _ = QFileDialog.getSaveFileName(self, "另存结构", "edited_structure.pdb", "PDB (*.pdb);;XYZ (*.xyz);;SDF (*.sdf)")
-        if not name:
-            return
-        try:
-            if Path(name).suffix.lower() == ".sdf":
-                if not self.molblock:
-                    raise ValueError("SDF 导出需要已知的化学连接关系，请使用 PDB/XYZ")
-                if Path(name).exists():
-                    raise ValueError("目标已存在，请选择新名称")
-                from .execution import ProjectLock
-                lease=ProjectLock()
-                try:
-                    if not lease.acquire(Path(name).parent):raise ValueError('已有本地计算运行中')
-                    result = core.chemical_request("serialize", molblock=self.molblock,
-                        coordinates=[[a.x,a.y,a.z] for a in self.model.atoms])
-                finally:lease.release()
-                Path(name).write_text(result["molblock"]+"\n$$$$\n", encoding="utf-8")
-                core.atomic_json(name+".provenance.json", {"source": str(self.source or ""), "sha256": core.sha256(name), "scope": "User-edited molecular geometry"})
-            else:
-                core.export_structure(name, self.model.atoms, self.source)
-            self.workbench.status.setText("已另存："+name)
-            if (self.chemical_graph or {}).get('geometry_centers'):
-                self.workbench.status.setText('结构已另存：'+name+' · 位点定义请保存为分子工作档案')
-            else:self.history.mark_saved()
-        except Exception as error:
-            self.workbench.notice(str(error))
+            binding=self.history.save_binding();atoms=copy.deepcopy(self.model.atoms)
+            source=self.source;molblock=self.molblock;origin=core.source_snapshot(source)
+            from .molecular_backend import _has_periodic_metadata
+            periodic=_has_periodic_metadata(self.chemical_graph or {})or origin['periodic_record']is True
+            centers=bool((self.chemical_graph or {}).get('geometry_centers'))
+            name,_=QFileDialog.getSaveFileName(self,'导出几何','edited_structure.pdb','PDB (*.pdb);;XYZ (*.xyz);;SDF (*.sdf)')
+            if not name:return
+            if binding!=self.history.save_binding():raise ValueError('导出期间分子或计算设置已变化，请重新导出。')
+            core.export_structure(name,atoms,source,molblock=molblock,source_binding=origin)
+            parts=['已导出几何']
+            if self.history.dirty:parts.append('分子工作档案仍有未保存的修改。')
+            if [a.qm for a in self.model.atoms]!=self.history.saved_qm:parts.append('QM 原子选择尚未保存。')
+            if centers:parts.append('位点定义请保存为分子工作档案。')
+            if periodic:parts.append('几何文件未保留晶胞或周期信息；请保留原始周期结构。')
+            if binding!=self.history.save_binding():parts.append('已导出的是选择文件名前的结构快照。')
+            presentation=getattr(self.workbench.window,'presentation',None)
+            if presentation is not None and presentation.language=='en':parts=[presentation.english(text)for text in parts]
+            self.workbench.status.setText(parts[0]+'：'+name+(' · '+' '.join(parts[1:])if len(parts)>1 else''))
+        except Exception as error:self.workbench.notice(str(error))
 
     def save_qm(self):
-        studio = getattr(self.workbench, 'molecular_workspace', None)
-        if getattr(studio, 'coordinate_draft', None) is not None:
-            self.workbench.notice('请先应用或取消原子表中的坐标修改');return
-        if not self.source:
-            self.workbench.notice('请先另存结构并重新打开，以便 QM 索引绑定明确的坐标文件及原子顺序')
-            return
-        name, _ = QFileDialog.getSaveFileName(self, "导出原子选择", "qm_selection.ndx", "GROMACS index (*.ndx)")
-        if name:
-            try:
-                ids = core.export_qm_index(name, self.model.atoms, self.source)
-                self.workbench.qmmm.index.setText(name)
-                self.workbench.status.setText(f"已导出 {len(ids)} 个原子及其来源映射：{name}")
-            except Exception as error:
-                self.workbench.notice(str(error))
+        from .molecular_backend import _has_periodic_metadata
+        from .molecular_coordination import require_complete
+        presentation=getattr(self.workbench.window,'presentation',None)
+        def tr(text):return presentation.english(text)if presentation is not None and presentation.language=='en'else text
+        try:
+            binding=self.history.save_binding()
+            if binding['pending_coordinates']:raise ValueError('请先应用或取消原子表中的坐标修改')
+            atoms=core._export_atoms(self.model.atoms,selection=True)
+            source=self.source;origin=core.source_snapshot(source);graph=self.chemical_graph
+            atom_ids=core._export_atom_ids((graph or {}).get('atom_ids'),len(atoms))
+            periodic=({'represented_periodic_fields':True}if _has_periodic_metadata(graph)else{})if isinstance(graph,dict)else None
+            pair_errors={}
+            for fmt in ('pdb','xyz'):
+                try:
+                    core._check_bundle_periodicity(origin,periodic);require_complete(graph or {})
+                    core._coordinate_export_bytes(atoms,fmt);pair_errors[fmt]=''
+                except ValueError as exc:pair_errors[fmt]=str(exc)
+            try:core._verified_coordinate_source(origin,atoms);existing_error=''
+            except (ValueError,OSError)as exc:existing_error=str(exc)
+            if binding!=self.history.save_binding():raise ValueError('导出期间分子或计算设置已变化，请重新导出。')
+            dialog=QDialog(self);dialog.setObjectName('QMExportDialog');dialog.setWindowTitle(tr('导出 QM 原子选择'))
+            layout=QVBoxLayout(dialog);form=QFormLayout();layout.addLayout(form)
+            row,field=file_field(dialog,tr('选择索引文件'),tr('GROMACS 索引 (*.ndx)'),save=True)
+            field.setObjectName('qm_export_path')
+            parent=Path(source).expanduser().absolute().parent if source else Path(core.configuration().get('workspace')or Path.home())
+            field.setText(str(parent/'qm_selection.ndx'));form.addRow(tr('索引文件'),row)
+            mode=QComboBox();mode.setObjectName('qm_export_mode')
+            mode.addItem(tr('成套导出当前坐标与索引'),'paired');mode.addItem(tr('只导出索引，核对已有坐标'),'existing_coordinate')
+            form.addRow(tr('导出方式'),mode)
+            fmt=QComboBox();fmt.setObjectName('qm_export_format');fmt.addItem('PDB','pdb');fmt.addItem('XYZ','xyz')
+            form.addRow(tr('坐标格式'),fmt)
+            count=QLabel(tr('已选择 QM 原子')+'：'+str(sum(a.qm for a in atoms)));layout.addWidget(count)
+            preview=QLabel();preview.setObjectName('qm_export_preview');preview.setWordWrap(True);layout.addWidget(preview)
+            buttons=QDialogButtonBox(QDialogButtonBox.Ok|QDialogButtonBox.Cancel);buttons.setObjectName('qm_export_buttons')
+            buttons.accepted.connect(dialog.accept);buttons.rejected.connect(dialog.reject);layout.addWidget(buttons)
+            def update():
+                paired=mode.currentData()=='paired';fmt.setEnabled(paired);name=field.text().strip()
+                reason=pair_errors[fmt.currentData()]if paired else existing_error
+                lines=[]
+                if name:
+                    if paired:
+                        paths=core._qm_bundle_paths(name,fmt.currentData())
+                        lines=[tr('坐标文件')+'：'+str(paths['coordinate']),tr('索引文件')+'：'+str(paths['index']),
+                            tr('附属记录')+'：'+paths['provenance'].name+' / '+paths['mapping'].name]
+                    else:lines=[tr('已有坐标')+'：'+str(origin['path']or''),tr('索引文件')+'：'+name]
+                if reason:lines.append(tr(reason))
+                else:lines.append(tr('导出不改变当前分子或 QM/MM 配置；拓扑、电荷和边界仍需核对。'))
+                if paired and fmt.currentData()=='xyz':lines.append(tr('XYZ 不用于 GROMACS 成套输入。'))
+                preview.setText('\n'.join(lines));buttons.button(QDialogButtonBox.Ok).setEnabled(bool(name)and not reason)
+            field.textChanged.connect(update);mode.currentIndexChanged.connect(update);fmt.currentIndexChanged.connect(update);update()
+            if dialog.exec()!=QDialog.Accepted:return
+            if binding!=self.history.save_binding():raise ValueError('导出期间分子或计算设置已变化，请重新导出。')
+            name=field.text().strip()
+            if mode.currentData()=='paired':
+                result=core.export_qm_bundle(name,atoms,source,atom_ids=atom_ids,coordinate_format=fmt.currentData(),
+                    periodic_metadata=periodic,source_binding=origin)
+                message=tr('已导出当前坐标与原子选择')+'：'+str(result['coordinate'])+' / '+str(result['index'])
+            else:
+                core.export_qm_index(name,atoms,source,atom_ids=atom_ids,source_binding=origin)
+                message=tr('已导出原子选择及来源记录')+'：'+name
+            if binding!=self.history.save_binding():message+=' · '+tr('已导出的是选择文件名前的结构快照。')
+            self.workbench.status.setText(message)
+        except (OSError,ValueError,TypeError,KeyError)as error:self.workbench.notice(tr(str(error)))
 
     def snapshot(self):
         if not self.model.atoms:

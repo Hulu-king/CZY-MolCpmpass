@@ -456,35 +456,6 @@ print(json.dumps(dict(rejected=rejected,pinned_snapshot=proof['result_sha256'],s
         self.assertEqual(len(record['rejected']),22)
         self.assertEqual(record['single_snapshot_reads'],1)
 
-    def test_molecular_output_reader_preserves_json_finiteness_and_original_size_limits(self):
-        import copy,sys
-        from czy_workbench.outputs import validate_file
-        from czy_workbench.molecular_geometry import read_completed_molecule_result
-        with tempfile.TemporaryDirectory() as temporary:
-            for kind in ['molecular_embed','molecular_geometry_clean']:
-                run=core.new_run(temporary,kind,sys.executable,[],generated={'molecule_request.json':'{}'})
-                run['expected_outputs']=[dict(path='molecule_result.json',format='file')]
-                target=Path(run['directory'])/'molecule_result.json'
-                for data in [b'{"unused":1e999}',b'{"unused":NaN}',b'{"unused":Infinity}',b'[]',b'null']:
-                    with self.subTest(kind=kind,data=data):
-                        target.write_bytes(data);record=core.finish_record(copy.deepcopy(run),0,False)
-                        self.assertEqual(record['status'],'process_succeeded')
-                        with self.assertRaises(ValueError):read_completed_molecule_result(target,record,kind=kind)
-                target.write_text(json.dumps(dict(padding=' '*(4*1024*1024+1))))
-                with self.assertRaisesRegex(ValueError,'4 MiB'):validate_file(target,dict(format='json'))
-                self.assertEqual(validate_file(target,dict(format='file')),{})
-                record=core.finish_record(copy.deepcopy(run),0,False)
-                parsed,identity=read_completed_molecule_result(target,record,kind=kind)
-                self.assertEqual(len(parsed['padding']),4*1024*1024+1)
-                self.assertEqual(identity['result_sha256'],core.sha256(target))
-                if kind=='molecular_embed':
-                    with self.assertRaises(ValueError):
-                        core.chemical_request('model_generation_validate',result_path=str(target),record=record,
-                                              submitted_request=dict(operation='model_embed'),source_graph=None)
-                with target.open('r+b') as stream:stream.seek(32*1024*1024);stream.write(b' ')
-                record=core.finish_record(copy.deepcopy(run),0,False)
-                with self.assertRaisesRegex(ValueError,'读取上限'):
-                    read_completed_molecule_result(target,record,kind=kind)
 
     def test_selected_forcefield_optimization_keeps_temporary_and_permanent_freezes_separate(self):
         original=copy.deepcopy(self.ethanol)
@@ -624,6 +595,74 @@ print(json.dumps(records))
         self.assertLess(math.dist(full['position'],[result['atoms'][selected][k] for k in ('x','y','z')]),1e-4)
         self.assertLess(abs(full['energy']-result['optimization']['energy_after']),1e-6)
 
+    def test_public_forcefield_structure_converges_without_retyping_canonical_graph(self):
+        # RDKit Issue62 record13: UFF formerly exhausted50-step restarts,
+        # while MMFF typing modified the canonical aromatic representation.
+        fixture=Path(__file__).with_name('fixtures')/'uff-issue62-record13.mol'
+        source=core.chemical_request('load',path=str(fixture))
+        for method in ['UFF','MMFF94','MMFF94s']:
+            with self.subTest(method=method):
+                request=self.request(source,method=method,max_steps=1000,
+                    frozen_ids=source['atom_ids'][:1],
+                    no_implicit_hydrogens=[a['no_implicit'] for a in source['atom_properties']])
+                result=core.chemical_request('model_optimize',**request)
+                scope=validate_optimization_scope_result(result,request)
+                self.assertTrue(result['optimization']['converged'])
+                self.assertEqual(0,result['optimization_returncode'])
+                self.assertEqual(source['atom_ids'][:1],scope['permanent_frozen_atom_ids'])
+                self.assertEqual(request['coordinates'][0],[result['atoms'][0][k] for k in ('x','y','z')])
+                for key in ['atom_ids','graph_fingerprint','bonds','atom_properties','formal_charges','isotope_numbers']:
+                    self.assertEqual(source[key],result[key])
+                self.assertEqual(method,result['optimization']['method'])
+                self.assertLess(result['optimization']['energy_after'],result['optimization']['energy_before'])
+
+    def test_public_conformer_frames_preserve_canonical_graph_at_success_and_iteration_limit(self):
+        fixture=Path(__file__).with_name('fixtures')/'uff-issue62-record13.mol'
+        source=core.chemical_request('load',path=str(fixture))
+        original=copy.deepcopy(source)
+        for method in ['UFF','MMFF94','MMFF94s']:
+            for steps in [1,1000]:
+                with self.subTest(method=method,max_steps=steps):
+                    request=self.request(source,method=method,max_steps=steps,count=3,seed=20261104,
+                        no_implicit_hydrogens=[a['no_implicit'] for a in source['atom_properties']])
+                    snapshot=copy.deepcopy(request)
+                    result=core.chemical_request('model_conformers',**request)
+                    self.assertTrue(result['frames'])
+                    for frame in result['frames']:
+                        candidate=frame['result']
+                        for key in ['atom_ids','graph_fingerprint','bonds','atom_properties','formal_charges','isotope_numbers']:
+                            self.assertEqual(source[key],candidate[key])
+                        self.assertEqual(method,frame['method'])
+                        self.assertEqual('kcal/mol',frame['unit'])
+                        self.assertEqual(steps==1000,frame['converged'])
+                        self.assertEqual(0 if steps==1000 else 1,candidate['optimization_returncode'])
+                        if steps==1:
+                            self.assertIsNone(frame['relative_energy'])
+                            self.assertFalse(frame['comparison_eligible'])
+                    self.assertEqual(snapshot,request)
+        self.assertEqual(original,source)
+
+
+    def test_public_mmff_iteration_limit_retains_original_aromatic_representation(self):
+        fixture=Path(__file__).with_name('fixtures')/'uff-issue62-record13.mol'
+        source=core.chemical_request('load',path=str(fixture))
+        original=copy.deepcopy(source)
+        for method in ['MMFF94','MMFF94s']:
+            with self.subTest(method=method):
+                request=self.request(source,method=method,max_steps=1,
+                    frozen_ids=source['atom_ids'][:1],
+                    no_implicit_hydrogens=[a['no_implicit'] for a in source['atom_properties']])
+                result=core.chemical_request('model_optimize',**request)
+                validate_optimization_scope_result(result,request)
+                self.assertEqual(1,result['optimization_returncode'])
+                self.assertFalse(result['optimization']['converged'])
+                self.assertEqual('iteration_limit',result['preparation_state'])
+                self.assertFalse(result['coordinate_provenance']['optimized'])
+                for key in ['atom_ids','graph_fingerprint','bonds','atom_properties','formal_charges','isotope_numbers']:
+                    self.assertEqual(source[key],result[key])
+                self.assertNotEqual(request['coordinates'],[[a[k] for k in ('x','y','z')] for a in result['atoms']])
+        self.assertEqual(original,source)
+
     def test_nonconvergence_is_retained_as_nonconvergence(self):
         result=core.chemical_request('model_optimize',**self.request(max_steps=1,method='MMFF94'))
         self.assertFalse(result['optimization']['converged'])
@@ -673,6 +712,116 @@ print(json.dumps(records))
             self.assertTrue(result['normal']);self.assertEqual(-25.12,result['frequencies'][0]);self.assertEqual(3,len(result['atoms']))
             path.write_text(text.replace('ORCA TERMINATED NORMALLY','ORCA finished by error termination'))
             self.assertFalse(read_quantum_output(path)['normal'])
+
+
+
+
+class ConformerResultIntegrity(unittest.TestCase):
+    """Fixed native payloads exercise metadata readers without repeating optimizers."""
+
+    def test_existing_large_staged_request_has_no_new_input_read_cap(self):
+        from czy_workbench.molecular_backend import read_conformer_result
+        fixture=Path(__file__).with_name('fixtures')/'conformer-record13-mmff94.json'
+        frozen=json.loads(fixture.read_text())
+        request=copy.deepcopy(frozen['request'])
+        request['unused_input_padding']=' '*(32*1024*1024+1)
+        with tempfile.TemporaryDirectory() as temporary:
+            run=core.new_run(temporary,'molecular_conformers',sys.executable,[],
+                generated={'molecule_request.json':json.dumps(request,ensure_ascii=False)})
+            run['expected_outputs']=[dict(path='molecule_result.json',format='json')]
+            path=Path(run['directory'])/'molecule_result.json'
+            path.write_text(json.dumps(frozen['result'],ensure_ascii=False))
+            record=core.finish_record(copy.deepcopy(run),0,False)
+            self.assertGreater((path.parent/'molecule_request.json').stat().st_size,32*1024*1024)
+            self.assertEqual(frozen['result'],read_conformer_result(path,record,request)[0])
+
+    def test_molecular_output_reader_preserves_json_finiteness_and_original_size_limits(self):
+        import copy,sys
+        from czy_workbench.outputs import validate_file
+        from czy_workbench.molecular_geometry import read_completed_molecule_result
+        with tempfile.TemporaryDirectory() as temporary:
+            for kind in ['molecular_embed','molecular_geometry_clean','molecular_conformers']:
+                run=core.new_run(temporary,kind,sys.executable,[],generated={'molecule_request.json':'{}'})
+                run['expected_outputs']=[dict(path='molecule_result.json',format='file')]
+                target=Path(run['directory'])/'molecule_result.json'
+                for data in [b'{"unused":1e999}',b'{"unused":NaN}',b'{"unused":Infinity}',b'[]',b'null']:
+                    with self.subTest(kind=kind,data=data):
+                        target.write_bytes(data);record=core.finish_record(copy.deepcopy(run),0,False)
+                        self.assertEqual(record['status'],'process_succeeded')
+                        with self.assertRaises(ValueError):read_completed_molecule_result(target,record,kind=kind)
+                target.write_text(json.dumps(dict(padding=' '*(4*1024*1024+1))))
+                with self.assertRaisesRegex(ValueError,'4 MiB'):validate_file(target,dict(format='json'))
+                self.assertEqual(validate_file(target,dict(format='file')),{})
+                record=core.finish_record(copy.deepcopy(run),0,False)
+                parsed,identity=read_completed_molecule_result(target,record,kind=kind)
+                self.assertEqual(len(parsed['padding']),4*1024*1024+1)
+                self.assertEqual(identity['result_sha256'],core.sha256(target))
+                if kind=='molecular_embed':
+                    with self.assertRaises(ValueError):
+                        core.chemical_request('model_generation_validate',result_path=str(target),record=record,
+                                              submitted_request=dict(operation='model_embed'),source_graph=None)
+                with target.open('r+b') as stream:stream.seek(32*1024*1024);stream.write(b' ')
+                record=core.finish_record(copy.deepcopy(run),0,False)
+                with self.assertRaisesRegex(ValueError,'读取上限'):
+                    read_completed_molecule_result(target,record,kind=kind)
+
+
+    def test_conformer_reader_binds_request_output_and_consistent_metadata(self):
+        from czy_workbench.molecular_backend import read_conformer_result
+        fixture=Path(__file__).with_name('fixtures')/'conformer-record13-mmff94.json'
+        frozen=json.loads(fixture.read_text())
+        request=copy.deepcopy(frozen['request']);actual=copy.deepcopy(frozen['result'])
+        with tempfile.TemporaryDirectory() as temporary:
+            run=core.new_run(temporary,'molecular_conformers',sys.executable,[],
+                generated={'molecule_request.json':json.dumps(request,ensure_ascii=False)})
+            run['expected_outputs']=[dict(path='molecule_result.json',format='json')]
+            path=Path(run['directory'])/'molecule_result.json'
+            path.write_text(json.dumps(actual,ensure_ascii=False))
+            record=core.finish_record(copy.deepcopy(run),0,False)
+            parsed,identity=read_conformer_result(path,record,request)
+            self.assertEqual(actual,parsed)
+            self.assertEqual(core.sha256(path),identity['result_sha256'])
+            original=path.read_bytes()
+            path.write_bytes(original+b' ')
+            with self.assertRaises(ValueError):read_conformer_result(path,record,request)
+            mutations=[
+                ('operation',lambda r:r.update(operation='other')),
+                ('request_count',lambda r:r.update(requested=4)),
+                ('seed',lambda r:r.update(seed=1)),
+                ('frame_count',lambda r:r.update(generated=r['generated']+1)),
+                ('top_method',lambda r:r['frames'][0].update(method='UFF')),
+                ('top_energy',lambda r:r['frames'][0].update(energy=r['frames'][0]['energy']+10)),
+                ('nested_method',lambda r:r['frames'][0]['result']['optimization'].update(method='UFF')),
+                ('nested_energy',lambda r:r['frames'][0]['result']['optimization'].update(energy_after=0)),
+                ('native_status',lambda r:r['frames'][0]['result'].update(optimization_returncode=1)),
+                ('bool_status',lambda r:r['frames'][0].update(converged=1)),
+                ('relative_energy',lambda r:r['frames'][0].update(relative_energy=1)),
+                ('relative_reference',lambda r:r['frames'][0].update(relative_energy_reference_id=99)),
+                ('eligibility',lambda r:r['frames'][0].update(comparison_eligible=False)),
+                ('identities',lambda r:r['frames'][0]['result'].update(atom_ids=list(reversed(r['atom_ids'])))),
+                ('missing_atom',lambda r:r['frames'][0]['result']['atoms'].pop()),
+                ('nonfinite_coordinates',lambda r:r['frames'][0]['result']['atoms'][0].update(x=float('inf'))),
+            ]
+            for name,change in mutations:
+                with self.subTest(name=name):
+                    bad=copy.deepcopy(actual);change(bad)
+                    path.write_text(json.dumps(bad,ensure_ascii=False))
+                    coherent=core.finish_record(copy.deepcopy(run),0,False)
+                    with self.assertRaises(ValueError):read_conformer_result(path,coherent,request)
+            path.write_bytes(original)
+            record=core.finish_record(copy.deepcopy(run),0,False)
+            staged=Path(run['directory'])/'molecule_request.json'
+            input_bytes=staged.read_bytes()
+            for value in ['UFF',3.0]:
+                changed=copy.deepcopy(request)
+                changed['method' if isinstance(value,str) else 'count']=value
+                staged.write_text(json.dumps(changed,ensure_ascii=False))
+                with self.assertRaises(ValueError):read_conformer_result(path,record,request)
+                coherent=copy.deepcopy(record)
+                coherent['generated_inputs'][0]['sha256']=core.sha256(staged)
+                with self.assertRaises(ValueError):read_conformer_result(path,coherent,request)
+            staged.write_bytes(input_bytes)
+            self.assertEqual(actual,read_conformer_result(path,record,request)[0])
 
 
 if __name__=='__main__':unittest.main(verbosity=2)

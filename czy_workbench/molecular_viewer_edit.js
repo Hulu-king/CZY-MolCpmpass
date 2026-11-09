@@ -9,6 +9,78 @@
     window.rectangleEdit = null;
     window.groupDragSelection = null;
     let dragCancelled = false;
+    window.cropPreview = null;
+    window.stopCropPreview = () => {
+        const preview = window.cropPreview;
+        window.cropPreview = null;
+        if (!preview) return;
+        if (preview.component) stage.removeComponent(preview.component);
+        if (preview.review) stage.removeComponent(preview.review);
+        if (window.modelComponent === preview.source) {
+            preview.source.setVisibility(true);
+            if (window.molecularLinksComponent) window.molecularLinksComponent.setVisibility(true);
+            stage.viewerControls.orient(preview.orientation);
+            document.getElementById('status').textContent = preview.status;
+            window.setMolecularEditMode(preview.mode);
+        }
+    };
+    window.showCropPreview = async data => {
+        window.stopCropPreview();
+        if (!window.loaded || !window.modelComponent || window.normalModePreview
+                || data.stamp !== window.documentStamp || data.document_token !== window.documentToken) return false;
+        const preview = {source: window.modelComponent, component: null, review: null,
+            orientation: stage.viewerControls.getOrientation().clone(), mode: window.builderMode,
+            status: document.getElementById('status').textContent, data};
+        window.cropPreview = preview;
+        window.setMolecularEditMode(0);
+        let component;
+        try {
+            component = await stage.loadFile(new Blob([data.candidate.viewer_molblock || data.candidate.molblock], {type: 'text/plain'}), {ext: 'sdf'});
+            if (window.cropPreview !== preview || window.modelComponent !== preview.source
+                    || data.stamp !== window.documentStamp || data.document_token !== window.documentToken) {
+                stage.removeComponent(component);return false;
+            }
+            if (component.structure.atomCount !== data.candidate.atoms.length) throw Error('Crop candidate atom count mismatch');
+            preview.component = component;
+            // SDF display coordinates are rounded; use the checked candidate coordinates for every atom.
+            component.structure.eachAtom(atom => {
+                const point = data.candidate.atoms[atom.index];[atom.x,atom.y,atom.z] = [point.x,point.y,point.z];
+            });
+            component.addRepresentation('ball+stick', {color: 'element'});
+            const caps = data.candidate.atom_ids.map((id,i) => data.cap_ids.includes(id) ? i : -1).filter(i => i >= 0);
+            if (caps.length) component.addRepresentation('ball+stick', {name: 'crop-caps', sele: '@'+caps.join(','), color: '#e69519', radiusScale: 1.3});
+            const review = new NGL.Shape('crop-review');
+            const positions = data.candidate.atoms.map(a => [a.x,a.y,a.z]);
+            for (const link of data.candidate.bonds) {
+                if (!['dative','zero'].includes(link.kind)) continue;
+                const a=positions[link.a-1], b=positions[link.b-1], delta=b.map((v,i) => v-a[i]);
+                if (Math.hypot(...delta)<1e-8) continue;
+                const start=a.map((v,i) => v+.18*delta[i]), end=b.map((v,i) => v-.22*delta[i]);
+                if (link.kind==='dative') review.addArrow(start,end,[.16,.48,.64],.09);
+                else for (let i=0;i<6;i++) review.addCylinder(start.map((v,k)=>v+(end[k]-v)*i/6),start.map((v,k)=>v+(end[k]-v)*(i+.5)/6),[.55,.46,.56],.045);
+            }
+            // Removed nuclei and the exact Cartesian box are separate read-only review geometry.
+            preview.source.structure.eachAtom(atom => {
+                if (!data.candidate.atom_ids.includes(window.atomIds[atom.index])) review.addSphere([atom.x,atom.y,atom.z],[.76,.25,.25],.13);
+            });
+            const corners=[];
+            for (let n=0;n<8;n++) corners.push([0,1,2].map(k=>(n&(1<<k))?data.maximum[k]:data.minimum[k]));
+            for (let n=0;n<8;n++) for (let k=0;k<3;k++) {
+                const next=n^(1<<k);if(next<=n)continue;
+                if(Math.hypot(...corners[n].map((v,i)=>v-corners[next][i]))>1e-8)review.addCylinder(corners[n],corners[next],[.25,.61,.62],.015);
+            }
+            preview.review=stage.addComponentFromObject(review);preview.review.addRepresentation('buffer');
+            preview.source.setVisibility(false);
+            if (window.molecularLinksComponent) window.molecularLinksComponent.setVisibility(false);
+            component.autoView(0);stage.handleResize();
+            document.getElementById('status').textContent=data.label+' · '+positions.length+' atoms · +H '+caps.length;
+            return true;
+        } catch (error) {
+            if (component && component!==preview.component) stage.removeComponent(component);
+            if (window.cropPreview===preview) window.stopCropPreview();
+            window.cropPreviewError=String(error);return false;
+        }
+    };
 
     window.cancelRectangleSelection = () => {
         window.rectangleEdit = null;
@@ -37,7 +109,7 @@
     };
 
     const dragAtoms = (viewer, dx, dy) => {
-        if (dragCancelled || !window.loaded || window.normalModePreview) return;
+        if (dragCancelled || !window.loaded || window.normalModePreview || window.cropPreview) return;
         const picked = viewer.transformAtom, component = viewer.transformComponent;
         if (!picked || component !== window.modelComponent || !window.atomIds[picked.index]) return;
         if (!window.dragEdit) {
@@ -99,13 +171,14 @@
     };
     window.setMolecularEditMode = mode => {
         window.cancelRectangleSelection();
-        if (window.normalModePreview) mode = 0;
+        if (window.normalModePreview || window.cropPreview) mode = 0;
         window.builderMode = mode;
         window.setAtomDragMode(mode === 1 || mode === 10);
     };
 
     // Normal-mode preview and construction retain their original interfaces.
     window.showNormalMode = data => {
+        if (window.cropPreview) return false;
         const component = window.modelComponent;
         if (!window.loaded || !component || window.documentStamp !== data.stamp
                 || component.structure.atomCount !== data.base.length) return false;

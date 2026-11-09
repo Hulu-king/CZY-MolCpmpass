@@ -1,8 +1,8 @@
 {
   "active_databases_and_training_checkpoints_not_copied": true,
-  "content_sha256": "8b408318df5747b22511be0778d1db299db8de96df5f29aec462c7d7e327eb4f",
+  "content_sha256": "4d7349d064477534ba5d729dfac865dffd3bc4de3c280c7f348867d26682b7c6",
   "development_snapshot_not_release": true,
-  "file_count": 530,
+  "file_count": 541,
   "files": [
     {
       "git_blob_sha1": "ce91fa33e9404997dca479194606f359282ada05",
@@ -334,11 +334,11 @@
       "size": 3752
     },
     {
-      "git_blob_sha1": "7f67d9aeb087e17ee816fc61bb8a360b28e381be",
+      "git_blob_sha1": "2dc4e22c0a07dea5fd1d390d512b866af057b34a",
       "mode": "100644",
       "path": "czy_workbench/chemistry.py",
-      "sha256": "390b22bcbcad3c5d6b81c37ff9b4d6ef9bf3bb7a85f793f74c73767171226c7a",
-      "size": 8250
+      "sha256": "8e13c36b90f70743e393a832a4fe40999cd94c3918fddce11bd47b9c743e8d8e",
+      "size": 8410
     },
     {
       "git_blob_sha1": "1c244e831e55dec637b5444f435f40d9d80ea996",
@@ -348,11 +348,11 @@
       "size": 23810
     },
     {
-      "git_blob_sha1": "5671ca6042c1770281c6b6bf0232a9489bbf7367",
+      "git_blob_sha1": "19620709a02afdb2843b17ed71f6f4239016d52c",
       "mode": "100644",
       "path": "czy_workbench/core.py",
-      "sha256": "b88972692dc33961c81dc418f78d7eb3ffac575ab8afa4fcd47c0524ce1056ae",
-      "size": 34040
+      "sha256": "25ae666ff2669d7dfd972233d66f2b7cb62c79bfcea09f138f3dbd633b473e18",
+      "size": 49990
     },
     {
       "git_blob_sha1": "cef15f53e1b31873ce127c421681537babbe49cb",
@@ -383,11 +383,11 @@
       "size": 10220
     },
     {
-      "git_blob_sha1": "93391ed238193892380565028ac690b7b5f0098a",
+      "git_blob_sha1": "9ac04e8aa811b9431a9a7c8e83eafe8532e757c2",
       "mode": "100644",
       "path": "czy_workbench/desktop.py",
-      "sha256": "970f95271f495019c29af812288f33652de684ffd979c0828f6061080855df86",
-      "size": 29237
+      "sha256": "13374796f0d601fea751db3effb4dea74c779e1185271d200c1268cc3e047701",
+      "size": 35733
     },
     {
       "git_blob_sha1": "c4c51f5bd775bc4e658e5e722ff6fb0e63c0ca74",
@@ -572,11 +572,11 @@
       "size": 2038
     },
     {
-      "git_blob_sha1": "de9ca58604f200cc90611428a7433a94ce7975e4",
+      "git_blob_sha1": "9a571913acfe28f63cc57fe9ea0cd01a66608782",
       "mode": "100644",
       "path": "czy_workbench/molecular_backend.py",
-      "sha256": "88e71b88d064d386b3945a32dd35c4e5d4e1fa0986e4edbfd22bfee8b8cf35c6",
-      "size": 94638
+      "sha256": "910970a553fbe96cca3333c6b7367a3ef2f3904af21f1048c11306273e76317a",
+      "size": 94990
     },
     {
       "git_blob_sha1": "af1208c3caefb411ff879853747ff024df7ca41b",
@@ -586,11 +586,11 @@
       "size": 4409
     },
     {
-      "git_blob_sha1": "3ca13c9d0e8d2f29bee076946d6d15d5497dda5b",
+      "git_blob_sha1": "a8fa4503d34b7205774768c65111e40635d65717",
       "mode": "100644",
       "path": "czy_workbench/molecular_canvas.py",
-      "sha256": "e781c01aad3c9dc53c10fee9bef1fef4f828bc838127ff795ad27727c55a2847",
-      "size": 18871
+      "sha256": "0635799e163e12cd91ac68353570a097b9004585426419c610da6d3b5ae2a70c",
+      "size": 20477
     },
     {
       "git_blob_sha1": "95666fa8ae26e2978054644d00f8b6895a3294d7",
@@ -642,11 +642,11 @@
       "size": 10932
     },
     {
-      "git_blob_sha1": "545d675082a36c3d2149061981def3f3e7ed923a",
+      "git_blob_sha1": "d69c14e9a8d1d468fc75872cbac7fc8ebee93e58",
       "mode": "100644",
       "path": "czy_workbench/molecular_fragments.py",
-      "sha256": "99b26b23956a0990d15bceb928af14396a7cdd85c93b16bc343b6f9af14c25e9",
-      "size": 91839
+      "sha256": "070b3fdefbfc53df5878c533d299115d67bcf0f544e55e0b7ebb115a2748a7e9",
+      "size": 106032
     },
     {
       "git_blob_sha1": "b034f7f5cc102def7516c8bda375a89843bd7cdd",
@@ -663,11 +663,11 @@
       "size": 98903
     },
     {
-      "git_blob_sha1": "6ac5d4182697ba88606d46ae7b53e890769ee0ea",
+      "git_blob_sha1": "6c8936fa3e8d708107d46f8ecb0d20fc541f7c09",
       "mode": "100644",
       "path": "czy_workbench/molecular_geometry_ui.py",
-      "sha256": "1c15680b520966492be18d9013dbc80badc71f7565845c7500b5c23eddb3293f",
-      "size": 43511
+      "sha256": "e31b7a4d08fc728ac6fcad21940250ffc3e3d1a87cd0d1064676c8c7ce048f11",
+      "size": 66999
     },
     {
       "git_blob_sha1": "1a18bdb97a2ab75b6913639fe17fdbfd684688e6",
@@ -691,11 +691,11 @@
       "size": 5657
     },
     {
-      "git_blob_sha1": "ec7e9b13e753ae12ae8d03af1ca07266a79d38c6",
+      "git_blob_sha1": "142cfa46eb6ba8249f9a245b21a24b9b4c248c82",
       "mode": "100644",
       "path": "czy_workbench/molecular_quantum.py",
-      "sha256": "9015ad36870ad565bafbea09dfd328c182c9acd35c2fbefd892f56ee637859c4",
-      "size": 24084
+      "sha256": "1783595d1dfb6dcfb87568c077dd8125f22d730c8bfce89db83f2757dcdea599",
+      "size": 26199
     },
     {
       "git_blob_sha1": "ca58dad7b52f990fb79bdff72f40039ba54d6d7b",
@@ -740,11 +740,11 @@
       "size": 5716
     },
     {
-      "git_blob_sha1": "a63cd86a4bea13101590fe88c5fd21be013ee3ce",
+      "git_blob_sha1": "c86a21c117dded732a4a052f6275213a89502bf5",
       "mode": "100644",
       "path": "czy_workbench/molecular_ui.py",
-      "sha256": "84c37cc566d9c2968df84351e1ea238affaa74dc3b0c460f37c3efc936625faf",
-      "size": 149612
+      "sha256": "65961f72e06ab2c1d6011da9db68ca97d63e55cbcec399e3f1c984c09fa6a541",
+      "size": 162569
     },
     {
       "git_blob_sha1": "3d6c1fd22be854dd76bc46f698eba382c537199f",
@@ -754,11 +754,11 @@
       "size": 4297
     },
     {
-      "git_blob_sha1": "5d68a6747e5ef194fb2b4d45d76cac4467ed3c58",
+      "git_blob_sha1": "b35cf42967620c5b6118cab9574faa7f31d8ab1e",
       "mode": "100644",
       "path": "czy_workbench/molecular_viewer_edit.js",
-      "sha256": "bfc191f7b3b99ef1d602d8952fec1a14d77656c482bfc847b6fab9102621e70d",
-      "size": 13108
+      "sha256": "7f1d4dae5e0fbf143be5a55803d69bd15ace3d69f46650f878ddc47d2f23a398",
+      "size": 18052
     },
     {
       "git_blob_sha1": "dc2413ab37a1c5b02669457197761475451023d4",
@@ -915,18 +915,18 @@
       "size": 6524
     },
     {
-      "git_blob_sha1": "34d13663b0225d019c75013e9c389192827b70b1",
+      "git_blob_sha1": "9a0adec60449b56c468cdd289de6e74256aba148",
       "mode": "100644",
       "path": "czy_workbench/translations_en.json",
-      "sha256": "802c55db3345002dade70e731b3de04c9fdc481d877a400ca8a491574193e09b",
-      "size": 134368
+      "sha256": "82fa9c4dec48e448beed494a71e0259d10906997e05d65bef04c4ef483523115",
+      "size": 153301
     },
     {
-      "git_blob_sha1": "d0e483cf39a6c9ae6d4af05c92ee544ea549039d",
+      "git_blob_sha1": "3fb5b566166676f459b4b9e4664b88aa37aaf201",
       "mode": "100644",
       "path": "czy_workbench/ui.py",
-      "sha256": "e0c4ba53f49cdc1c096071ba3c9f93d0c8692408f50c0a1ac766c5fa14346ba2",
-      "size": 94802
+      "sha256": "03f6b5b4ab1eea1371fa42d545e85df0513961bd3e2e51a5ce2c0037d0f1e928",
+      "size": 99422
     },
     {
       "git_blob_sha1": "752f6c6dc99a85719b901b998d4e3839258a8429",
@@ -957,11 +957,11 @@
       "size": 7455
     },
     {
-      "git_blob_sha1": "a3c5caf3cbad49fdb1143e2879161dfbb51961f5",
+      "git_blob_sha1": "a7164e6697fb5acd877830f7a3b915a76de084ba",
       "mode": "100644",
       "path": "docs/development/CONTINUOUS-PLAN.json",
-      "sha256": "dc50a9bb61039518617a2f30a81b750906d0471da7d26cf079b2f9631a16438f",
-      "size": 114717
+      "sha256": "700ac9434ca6e720631b9e8bccb24e9ad834379bcd66326b4ede2dc290eb4ac8",
+      "size": 237489
     },
     {
       "git_blob_sha1": "4f8a31fa63721dae4fa39740bb234c94d36d622d",
@@ -971,11 +971,32 @@
       "size": 24437
     },
     {
-      "git_blob_sha1": "3bafe015ce22b7f9022aeb344d22325142f04872",
+      "git_blob_sha1": "51c4821302b87e7d3a772fab5c75ca83165bc6b2",
       "mode": "100644",
       "path": "docs/development/CONTINUOUS-STATE.json",
-      "sha256": "cc46a5a84006a402cfc57ce9e3a36f92b7510b4958e398f2c7fefc8f92f51981",
-      "size": 45685
+      "sha256": "86a4153e2df8f622a6636ddf3a4a46f6e8c4c780901039f0333f1b199b871f79",
+      "size": 253880
+    },
+    {
+      "git_blob_sha1": "f70027b40571296055dee945e8f4f1e5aaa5004f",
+      "mode": "100644",
+      "path": "docs/development/LEGACY-CROP-OPERATION-VALIDATION-PROPOSAL.md",
+      "sha256": "e666f3b6c3a0fe3eabefa51a8bb206881bd7561f7d7e52953ef009272a89f078",
+      "size": 9144
+    },
+    {
+      "git_blob_sha1": "23977ebc7c51a798c14058c29842876bb2f313d9",
+      "mode": "100644",
+      "path": "docs/development/SAVE-EXPORT-API-SPEC.md",
+      "sha256": "892218acd05af2eeba2232e6cc996e8c38509e2ed59da76255e7985b024efb0a",
+      "size": 17814
+    },
+    {
+      "git_blob_sha1": "bcd275e026251cde452abb10e1cab941ade118b2",
+      "mode": "100644",
+      "path": "docs/development/SAVE-EXPORT-STATE-CONTRACT-PROPOSAL.md",
+      "sha256": "0ff8a8adc9bfb30454a63b5eeaa92977f33ce1c9c8a53938252419eaadf2c6c0",
+      "size": 12060
     },
     {
       "git_blob_sha1": "129ecc407f6d76e4c9c5396d5072ab0aa74ff203",
@@ -2861,6 +2882,13 @@
       "size": 13593
     },
     {
+      "git_blob_sha1": "b882f299eb2ef15afd06c67c8e67f94e7d6518ce",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_conformer_workflows.py",
+      "sha256": "104b3dac1ec4797267629f654fd52e5104c37cfa6aab8f4a48b4647e01ca7963",
+      "size": 40035
+    },
+    {
       "git_blob_sha1": "60ba11c56a1eb93c482cab9ae2054d9711c11fee",
       "mode": "100644",
       "path": "tests/workbench/acceptance_continuation_release.py",
@@ -2915,6 +2943,13 @@
       "path": "tests/workbench/acceptance_excited_release.py",
       "sha256": "05c43135a190c93e7954951f828edb7af4f347ad29aefef242d091827a460071",
       "size": 4956
+    },
+    {
+      "git_blob_sha1": "ae28f9b2cdda6b98f85d0291e819fee9b1e8d0dc",
+      "mode": "100644",
+      "path": "tests/workbench/acceptance_forcefield_workflows.py",
+      "sha256": "ff8844d7e406f6f4aa6028131272ec28866e31db2945ee41b309e5dd5bf023b8",
+      "size": 38588
     },
     {
       "git_blob_sha1": "fb31835fa1304e648f00d0c507c4311a4d5b4856",
@@ -3001,11 +3036,11 @@
       "size": 3059
     },
     {
-      "git_blob_sha1": "e18370c4e1b2ce141b1d088075306753e2372965",
+      "git_blob_sha1": "10dd877e19a23aa66cc2026b508c87e094d6e0d9",
       "mode": "100644",
       "path": "tests/workbench/acceptance_molecular_canvas.py",
-      "sha256": "dd6d79b13f5f1e91933e6f2777b768368def0186975c3c4ccc9c7687d74706ec",
-      "size": 100639
+      "sha256": "85870864c8db1b3de8bc6baee549fbb859be609ac41e510081507537420fefa3",
+      "size": 215720
     },
     {
       "git_blob_sha1": "c0f05858e0c3cd0bb590b5b1e87f46c62022080b",
@@ -3211,6 +3246,13 @@
       "size": 4947
     },
     {
+      "git_blob_sha1": "cdb2941044063c7da798dec36f3ae4b1da199476",
+      "mode": "100644",
+      "path": "tests/workbench/benchmark_mmff_reference.py",
+      "sha256": "aa1cf470865c390b4528188bc8b36f71e9a1c34b5ea776207fb0a782e4821401",
+      "size": 66639
+    },
+    {
       "git_blob_sha1": "25a3ec6fa994c149c2cc051c9b7914ea22ecc1cc",
       "mode": "100644",
       "path": "tests/workbench/benchmark_nto_response.py",
@@ -3330,6 +3372,13 @@
       "size": 4652
     },
     {
+      "git_blob_sha1": "fe5cca404fec8106edf17123deadd60004a3c7b1",
+      "mode": "100644",
+      "path": "tests/workbench/fixtures/conformer-record13-mmff94.json",
+      "sha256": "c68a76fdc90ac555f7a6f7101c37a6fa5db624b3747248f33c223525fec718e9",
+      "size": 39815
+    },
+    {
       "git_blob_sha1": "a4b1d39eca4e9e341decfb0fd72688c721c8255c",
       "mode": "100644",
       "path": "tests/workbench/fixtures/cp2k-h2-equality-2026.2.json",
@@ -3384,6 +3433,20 @@
       "path": "tests/workbench/fixtures/pyscf-h2-scan-source.request.json",
       "sha256": "7a9fe169525eb1db5e745eb7db7e3fcff6411dace4569ef1f64cb693ec36524e",
       "size": 1272
+    },
+    {
+      "git_blob_sha1": "a44b4f5514d036de96f06f3cded34f634fd14cde",
+      "mode": "100644",
+      "path": "tests/workbench/fixtures/uff-issue62-LICENSE.txt",
+      "sha256": "daeb8d194502cbcf34c05c39541a0d02be65bc9bada5b891c1974cd24e9fca30",
+      "size": 1580
+    },
+    {
+      "git_blob_sha1": "ca5e293216ec8c20d71029881e159cd3ffd7b50f",
+      "mode": "100644",
+      "path": "tests/workbench/fixtures/uff-issue62-PROVENANCE.json",
+      "sha256": "19d872422cc4daaf20a483f16f0b7fa07f6f842e87efeb8bea463eabd058cc5a",
+      "size": 830
     },
     {
       "git_blob_sha1": "952a7783db751577ee49bdc19c3ce41e8f78fcfd",
@@ -3484,6 +3547,13 @@
       "size": 7492
     },
     {
+      "git_blob_sha1": "6b7d5763399146177e19875550e23de753a366fe",
+      "mode": "100644",
+      "path": "tests/workbench/test_coordinate_exports.py",
+      "sha256": "93972a3a9f31321577d7a97d99449dc06f5c123d648b87d429e6d55b2e2ae304",
+      "size": 14741
+    },
+    {
       "git_blob_sha1": "87d71c6b9baf04b19e7d55c9b6f66596376acecb",
       "mode": "100644",
       "path": "tests/workbench/test_correlated.py",
@@ -3561,11 +3631,11 @@
       "size": 1753
     },
     {
-      "git_blob_sha1": "fb8464bddb0ef14ac3a8d0fd52279b48d6769605",
+      "git_blob_sha1": "75b6331a82b778169ac191c68e4312fed16e7d2f",
       "mode": "100644",
       "path": "tests/workbench/test_molecular_fusion.py",
-      "sha256": "a8f70e6542e6217d9e3705b7973a73fd0c32c143a149f8f3e105a164b921b826",
-      "size": 46690
+      "sha256": "a0fac5e6d127ed46b561f816103416252a051bb5ef8e71c6973797d8ace1024b",
+      "size": 56611
     },
     {
       "git_blob_sha1": "928a1ff0880e47bdef77d456e11d3b9651b1d792",
@@ -3645,11 +3715,11 @@
       "size": 25598
     },
     {
-      "git_blob_sha1": "562033289ddfdd375776de84bb57eb85f95bebb4",
+      "git_blob_sha1": "0612ef4ea3c30becb902414eebdcae3048be3405",
       "mode": "100644",
       "path": "tests/workbench/test_selection_transform.py",
-      "sha256": "3169168179edf14d8d23f8e723857136b34ba476ff60f0edf94eafb2c6513481",
-      "size": 85101
+      "sha256": "3d51db48888b428b8e1bb2a6a8021ac3279fc9a3046c05bf84571fbc56e0fc63",
+      "size": 114149
     },
     {
       "git_blob_sha1": "ea8545c3aa7b4b01a058e304cd8e56a260a9c137",
@@ -3701,11 +3771,11 @@
       "size": 5642
     },
     {
-      "git_blob_sha1": "de048abff407c409cff36b08e79ff08f107596f9",
+      "git_blob_sha1": "38e51bcd2f33196d33398ba9cd06bd788253b675",
       "mode": "100755",
       "path": ".archive/SHARED_POLICY.md",
-      "sha256": "9198f94ac8151d29834a58239cd8ca32a8744fabc9eb9e3dbea351411c2efab3",
-      "size": 6485
+      "sha256": "aa7b48448b8d49a40bb07121474f525e43056be46e953de9f6247ad435a64b46",
+      "size": 8580
     },
     {
       "git_blob_sha1": "9d4d8f4ef2e10a7423704a1316e6010833ce57f7",
@@ -3713,6 +3783,13 @@
       "path": ".archive/DEPLOYMENT.example.json",
       "sha256": "4f7b4d3a79d7a540922d3d8a6f797b576ff6279b53e13b33986003681802a95e",
       "size": 680
+    },
+    {
+      "git_blob_sha1": "d67c6e21581447279185856eb1e58e8b488ffe14",
+      "mode": "100755",
+      "path": ".archive/SOURCE_WORKSPACE_PROFILE.example.json",
+      "sha256": "fbf93db5882dfcb9970776376b7bd7e599a32a79b149c9e4a1f5dcb1a30fb46a",
+      "size": 532
     }
   ],
   "local_sources_modified": false,
@@ -4208,14 +4285,18 @@
     {
       "path": "packaging/workbench/gromacs-2026.1.tar.gz",
       "reason": "data_binary_or_unreviewed_extension"
+    },
+    {
+      "path": "tests/workbench/fixtures/uff-issue62-record13.mol",
+      "reason": "data_binary_or_unreviewed_extension"
     }
   ],
   "original_root": "/home/rog/.local/opt/czy-molcpmpass",
   "project": "molcpmpass",
-  "recorded_utc": "2026-11-08T00:50:48.815584+00:00",
+  "recorded_utc": "2026-11-09T01:22:16.911203+00:00",
   "repository": "Hulu-king/CZY-MolCpmpass",
   "schema": "czy-source-snapshot-v1",
   "scientific_acceptance": false,
-  "total_bytes": 11677015,
-  "version": "snapshot-20261108T005048Z-8b408318df57"
+  "total_bytes": 12511719,
+  "version": "snapshot-20261109T012216Z-4d7349d06447"
 }
